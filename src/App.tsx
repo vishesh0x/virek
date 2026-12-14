@@ -1,21 +1,24 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { StudioDataProvider } from './context/StudioDataContext';
-import { AboutPage } from './pages/AboutPage';
-import { AdminPage } from './pages/AdminPage';
-import { ContactPage } from './pages/ContactPage';
-import { HomePage } from './pages/HomePage';
-import { PrivacyPage, RefundPolicyPage, TermsPage } from './pages/LegalPages';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { PayPage } from './pages/PayPage';
-import { ProcessPage } from './pages/ProcessPage';
 import { ServerErrorPage } from './pages/ServerErrorPage';
-import { ServicesPage } from './pages/ServicesPage';
-import { WorkPage } from './pages/WorkPage';
-import { ProjectPage } from './pages/ProjectPage';
+
+const AboutPage = lazy(() => import('./pages/AboutPage').then((module) => ({ default: module.AboutPage })));
+const AdminPage = lazy(() => import('./pages/AdminPage').then((module) => ({ default: module.AdminPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((module) => ({ default: module.ContactPage })));
+const HomePage = lazy(() => import('./pages/HomePage').then((module) => ({ default: module.HomePage })));
+const PrivacyPage = lazy(() => import('./pages/LegalPages').then((module) => ({ default: module.PrivacyPage })));
+const TermsPage = lazy(() => import('./pages/LegalPages').then((module) => ({ default: module.TermsPage })));
+const RefundPolicyPage = lazy(() => import('./pages/LegalPages').then((module) => ({ default: module.RefundPolicyPage })));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })));
+const PayPage = lazy(() => import('./pages/PayPage').then((module) => ({ default: module.PayPage })));
+const ProcessPage = lazy(() => import('./pages/ProcessPage').then((module) => ({ default: module.ProcessPage })));
+const ServicesPage = lazy(() => import('./pages/ServicesPage').then((module) => ({ default: module.ServicesPage })));
+const WorkPage = lazy(() => import('./pages/WorkPage').then((module) => ({ default: module.WorkPage })));
+const ProjectPage = lazy(() => import('./pages/ProjectPage').then((module) => ({ default: module.ProjectPage })));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -56,23 +59,25 @@ export default function App() {
             <Navbar theme={theme} onToggleTheme={setTheme} />
 
             <main className="flex-1">
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/services" element={<ServicesPage />} />
-                <Route path="/work" element={<WorkPage />} />
-                <Route path="/work/:projectId" element={<ProjectPage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/process" element={<ProcessPage />} />
-                <Route path="/pay" element={<PayPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/admin" element={<AdminPage />} />
-                <Route path="/privacy" element={<PrivacyPage />} />
-                <Route path="/terms" element={<TermsPage />} />
-                <Route path="/refund-policy" element={<RefundPolicyPage />} />
-                <Route path="/500" element={<ServerErrorPage />} />
-                <Route path="/404" element={<NotFoundPage />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
+              <Suspense fallback={<div aria-busy="true" className="min-h-[60vh]" />}>
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/services" element={<ServicesPage />} />
+                  <Route path="/work" element={<WorkPage />} />
+                  <Route path="/work/:projectId" element={<ProjectPage />} />
+                  <Route path="/about" element={<AboutPage />} />
+                  <Route path="/process" element={<ProcessPage />} />
+                  <Route path="/pay" element={<PayPage />} />
+                  <Route path="/contact" element={<ContactPage />} />
+                  <Route path="/admin" element={<AdminPage />} />
+                  <Route path="/privacy" element={<PrivacyPage />} />
+                  <Route path="/terms" element={<TermsPage />} />
+                  <Route path="/refund-policy" element={<RefundPolicyPage />} />
+                  <Route path="/500" element={<ServerErrorPage />} />
+                  <Route path="/404" element={<NotFoundPage />} />
+                  <Route path="*" element={<NotFoundPage />} />
+                </Routes>
+              </Suspense>
             </main>
 
             <Footer />

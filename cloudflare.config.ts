@@ -12,7 +12,7 @@ export default defineConfig({
     compatibilityFlags: ['nodejs_compat', 'nodejs_compat_populate_process_env'],
     assets: {
       notFoundHandling: 'single-page-application',
-      runWorkerFirst: ['/api/*', '/uploads/*'],
+      runWorkerFirst: ['/api/*', '/uploads/*', '/.well-known/ard.json'],
     },
     env: {
       DB: bindings.d1(databaseId ? { id: databaseId } : { name: 'virek-db' }),
