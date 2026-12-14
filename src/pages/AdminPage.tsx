@@ -563,7 +563,7 @@ export function AdminPage() {
       {
         id: `project-${Date.now().toString(36)}`,
         name: `New Project ${num}`,
-        subdomain: `app${num}.virek.in`,
+        subdomain: `app${num}`,
         url: 'https://virek.in',
         category: 'Web Platform',
         availability: 'Live',
@@ -572,6 +572,7 @@ export function AdminPage() {
         headline: 'Short outcome headline for this project.',
         summary: 'Concise overview of what this system builds and operates.',
         highlights: ['Fast page load and reliable server API'],
+        screenshots: [],
         isFeatured: prev.length === 0,
       },
     ]);
@@ -1292,6 +1293,58 @@ export function AdminPage() {
                         />
                       </div>
                     </div>
+
+                    <div className="space-y-4 border-t border-[#E2E2DC] pt-5 dark:border-[#232327]">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                          <h4 className="text-sm font-medium text-[#111111] dark:text-[#F5F5F2]">Project screenshots</h4>
+                          <p className="mt-1 text-xs text-[#666660] dark:text-[#8E8E88]">Manage the screenshots shown in this project’s gallery. Images you upload are saved with the project.</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setProjects((prev) => prev.map((item) => item.id === proj.id ? {
+                            ...item,
+                            screenshots: [...item.screenshots, {
+                              id: `${item.id}-screen-${Date.now().toString(36)}`,
+                              title: 'New screenshot',
+                              src: '',
+                              alt: `${item.name} screenshot`,
+                            }],
+                          } : item))}
+                          disabled={proj.screenshots.length >= 16}
+                          className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#D4D4CE] px-3 py-2 text-xs font-medium text-[#333330] disabled:opacity-50 dark:border-[#2E2E33] dark:text-[#D4D4CE]"
+                        >
+                          <Plus className="h-3.5 w-3.5" />Add screenshot
+                        </button>
+                      </div>
+
+                      {proj.screenshots.length === 0 ? (
+                        <p className="rounded-[4px] border border-dashed border-[#D4D4CE] px-4 py-6 text-center text-xs text-[#666660] dark:border-[#2E2E33] dark:text-[#8E8E88]">No gallery screenshots yet.</p>
+                      ) : (
+                        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                          {proj.screenshots.map((screenshot, screenshotIdx) => (
+                            <div key={screenshot.id} className="space-y-3 rounded-[4px] border border-[#E2E2DC] p-4 dark:border-[#232327]">
+                              <div className="flex items-center justify-between gap-3">
+                                <p className="text-xs font-medium text-[#333330] dark:text-[#D4D4CE]">Screenshot {screenshotIdx + 1}</p>
+                                <button type="button" onClick={() => setProjects((prev) => prev.map((item) => item.id === proj.id ? { ...item, screenshots: item.screenshots.filter((entry) => entry.id !== screenshot.id) } : item))} aria-label={`Remove screenshot ${screenshotIdx + 1} from ${proj.name}`} className="rounded-[3px] border border-[#D4D4CE] p-1.5 text-[#666660] hover:text-red-600 dark:border-[#2E2E33]">
+                                  <Trash2 className="h-3.5 w-3.5" />
+                                </button>
+                              </div>
+                              <AdminImageField
+                                label="Screenshot image"
+                                value={screenshot.src}
+                                token={token}
+                                onChange={(src) => setProjects((prev) => prev.map((item) => item.id === proj.id ? { ...item, screenshots: item.screenshots.map((entry) => entry.id === screenshot.id ? { ...entry, src } : entry) } : item))}
+                              />
+                              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <label className="space-y-1 text-xs font-medium text-[#333330] dark:text-[#D4D4CE]">Caption<input value={screenshot.title} onChange={(e) => setProjects((prev) => prev.map((item) => item.id === proj.id ? { ...item, screenshots: item.screenshots.map((entry) => entry.id === screenshot.id ? { ...entry, title: e.target.value } : entry) } : item))} className="mt-1 w-full rounded-[4px] border border-[#D4D4CE] bg-[#F7F7F5] px-3 py-2 text-xs font-normal text-[#111111] dark:border-[#2E2E33] dark:bg-[#0D0D0F] dark:text-[#F5F5F2]" /></label>
+                                <label className="space-y-1 text-xs font-medium text-[#333330] dark:text-[#D4D4CE]">Alt text<input value={screenshot.alt} onChange={(e) => setProjects((prev) => prev.map((item) => item.id === proj.id ? { ...item, screenshots: item.screenshots.map((entry) => entry.id === screenshot.id ? { ...entry, alt: e.target.value } : entry) } : item))} className="mt-1 w-full rounded-[4px] border border-[#D4D4CE] bg-[#F7F7F5] px-3 py-2 text-xs font-normal text-[#111111] dark:border-[#2E2E33] dark:bg-[#0D0D0F] dark:text-[#F5F5F2]" /></label>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </article>
                 ))}
               </div>
@@ -1333,7 +1386,7 @@ export function AdminPage() {
                   </div>
                   <div className="space-y-1">
                     <label htmlFor="site-domain" className="text-xs font-medium text-[#333330] dark:text-[#D4D4CE]">
-                      Primary Domain
+                      Brand Display Name
                     </label>
                     <input
                       id="site-domain"
@@ -1419,6 +1472,17 @@ export function AdminPage() {
                     }
                     className="w-full px-3 py-2 text-xs rounded-[4px] border border-[#D4D4CE] dark:border-[#2E2E33] bg-[#F7F7F5] dark:bg-[#0D0D0F] text-[#111111] dark:text-[#F5F5F2] focus:outline-none focus:ring-2 focus:ring-[#111111] dark:focus:ring-[#F5F5F2]"
                   />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-1"><label htmlFor="site-hero-cta" className="text-xs font-medium text-[#333330] dark:text-[#D4D4CE]">Hero Main Button</label><input id="site-hero-cta" value={siteSettings.heroPrimaryCta} onChange={(e) => setSiteSettings({ ...siteSettings, heroPrimaryCta: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-[#D4D4CE] dark:border-[#2E2E33] bg-[#F7F7F5] dark:bg-[#0D0D0F] text-[#111111] dark:text-[#F5F5F2]" /></div>
+                  <div className="space-y-1"><label htmlFor="site-hero-secondary-cta" className="text-xs font-medium text-[#333330] dark:text-[#D4D4CE]">Hero Secondary Button</label><input id="site-hero-secondary-cta" value={siteSettings.heroSecondaryCta} onChange={(e) => setSiteSettings({ ...siteSettings, heroSecondaryCta: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-[#D4D4CE] dark:border-[#2E2E33] bg-[#F7F7F5] dark:bg-[#0D0D0F] text-[#111111] dark:text-[#F5F5F2]" /></div>
+                  <div className="space-y-1"><label htmlFor="site-nav-cta" className="text-xs font-medium text-[#333330] dark:text-[#D4D4CE]">Navbar Button</label><input id="site-nav-cta" value={siteSettings.navCta} onChange={(e) => setSiteSettings({ ...siteSettings, navCta: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-[#D4D4CE] dark:border-[#2E2E33] bg-[#F7F7F5] dark:bg-[#0D0D0F] text-[#111111] dark:text-[#F5F5F2]" /></div>
+                  <div className="space-y-1"><label htmlFor="site-footer-cta" className="text-xs font-medium text-[#333330] dark:text-[#D4D4CE]">Footer Main Headline</label><input id="site-footer-cta" value={siteSettings.footerCtaHeadline} onChange={(e) => setSiteSettings({ ...siteSettings, footerCtaHeadline: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-[#D4D4CE] dark:border-[#2E2E33] bg-[#F7F7F5] dark:bg-[#0D0D0F] text-[#111111] dark:text-[#F5F5F2]" /></div>
+                  <div className="space-y-1"><label htmlFor="site-footer-primary" className="text-xs font-medium text-[#333330] dark:text-[#D4D4CE]">Footer Main Button</label><input id="site-footer-primary" value={siteSettings.footerPrimaryCta} onChange={(e) => setSiteSettings({ ...siteSettings, footerPrimaryCta: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-[#D4D4CE] dark:border-[#2E2E33] bg-[#F7F7F5] dark:bg-[#0D0D0F] text-[#111111] dark:text-[#F5F5F2]" /></div>
+                  <div className="space-y-1"><label htmlFor="site-footer-secondary" className="text-xs font-medium text-[#333330] dark:text-[#D4D4CE]">Footer Secondary Button</label><input id="site-footer-secondary" value={siteSettings.footerSecondaryCta} onChange={(e) => setSiteSettings({ ...siteSettings, footerSecondaryCta: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-[#D4D4CE] dark:border-[#2E2E33] bg-[#F7F7F5] dark:bg-[#0D0D0F] text-[#111111] dark:text-[#F5F5F2]" /></div>
+                  <div className="space-y-1"><label htmlFor="site-work-headline" className="text-xs font-medium text-[#333330] dark:text-[#D4D4CE]">Work Page Headline</label><input id="site-work-headline" value={siteSettings.workHeadline} onChange={(e) => setSiteSettings({ ...siteSettings, workHeadline: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-[#D4D4CE] dark:border-[#2E2E33] bg-[#F7F7F5] dark:bg-[#0D0D0F] text-[#111111] dark:text-[#F5F5F2]" /></div>
+                  <div className="space-y-1"><label htmlFor="site-work-intro" className="text-xs font-medium text-[#333330] dark:text-[#D4D4CE]">Work Page Intro</label><textarea id="site-work-intro" rows={2} value={siteSettings.workIntro} onChange={(e) => setSiteSettings({ ...siteSettings, workIntro: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-[#D4D4CE] dark:border-[#2E2E33] bg-[#F7F7F5] dark:bg-[#0D0D0F] text-[#111111] dark:text-[#F5F5F2]" /></div>
                 </div>
 
                 <AdminImageField

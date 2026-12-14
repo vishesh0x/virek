@@ -91,6 +91,13 @@ function loadRazorpayScript(): Promise<boolean> {
   });
 }
 
+function printVerifiedReceipt() {
+  const clearPrintMode = () => document.body.classList.remove('print-receipt-mode');
+  document.body.classList.add('print-receipt-mode');
+  window.addEventListener('afterprint', clearPrintMode, { once: true });
+  window.print();
+}
+
 export function PayPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialQueryCode = normalizeInvoiceId(searchParams.get('invoice') ?? '');
@@ -354,9 +361,14 @@ export function PayPage() {
             </p>
           </div>
 
-          <div className="mx-auto max-w-xl border border-[#E2E2DC] dark:border-[#232327] bg-white dark:bg-[#141417] rounded-[4px] p-6 sm:p-8 space-y-6">
+          <div data-print-receipt={status === 'verified' && receipt ? '' : undefined} className="mx-auto max-w-xl border border-[#E2E2DC] dark:border-[#232327] bg-white dark:bg-[#141417] rounded-[4px] p-6 sm:p-8 space-y-6">
             {status === 'verified' && receipt ? (
               <div className="space-y-6">
+                <div className="print-only border-b border-[#D4D4CE] pb-5">
+                  <p className="font-display text-2xl font-semibold">Virek</p>
+                  <h2 className="mt-2 text-lg font-medium">Payment receipt</h2>
+                  <p className="mt-1 text-xs text-[#666660]">Verified {new Date(receipt.verifiedAt).toLocaleString()}</p>
+                </div>
                 <div className="flex items-center gap-2.5 text-sm font-medium text-[#15803D] dark:text-[#4ADE80]">
                   <CheckCircle2 className="w-5 h-5" />
                   <span>Payment confirmed</span>
@@ -393,14 +405,14 @@ export function PayPage() {
                   </div>
                 </dl>
 
-                <div className="flex flex-wrap items-center justify-center gap-3">
+                <div className="print-hidden flex flex-wrap items-center justify-center gap-3">
                   <button
                     type="button"
-                    onClick={() => window.print()}
+                    onClick={printVerifiedReceipt}
                     className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#F7F7F5] bg-[#111111] hover:bg-[#2A2A28] dark:text-[#0D0D0F] dark:bg-[#F5F5F2] rounded-[4px] cursor-pointer"
                   >
                     <Printer className="w-4 h-4" />
-                    Print Receipt
+                    Print / Save as PDF
                   </button>
                   <button
                     type="button"
@@ -463,7 +475,7 @@ export function PayPage() {
                       <p>
                         If you have not received an invoice code yet, request a scope review at{' '}
                         <Link to="/contact" className="underline underline-offset-4">
-                          virek.in/contact
+                          contact Virek
                         </Link>
                         .
                       </p>

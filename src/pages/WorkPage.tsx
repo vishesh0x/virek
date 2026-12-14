@@ -18,7 +18,7 @@ export function WorkPage() {
   return (
     <>
       <SeoHead
-        title="Work & Shipped Apps: Voffice, GitaVerse, WanderHost | Virek"
+        title="Work & Project Case Studies | Virek"
         description="Inspect Voffice (v2.3.0 offline Android office suite on Google Play), GitaVerse (offline Bhagavad Gita reader), the WanderHost stays UI demo, and Virek case studies."
         canonicalPath="/work"
         schema={[
@@ -42,10 +42,10 @@ export function WorkPage() {
             Work and Case Studies
           </p>
           <h1 className="font-display text-[clamp(2.25rem,4.4vw,4rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#111111] dark:text-[#F5F5F2] balance-text">
-            Live Android apps, web platforms, and operational case studies
+            {content.siteSettings.workHeadline}
           </h1>
           <p className="mx-auto text-base sm:text-lg leading-[1.6] text-[#555550] dark:text-[#A0A09A] max-w-2xl">
-            Explore our shipped products and compare manual workflows before and after custom software.
+            {content.siteSettings.workIntro}
           </p>
         </div>
       </section>

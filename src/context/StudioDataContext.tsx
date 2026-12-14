@@ -9,6 +9,7 @@ import {
 import {
   CAPABILITIES,
   FAQ_ITEMS,
+  getDefaultProjectScreenshots,
   PROCESS_STEPS,
   SHIPPED_PRODUCTS,
   STUDIO_PRINCIPLES,
@@ -18,7 +19,7 @@ import type { PublicStudioContent } from '../types/studio';
 const DEFAULT_PUBLIC_CONTENT: PublicStudioContent = {
   siteSettings: {
     studioName: 'Virek',
-    domain: 'virek.in',
+    domain: 'Virek',
     contactEmail: 'hello@virek.in',
     whatsappNumber: '',
     heroEyebrow: 'Virek Studio · Websites, Mobile Apps, and Custom Systems',
@@ -35,9 +36,18 @@ const DEFAULT_PUBLIC_CONTENT: PublicStudioContent = {
     locationNote: 'Built in India · Serving teams worldwide',
     responseSla:
       'We reply within one business day with a clear technical plan and milestone schedule.',
+    heroPrimaryCta: 'Start a Project',
+    heroSecondaryCta: 'Explore Shipped Work',
+    navCta: 'Start a Project',
+    workHeadline: 'Live Android apps, web platforms, and operational case studies',
+    workIntro: 'Explore our shipped products and compare manual workflows before and after custom software.',
+    footerCtaHeadline: 'Let’s make your next idea real.',
+    footerPrimaryCta: 'Start a project',
+    footerSecondaryCta: 'Explore our work',
   },
   projects: SHIPPED_PRODUCTS.map((p, idx) => ({
     ...p,
+    screenshots: getDefaultProjectScreenshots(p.id),
     isFeatured: idx === 0,
   })),
   capabilities: CAPABILITIES.map((c, idx) => ({

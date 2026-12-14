@@ -35,7 +35,7 @@ export function HeroSection() {
               to="/contact"
               className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[#F7F7F5] bg-[#111111] hover:bg-[#2A2A28] dark:text-[#0D0D0F] dark:bg-[#F5F5F2] dark:hover:bg-[#E0E0DC] rounded-[4px] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5F5F2]"
             >
-              Start a Project
+              {siteSettings.heroPrimaryCta}
               <ArrowRight className="w-4 h-4" />
             </Link>
 
@@ -43,7 +43,7 @@ export function HeroSection() {
               to="/work"
               className="inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-[#111111] dark:text-[#F5F5F2] bg-transparent border border-[#D4D4CE] dark:border-[#2E2E33] hover:border-[#111111] dark:hover:border-[#F5F5F2] rounded-[4px] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5F5F2]"
             >
-              Explore Shipped Work
+              {siteSettings.heroSecondaryCta}
             </Link>
           </div>
         </div>

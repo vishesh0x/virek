@@ -13,7 +13,7 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="Virek | Fast Websites, Mobile Apps, and Business Systems (virek.in)"
+        title="Virek | Fast Websites, Mobile Apps, and Business Systems"
         description="Virek builds fast websites, Android apps, and custom internal business systems for teams in India and worldwide."
         canonicalPath="/"
         schema={[
@@ -97,7 +97,7 @@ export function HomePage() {
               Shipped Products
             </p>
             <h2 className="font-display text-[clamp(1.85rem,3vw,2.75rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[#111111] dark:text-[#F5F5F2] balance-text">
-              Software we operate on our own domains
+              Products we build and run
             </h2>
           </div>
 
@@ -136,15 +136,12 @@ export function HomePage() {
                         fallback={
                           <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-[#666660]">
                             {isWeb ? <Globe className="w-6 h-6" /> : <Smartphone className="w-6 h-6" />}
-                            <span className="font-mono text-xs">{product.subdomain}</span>
+                            <span className="font-mono text-xs">{product.name}</span>
                           </div>
                         }
                       />
                     </div>
                     <div className="p-6 space-y-3">
-                      <p className="font-mono text-xs text-[#666660] dark:text-[#8E8E88]">
-                        {product.subdomain}
-                      </p>
                       <h3 className="font-display text-xl font-medium text-[#111111] dark:text-[#F5F5F2]">
                         {product.name}
                       </h3>
@@ -179,12 +176,6 @@ export function HomePage() {
             >
               Explore Work and Case Studies
               <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-            <Link
-              to="/labs"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#555550] dark:text-[#A0A09A] hover:text-[#111111] dark:hover:text-white whitespace-nowrap"
-            >
-              Try Interactive Labs
             </Link>
           </div>
         </div>

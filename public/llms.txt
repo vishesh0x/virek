@@ -1,4 +1,4 @@
-# Virek (virek.in)
+# Virek
 
 > Virek is a software engineering studio in India that builds fast websites, Android applications, and custom internal business systems for teams worldwide.
 
@@ -9,7 +9,6 @@ Virek scopes each engagement individually with written milestones. Clients recei
 - [Home](https://virek.in/): Studio overview, core services, and shipped products.
 - [Services](https://virek.in/services): Fast websites, web and Android apps, custom business systems, and direct answers.
 - [Work](https://virek.in/work): Live studio products and before-and-after operational system case studies.
-- [Labs](https://virek.in/labs): Interactive software demos for clinic reminders, GST billing math, and Voffice file specs.
 - [About](https://virek.in/about): Studio engineering rules, global delivery model, and source ownership guarantee.
 - [Process](https://virek.in/process): Four-step build schedule from technical scope to code handover.
 - [Contact](https://virek.in/contact): Project brief form, email hello@virek.in, and WhatsApp quick-connect.

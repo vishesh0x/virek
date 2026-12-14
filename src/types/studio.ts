@@ -16,6 +16,14 @@ export interface SiteSettings {
   footerTagline: string;
   locationNote: string;
   responseSla: string;
+  heroPrimaryCta: string;
+  heroSecondaryCta: string;
+  navCta: string;
+  workHeadline: string;
+  workIntro: string;
+  footerCtaHeadline: string;
+  footerPrimaryCta: string;
+  footerSecondaryCta: string;
 }
 
 export interface StudioProject {
@@ -30,7 +38,15 @@ export interface StudioProject {
   headline: string;
   summary: string;
   highlights: string[];
+  screenshots: StudioProjectScreenshot[];
   isFeatured?: boolean;
+}
+
+export interface StudioProjectScreenshot {
+  id: string;
+  title: string;
+  src: string;
+  alt: string;
 }
 
 export interface StudioCapability {

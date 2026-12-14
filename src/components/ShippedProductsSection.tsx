@@ -1,11 +1,10 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, ChevronDown, ChevronUp, Smartphone, Globe } from 'lucide-react';
 import { useStudioData } from '../context/StudioDataContext';
 import {
-  GITAVERSE_GALLERY,
   GITAVERSE_SPEC_TABS,
   GITAVERSE_VERSE_SAMPLE,
-  VOFFICE_GALLERY,
   VOFFICE_SPEC_TABS,
 } from '../data/virekData';
 import { toSafeDisplayImageUrl, toSafeExternalHttpUrl } from '../utils/securityValidation';
@@ -57,7 +56,7 @@ export function ShippedProductsSection() {
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E2DC] dark:border-[#232327] pb-4">
             <div>
               <h4 className="font-display text-lg font-medium text-[#111111] dark:text-[#F5F5F2]">
-                Voffice Technical Specification · {product.subdomain}
+                Voffice Technical Specification
               </h4>
               <p className="text-xs text-[#666660] dark:text-[#8E8E88] mt-1">
                 Free · Android 10+ · Version 2.3.0 · Apache-2.0 · Kotlin, Jetpack Compose, and Rust core
@@ -82,7 +81,7 @@ export function ShippedProductsSection() {
                       : 'text-[#555550] dark:text-[#A0A09A] hover:text-[#111111] dark:hover:text-[#F5F5F2]'
                   }`}
                 >
-                  {tab.label}
+                  {tab.id === 'screens' ? `Screenshots (${product.screenshots.length})` : tab.label}
                 </button>
               ))}
             </div>
@@ -95,9 +94,9 @@ export function ShippedProductsSection() {
 
             {activeVofficeTab === 'screens' && (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {VOFFICE_GALLERY.map((screen) => (
+                {product.screenshots.map((screen) => (
                   <figure
-                    key={screen.src}
+                    key={screen.id}
                     className="rounded-[4px] border border-[#E2E2DC] dark:border-[#232327] bg-white dark:bg-[#141417] overflow-hidden"
                   >
                     <div className="aspect-[9/16] w-full bg-[#EFECE5] dark:bg-[#18181B]">
@@ -147,7 +146,7 @@ export function ShippedProductsSection() {
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E2DC] dark:border-[#232327] pb-4">
             <div>
               <h4 className="font-display text-lg font-medium text-[#111111] dark:text-[#F5F5F2]">
-                GitaVerse Specification · {product.subdomain}
+                GitaVerse Specification
               </h4>
               <p className="text-xs text-[#666660] dark:text-[#8E8E88] mt-1">
                 Free · Android 8.0+ · Version 2.0.1 · 18 chapters, 700 verses · GPL v3+
@@ -172,7 +171,7 @@ export function ShippedProductsSection() {
                       : 'text-[#555550] dark:text-[#A0A09A] hover:text-[#111111] dark:hover:text-[#F5F5F2]'
                   }`}
                 >
-                  {tab.label}
+                  {tab.id === 'screens' ? `Screenshots (${product.screenshots.length})` : tab.label}
                 </button>
               ))}
             </div>
@@ -296,9 +295,9 @@ export function ShippedProductsSection() {
 
             {activeGitaverseTab === 'screens' && (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {GITAVERSE_GALLERY.map((screen) => (
+                {product.screenshots.map((screen) => (
                   <figure
-                    key={screen.src}
+                    key={screen.id}
                     className="rounded-[4px] border border-[#E2E2DC] dark:border-[#232327] bg-white dark:bg-[#141417] overflow-hidden"
                   >
                     <div className="aspect-[9/16] w-full bg-[#101A3B]">
@@ -428,7 +427,7 @@ export function ShippedProductsSection() {
                 fallback={
                   <div className="w-full h-72 sm:h-96 lg:h-full flex flex-col items-center justify-center gap-2 text-[#666660]">
                     <Smartphone className="w-7 h-7" />
-                    <span className="font-mono text-xs">{leadProduct.subdomain}</span>
+                    <span className="font-mono text-xs">{leadProduct.name}</span>
                   </div>
                 }
               />
@@ -438,7 +437,6 @@ export function ShippedProductsSection() {
               <div className="space-y-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs text-[#666660] dark:text-[#8E8E88]">
                   <span>{leadProduct.category}</span>
-                  <span className="font-mono">{leadProduct.subdomain}</span>
                 </div>
 
                 <h3 className="font-display text-3xl font-medium tracking-[-0.025em] text-[#111111] dark:text-[#F5F5F2]">
@@ -472,6 +470,7 @@ export function ShippedProductsSection() {
                 </span>
                 <div className="flex items-center gap-4 shrink-0">
                   {renderSpecToggle(leadProduct.id)}
+                  <Link to={`/work/${leadProduct.id}`} className="inline-flex items-center gap-1 text-xs font-medium text-[#111111] dark:text-[#F5F5F2] hover:underline underline-offset-4 whitespace-nowrap">Case study <ArrowUpRight className="w-3.5 h-3.5" /></Link>
                   <a
                     href={leadUrl}
                     target="_blank"
@@ -536,7 +535,7 @@ export function ShippedProductsSection() {
                         fallback={
                           <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-[#666660]">
                             {isWeb ? <Globe className="w-7 h-7" /> : <Smartphone className="w-7 h-7" />}
-                            <span className="font-mono text-xs">{product.subdomain}</span>
+                            <span className="font-mono text-xs">{product.name}</span>
                           </div>
                         }
                       />
@@ -545,7 +544,6 @@ export function ShippedProductsSection() {
                     <div className="p-6 sm:p-7 space-y-4">
                       <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs text-[#666660] dark:text-[#8E8E88]">
                         <span>{product.category}</span>
-                        <span className="font-mono">{product.subdomain}</span>
                       </div>
 
                       <h3 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#111111] dark:text-[#F5F5F2]">
@@ -582,6 +580,7 @@ export function ShippedProductsSection() {
                     </span>
                     <div className="flex items-center gap-4 shrink-0">
                       {renderSpecToggle(product.id)}
+                      <Link to={`/work/${product.id}`} className="inline-flex items-center gap-1 text-xs font-medium text-[#111111] dark:text-[#F5F5F2] hover:underline underline-offset-4 whitespace-nowrap shrink-0">Case study <ArrowUpRight className="w-3.5 h-3.5" /></Link>
                       <a
                         href={safeHref}
                         target="_blank"

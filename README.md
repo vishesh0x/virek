@@ -1,4 +1,4 @@
-# Virek (`virek.in`)
+# Virek
 
 Virek is a software engineering studio in India building fast websites, offline-first Android applications, and custom internal business systems for teams worldwide.
 
@@ -9,10 +9,9 @@ Contact: `hello@virek.in`
 
 ## Key Features
 
-- **Public Studio Showcase (`/`, `/services`, `/work`, `/labs`, `/about`, `/process`)**:
-  - **Shipped Products Showcase**: Detailed views for `Voffice` (`voffice.virek.in`), `GitaVerse` (`gitaverse.virek.in`), and `WanderHost` (`wanderhost.virek.in`), including interactive multi-tab specifications and app screenshot galleries.
+- **Public Studio Showcase (`/`, `/services`, `/work`, `/about`, `/process`)**:
+  - **Shipped Products Showcase**: Project pages for Voffice, GitaVerse, and WanderHost, including interactive specifications and app screenshot galleries.
   - **GitaVerse Interactive Reader**: Live Bhagavad Gita 2.47 reader on `/work` with layer toggles (Sanskrit, transliteration, Hindi, English) and word-by-word meanings in English, Hindi, or both.
-  - **Interactive Labs (`/labs`)**: Live browser workbench featuring a clinic slot + WhatsApp alert preview, real-time CGST/SGST ledger calculations, and Voffice file format specifications.
   - **Before and After Systems**: Side-by-side comparisons of manual front-desk, spreadsheet, and template store bottlenecks against custom Virek systems.
 - **Locked Milestone Billing (`/pay`)**:
   - Supports private invoice links (`/pay?invoice=VRK-2026-041`) and invoice code lookup.
@@ -21,6 +20,7 @@ Contact: `hello@virek.in`
 - **Protected Studio Admin Dashboard (`/admin`)**:
   - Protected by scrypt-hashed password authentication and short-lived signed bearer tokens held only in browser memory.
   - Five management tabs: Lead Inbox (status updates, internal notes, CSV export with formula-injection protection), Projects and Image Uploads, Site Copy and Settings, Services/Process/FAQs, and Client Invoices (with one-click copyable payment links).
+  - Editable project records drive individual case study routes at `/work/:projectId`.
 - **Cloudflare D1, R2, and Image Transformations**:
   - Automatic persistence switch between **Cloudflare D1** (remote SQL REST API) and local file-backed storage (`data/studio-db.json`) when D1 variables are not set.
   - Image uploads routed directly to **Cloudflare R2** using AWS SigV4 S3 requests (or `data/uploads/` locally) with magic-byte validation for PNG, JPEG, and WebP.
@@ -33,7 +33,7 @@ Contact: `hello@virek.in`
 - **Frontend**: React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router 7, Lucide Icons
 - **Backend**: Express, Node.js, `tsx` runtime, Razorpay SDK
 - **Database & Storage**: Cloudflare D1 (`migrations/0001_virek_d1.sql`), Cloudflare R2, local JSON fallback for development
-- **Testing**: Node built-in test runner (`node:test`) with `tsx`, Playwright CLI verification
+- **Tooling**: npm, Node.js, `tsx`, and the Node built-in test runner
 
 ---
 
@@ -70,11 +70,10 @@ npm run build
 npm start
 ```
 
-### 5. Lint and run unit tests
+### 5. Typecheck
 
 ```bash
 npm run lint
-npx --yes tsx --test src/utils/businessLogic.test.ts
 ```
 
 ---
@@ -85,8 +84,8 @@ npx --yes tsx --test src/utils/businessLogic.test.ts
 |---|---|---|
 | `PORT` | No | Server port (defaults to `3000`) |
 | `ADMIN_PASSWORD` | Optional | Initial password for `/admin`. If omitted, set via first-visit setup on `/admin` |
-| `RAZORPAY_KEY_ID` | For live billing | Razorpay public key ID used during `/pay` checkout |
-| `RAZORPAY_KEY_SECRET` | For live billing | Server-side Razorpay secret for order creation and HMAC verification |
+| `RAZORPAY_KEY_ID` | For test or live billing | Razorpay public key ID used during `/pay` checkout |
+| `RAZORPAY_KEY_SECRET` | For test or live billing | Server-side Razorpay secret for order creation and HMAC verification |
 | `CLOUDFLARE_ACCOUNT_ID` | For D1 | Cloudflare account ID (32-character hex) |
 | `CLOUDFLARE_D1_DATABASE_ID` | For D1 | Target Cloudflare D1 database UUID |
 | `CLOUDFLARE_API_TOKEN` | For D1 | API token with D1 edit permissions |
@@ -166,7 +165,7 @@ Tables created: `admin_auth`, `site_settings`, `projects`, `capabilities`, `proc
 │   │   └── VirekLogo.tsx
 │   ├── context/StudioDataContext.tsx
 │   ├── data/virekData.ts
-│   ├── pages/                     # Route views (Home, Services, Work, Labs, About, Process, Contact, Pay, Admin, Legal)
+│   ├── pages/                     # Route views (Home, Services, Work, About, Process, Contact, Pay, Admin, Legal)
 │   ├── types/studio.ts
 │   └── utils/
 │       ├── businessLogic.ts

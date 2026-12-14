@@ -85,7 +85,7 @@ export function PrivacyPage() {
   return (
     <LegalDocument
       title="Privacy Policy"
-      seoTitle="Privacy Policy | Virek (virek.in)"
+      seoTitle="Privacy Policy | Virek"
       seoDescription="How Virek handles project inquiry inputs, browser preferences, and online invoice payments."
       canonicalPath="/privacy"
       breadcrumbLabel="Privacy Policy"
@@ -126,7 +126,7 @@ export function TermsPage() {
   return (
     <LegalDocument
       title="Terms of Service"
-      seoTitle="Terms of Service | Virek (virek.in)"
+      seoTitle="Terms of Service | Virek"
       seoDescription="Project scope, custom milestone quotes, code ownership, and billing terms for Virek software engineering services."
       canonicalPath="/terms"
       breadcrumbLabel="Terms of Service"
@@ -148,7 +148,7 @@ export function TermsPage() {
         {
           heading: '3. Invoice Payments',
           body: [
-            'Virek issues milestone invoices with locked amounts via direct payment links at virek.in/pay, or clients may settle via approved direct bank transfer.',
+            'Virek issues milestone invoices with locked amounts via direct payment links at the Virek payment page, or clients may settle via approved direct bank transfer.',
           ],
         },
         {
@@ -166,7 +166,7 @@ export function RefundPolicyPage() {
   return (
     <LegalDocument
       title="Cancellation and Refund Policy"
-      seoTitle="Cancellation and Refund Policy | Virek (virek.in)"
+      seoTitle="Cancellation and Refund Policy | Virek"
       seoDescription="Cancellation, milestone dispute resolution, and duplicate payment refund rules for Virek."
       canonicalPath="/refund-policy"
       breadcrumbLabel="Refund Policy"

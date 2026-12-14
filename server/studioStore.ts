@@ -4,6 +4,7 @@ import path from 'node:path';
 import {
   CAPABILITIES,
   FAQ_ITEMS,
+  getDefaultProjectScreenshots,
   PROCESS_STEPS,
   SHIPPED_PRODUCTS,
   STUDIO_PRINCIPLES,
@@ -20,6 +21,7 @@ import type {
   StudioPrincipleItem,
   StudioProcessStep,
   StudioProject,
+  StudioProjectScreenshot,
   SubmissionStatus,
 } from '../src/types/studio.ts';
 import { validateInquiryForm, type EngagementModel } from '../src/utils/businessLogic.ts';
@@ -61,7 +63,7 @@ interface LocalStudioDatabase extends PublicStudioContent {
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   studioName: 'Virek',
-  domain: 'virek.in',
+  domain: 'Virek',
   contactEmail: 'hello@virek.in',
   whatsappNumber: '',
   heroEyebrow: 'Virek Studio · Websites, Mobile Apps, and Custom Systems',
@@ -78,6 +80,14 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   locationNote: 'Built in India · Serving teams worldwide',
   responseSla:
     'We reply within one business day with a clear technical plan and milestone schedule.',
+  heroPrimaryCta: 'Start a Project',
+  heroSecondaryCta: 'Explore Shipped Work',
+  navCta: 'Start a Project',
+  workHeadline: 'Live Android apps, web platforms, and operational case studies',
+  workIntro: 'Explore our shipped products and compare manual workflows before and after custom software.',
+  footerCtaHeadline: 'Let’s make your next idea real.',
+  footerPrimaryCta: 'Start a project',
+  footerSecondaryCta: 'Explore our work',
 };
 
 function buildDefaultContent(): PublicStudioContent {
@@ -85,6 +95,7 @@ function buildDefaultContent(): PublicStudioContent {
     siteSettings: { ...DEFAULT_SITE_SETTINGS },
     projects: SHIPPED_PRODUCTS.map((p, idx) => ({
       ...p,
+      screenshots: getDefaultProjectScreenshots(p.id),
       isFeatured: idx === 0,
     })),
     capabilities: CAPABILITIES.map((c, idx) => ({
@@ -147,8 +158,15 @@ export class StudioStore {
       const raw = fs.readFileSync(this.dataFilePath, 'utf8');
       const parsed = JSON.parse(raw) as Partial<LocalStudioDatabase>;
       return {
-        siteSettings: { ...defaults.siteSettings, ...(parsed.siteSettings ?? {}) },
-        projects: Array.isArray(parsed.projects) && parsed.projects.length > 0 ? parsed.projects : defaults.projects,
+        siteSettings: { ...defaults.siteSettings, ...(parsed.siteSettings ?? {}), domain: 'Virek' },
+        projects: Array.isArray(parsed.projects) && parsed.projects.length > 0
+          ? parsed.projects.map((project) => ({
+              ...project,
+              screenshots: Array.isArray(project.screenshots)
+                ? project.screenshots
+                : getDefaultProjectScreenshots(project.id),
+            }))
+          : defaults.projects,
         capabilities:
           Array.isArray(parsed.capabilities) && parsed.capabilities.length > 0
             ? parsed.capabilities
@@ -223,8 +241,8 @@ export class StudioStore {
         await queryD1(
           cfg,
           `INSERT OR IGNORE INTO projects
-           (id, sort_order, name, subdomain, url, category, availability, image, image_alt, headline, summary, highlights_json, is_featured, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+           (id, sort_order, name, subdomain, url, category, availability, image, image_alt, headline, summary, highlights_json, gallery_json, is_featured, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             p.id,
             i,
@@ -238,6 +256,7 @@ export class StudioStore {
             p.headline,
             p.summary,
             JSON.stringify(p.highlights),
+            JSON.stringify(p.screenshots),
             p.isFeatured ? 1 : 0,
             now,
           ]
@@ -411,6 +430,7 @@ export class StudioStore {
             headline: string;
             summary: string;
             highlights_json: string;
+            gallery_json: string | null;
             is_featured: number;
           }>(d1, 'SELECT * FROM projects ORDER BY sort_order ASC', []),
           queryD1<{
@@ -446,6 +466,7 @@ export class StudioStore {
         ? {
             ...defaults.siteSettings,
             ...parseJsonField<Partial<SiteSettings>>(settingsRows[0].data_json, {}),
+            domain: 'Virek',
           }
         : defaults.siteSettings;
 
@@ -465,6 +486,9 @@ export class StudioStore {
                 headline: r.headline,
                 summary: r.summary,
                 highlights: parseJsonField<string[]>(r.highlights_json, []),
+                screenshots: r.gallery_json === null
+                  ? getDefaultProjectScreenshots(r.id)
+                  : parseJsonField(r.gallery_json, []),
                 isFeatured: r.is_featured === 1,
               }))
             : defaults.projects,
@@ -730,6 +754,14 @@ export class StudioStore {
       footerTagline: sanitizePlainText(raw.footerTagline ?? current.footerTagline, 260),
       locationNote: sanitizePlainText(raw.locationNote ?? current.locationNote, 120),
       responseSla: sanitizePlainText(raw.responseSla ?? current.responseSla, 220),
+      heroPrimaryCta: sanitizePlainText(raw.heroPrimaryCta ?? current.heroPrimaryCta, 60),
+      heroSecondaryCta: sanitizePlainText(raw.heroSecondaryCta ?? current.heroSecondaryCta, 60),
+      navCta: sanitizePlainText(raw.navCta ?? current.navCta, 60),
+      workHeadline: sanitizePlainText(raw.workHeadline ?? current.workHeadline, 200),
+      workIntro: sanitizePlainText(raw.workIntro ?? current.workIntro, 360),
+      footerCtaHeadline: sanitizePlainText(raw.footerCtaHeadline ?? current.footerCtaHeadline, 140),
+      footerPrimaryCta: sanitizePlainText(raw.footerPrimaryCta ?? current.footerPrimaryCta, 60),
+      footerSecondaryCta: sanitizePlainText(raw.footerSecondaryCta ?? current.footerSecondaryCta, 60),
     };
 
     const now = new Date().toISOString();
@@ -772,6 +804,25 @@ export class StudioStore {
             .filter(Boolean)
             .slice(0, 8)
         : [];
+      if (Array.isArray(p.screenshots) && p.screenshots.length > 16) {
+        throw new Error(`Project "${name || idx + 1}" can have at most 16 screenshots.`);
+      }
+      const screenshots = Array.isArray(p.screenshots)
+        ? p.screenshots.slice(0, 16).map((rawScreenshot, screenshotIdx) => {
+            const screenshot = (rawScreenshot ?? {}) as Record<string, unknown>;
+            const src = sanitizePlainText(screenshot.src, 600);
+            if (!src) return null;
+            if (!isSafeDisplayImageUrl(src)) {
+              throw new Error(`Project "${name || idx + 1}" screenshot #${screenshotIdx + 1} needs a valid image URL or asset path.`);
+            }
+            return {
+              id: isValidSlugId(screenshot.id) ? screenshot.id : `${id}-screen-${screenshotIdx + 1}`,
+              title: sanitizePlainText(screenshot.title, 120) || `Screenshot ${screenshotIdx + 1}`,
+              src,
+              alt: sanitizePlainText(screenshot.alt, 200) || `${name} screenshot ${screenshotIdx + 1}`,
+            };
+          }).filter((screenshot): screenshot is StudioProjectScreenshot => screenshot !== null)
+        : [];
 
       if (!name || !headline || !summary) {
         throw new Error(`Project #${idx + 1} requires a name, headline, and summary.`);
@@ -797,6 +848,7 @@ export class StudioStore {
         headline,
         summary,
         highlights,
+        screenshots,
         isFeatured: idx === 0 ? true : Boolean(p.isFeatured),
       };
     });
@@ -810,8 +862,8 @@ export class StudioStore {
         await queryD1(
           d1,
           `INSERT INTO projects
-           (id, sort_order, name, subdomain, url, category, availability, image, image_alt, headline, summary, highlights_json, is_featured, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+           (id, sort_order, name, subdomain, url, category, availability, image, image_alt, headline, summary, highlights_json, gallery_json, is_featured, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             p.id,
             i,
@@ -825,6 +877,7 @@ export class StudioStore {
             p.headline,
             p.summary,
             JSON.stringify(p.highlights),
+            JSON.stringify(p.screenshots),
             p.isFeatured ? 1 : 0,
             now,
           ]

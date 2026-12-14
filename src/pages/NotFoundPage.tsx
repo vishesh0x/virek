@@ -7,7 +7,7 @@ export function NotFoundPage() {
     <>
       <SeoHead
         title="404 Page Not Found | Virek"
-        description="This page does not exist on virek.in."
+        description="This page does not exist on the Virek site."
         canonicalPath="/404"
         noindex
       />

@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS projects (
   headline TEXT NOT NULL,
   summary TEXT NOT NULL,
   highlights_json TEXT NOT NULL,
+  gallery_json TEXT,
   is_featured INTEGER NOT NULL DEFAULT 0,
   updated_at TEXT NOT NULL
 );

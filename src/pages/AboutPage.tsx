@@ -10,7 +10,7 @@ export function AboutPage() {
   return (
     <>
       <SeoHead
-        title="About Virek Studio: Engineering Principles & Ownership | virek.in"
+        title="About Virek Studio: Engineering Principles & Ownership"
         description="Virek is an Indian software engineering studio building fast websites, offline-first Android tools, and custom business systems with 100% client code ownership."
         canonicalPath="/about"
         schema={buildBreadcrumbSchema([

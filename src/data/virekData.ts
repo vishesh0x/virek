@@ -374,6 +374,20 @@ export const GITAVERSE_GALLERY = [
   },
 ] as const;
 
+export function getDefaultProjectScreenshots(projectId: string) {
+  const images = projectId === 'voffice'
+    ? VOFFICE_GALLERY
+    : projectId === 'gitaverse'
+      ? GITAVERSE_GALLERY
+      : [];
+  return images.map((image, index) => ({
+    id: `${projectId}-screen-${index + 1}`,
+    title: image.title,
+    src: image.src,
+    alt: image.alt,
+  }));
+}
+
 export const GITAVERSE_SPEC_TABS = [
   {
     id: 'reader',

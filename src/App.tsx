@@ -8,7 +8,6 @@ import { AboutPage } from './pages/AboutPage';
 import { AdminPage } from './pages/AdminPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
-import { LabsPage } from './pages/LabsPage';
 import { PrivacyPage, RefundPolicyPage, TermsPage } from './pages/LegalPages';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PayPage } from './pages/PayPage';
@@ -16,6 +15,7 @@ import { ProcessPage } from './pages/ProcessPage';
 import { ServerErrorPage } from './pages/ServerErrorPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { WorkPage } from './pages/WorkPage';
+import { ProjectPage } from './pages/ProjectPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -53,17 +53,14 @@ export default function App() {
         <StudioDataProvider>
           <ScrollToTop />
           <div className="min-h-screen flex flex-col bg-[#F7F7F5] text-[#111111] dark:bg-[#0D0D0F] dark:text-[#F5F5F2] transition-colors duration-150">
-            <Navbar />
+            <Navbar theme={theme} onToggleTheme={setTheme} />
 
             <main className="flex-1">
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/services" element={<ServicesPage />} />
                 <Route path="/work" element={<WorkPage />} />
-                <Route
-                  path="/labs"
-                  element={<LabsPage theme={theme} onToggleTheme={setTheme} />}
-                />
+                <Route path="/work/:projectId" element={<ProjectPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/process" element={<ProcessPage />} />
                 <Route path="/pay" element={<PayPage />} />
@@ -78,7 +75,7 @@ export default function App() {
               </Routes>
             </main>
 
-            <Footer theme={theme} onToggleTheme={setTheme} />
+            <Footer />
           </div>
         </StudioDataProvider>
       </ErrorBoundary>

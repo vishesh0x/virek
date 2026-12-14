@@ -1,4 +1,4 @@
-# Virek Studio (virek.in): Full Reference
+# Virek: Full Reference
 
 ## Entity Summary
 
