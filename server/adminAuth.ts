@@ -2,14 +2,17 @@ import crypto from 'node:crypto';
 import type { NextFunction, Request, Response } from 'express';
 
 const TOKEN_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours
-const FALLBACK_SESSION_SECRET = crypto.randomBytes(32);
+let fallbackSessionSecret: Buffer | undefined;
 
 function getSigningKey(): Buffer {
   const envSecret = process.env.SESSION_SECRET?.trim();
   if (envSecret && envSecret.length >= 16) {
     return crypto.createHash('sha256').update(envSecret).digest();
   }
-  return FALLBACK_SESSION_SECRET;
+  // Workers disallow random generation during module initialization. Create the
+  // per-isolate fallback only when a request needs to sign or verify a token.
+  fallbackSessionSecret ??= crypto.randomBytes(32);
+  return fallbackSessionSecret;
 }
 
 export function getEnvAdminPassword(): string {
