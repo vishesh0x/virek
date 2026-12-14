@@ -125,11 +125,13 @@ function parseJsonField<T>(raw: string | undefined | null, fallback: T): T {
 
 export class StudioStore {
   private readonly dataFilePath: string;
+  private readonly useLocalStorage: boolean;
   private d1Initialized = false;
 
-  constructor(dataDir: string) {
+  constructor(dataDir: string, options: { useLocalStorage?: boolean } = {}) {
     const resolvedDir = path.resolve(dataDir);
-    fs.mkdirSync(resolvedDir, { recursive: true });
+    this.useLocalStorage = options.useLocalStorage ?? true;
+    if (this.useLocalStorage) fs.mkdirSync(resolvedDir, { recursive: true });
     this.dataFilePath = path.resolve(resolvedDir, 'studio-db.json');
   }
 
@@ -142,6 +144,7 @@ export class StudioStore {
   }
 
   private readLocalDb(): LocalStudioDatabase {
+    if (!this.useLocalStorage) throw new Error('Cloudflare D1 is required in this runtime.');
     const defaults = buildDefaultContent();
     if (!fs.existsSync(this.dataFilePath)) {
       const initial: LocalStudioDatabase = {
@@ -195,6 +198,7 @@ export class StudioStore {
   }
 
   private writeLocalDb(next: LocalStudioDatabase): void {
+    if (!this.useLocalStorage) throw new Error('Cloudflare D1 is required in this runtime.');
     const dir = path.dirname(this.dataFilePath);
     fs.mkdirSync(dir, { recursive: true });
     const tempPath = path.resolve(dir, `.studio-db-${crypto.randomUUID()}.tmp`);
@@ -204,7 +208,10 @@ export class StudioStore {
 
   private async getD1(): Promise<CloudflareD1Config | null> {
     const cfg = getCloudflareD1Config();
-    if (!cfg) return null;
+    if (!cfg) {
+      if (!this.useLocalStorage) throw new Error('Cloudflare D1 is not configured for this Worker.');
+      return null;
+    }
     if (!this.d1Initialized) {
       await ensureD1Schema(cfg);
       await this.seedD1IfEmpty(cfg);

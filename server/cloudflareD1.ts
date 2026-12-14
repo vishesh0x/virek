@@ -1,7 +1,22 @@
 export interface CloudflareD1Config {
-  accountId: string;
-  databaseId: string;
-  apiToken: string;
+  accountId?: string;
+  databaseId?: string;
+  apiToken?: string;
+  binding?: CloudflareD1Binding;
+}
+
+export interface CloudflareD1Binding {
+  prepare(sql: string): {
+    bind(...values: Array<string | number | null>): {
+      all<T = Record<string, unknown>>(): Promise<{ success: boolean; results?: T[]; error?: string }>;
+    };
+  };
+}
+
+let workerD1Binding: CloudflareD1Binding | null = null;
+
+export function setCloudflareD1Binding(binding: CloudflareD1Binding): void {
+  workerD1Binding = binding;
 }
 
 interface D1QueryResponse<T = Record<string, unknown>> {
@@ -17,6 +32,7 @@ interface D1QueryResponse<T = Record<string, unknown>> {
 const VALID_CF_ID_REGEX = /^[a-fA-F0-9-]{16,64}$/;
 
 export function getCloudflareD1Config(): CloudflareD1Config | null {
+  if (workerD1Binding) return { binding: workerD1Binding };
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID?.trim() ?? '';
   const databaseId = process.env.CLOUDFLARE_D1_DATABASE_ID?.trim() ?? '';
   const apiToken = process.env.CLOUDFLARE_API_TOKEN?.trim() ?? '';
@@ -38,6 +54,15 @@ export async function queryD1<T = Record<string, unknown>>(
   sql: string,
   params: Array<string | number | null> = []
 ): Promise<T[]> {
+  if (config.binding) {
+    const result = await config.binding.prepare(sql).bind(...params).all<T>();
+    if (!result.success) throw new Error(result.error || 'Cloudflare D1 query failed');
+    return result.results ?? [];
+  }
+
+  if (!config.accountId || !config.databaseId || !config.apiToken) {
+    throw new Error('Cloudflare D1 configuration is incomplete.');
+  }
   const endpoint = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(
     config.accountId
   )}/d1/database/${encodeURIComponent(config.databaseId)}/query`;

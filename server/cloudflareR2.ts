@@ -12,6 +12,27 @@ export interface CloudflareR2Config {
   secretAccessKey: string;
   bucket: string;
   publicUrl: string;
+  binding?: CloudflareR2Binding;
+}
+
+export interface CloudflareR2Binding {
+  put(
+    key: string,
+    value: Uint8Array,
+    options: { httpMetadata: { contentType: string } }
+  ): Promise<unknown>;
+  get(key: string): Promise<{
+    arrayBuffer(): Promise<ArrayBuffer>;
+    httpMetadata?: { contentType?: string };
+  } | null>;
+}
+
+let workerR2Binding: CloudflareR2Binding | null = null;
+let workerR2PublicUrl = '';
+
+export function setCloudflareR2Binding(binding: CloudflareR2Binding, publicUrl: string): void {
+  workerR2Binding = binding;
+  workerR2PublicUrl = publicUrl.trim().replace(/\/+$/, '');
 }
 
 const VALID_ACCOUNT_ID = /^[a-fA-F0-9]{16,64}$/;
@@ -20,6 +41,16 @@ const SAFE_UPLOAD_FILENAME = /^[a-zA-Z0-9][a-zA-Z0-9._-]{4,80}\.(png|jpg|webp)$/
 const MAX_UPLOAD_BYTES = 2 * 1024 * 1024; // 2 MB
 
 export function getCloudflareR2Config(): CloudflareR2Config | null {
+  if (workerR2Binding) {
+    return {
+      accountId: '',
+      accessKeyId: '',
+      secretAccessKey: '',
+      bucket: '',
+      publicUrl: workerR2PublicUrl,
+      binding: workerR2Binding,
+    };
+  }
   const accountId =
     (process.env.CLOUDFLARE_R2_ACCOUNT_ID || process.env.CLOUDFLARE_ACCOUNT_ID || '').trim();
   const accessKeyId = process.env.CLOUDFLARE_R2_ACCESS_KEY_ID?.trim() ?? '';
@@ -153,6 +184,14 @@ export async function saveStudioImageUpload(
 
   const r2Config = getCloudflareR2Config();
   if (r2Config) {
+    if (r2Config.binding) {
+      const objectKey = `studio/${generatedName}`;
+      await r2Config.binding.put(objectKey, buffer, { httpMetadata: { contentType: detectedMime } });
+      const url = r2Config.publicUrl
+        ? `${r2Config.publicUrl}/${objectKey}`
+        : `/uploads/${objectKey}`;
+      return { url, storage: 'cloudflare-r2', mimeType: detectedMime };
+    }
     const url = await putObjectToR2(r2Config, `studio/${generatedName}`, detectedMime, buffer);
     return { url, storage: 'cloudflare-r2', mimeType: detectedMime };
   }
@@ -169,6 +208,20 @@ export async function saveStudioImageUpload(
     url: `/uploads/${generatedName}`,
     storage: 'local-uploads',
     mimeType: detectedMime,
+  };
+}
+
+export async function readStudioImageFromWorkerR2(
+  filename: string
+): Promise<{ bytes: Uint8Array; contentType: string } | null> {
+  if (!workerR2Binding || !SAFE_UPLOAD_FILENAME.test(filename)) return null;
+  const object = await workerR2Binding.get(`studio/${filename}`);
+  if (!object) return null;
+  const ext = path.extname(filename).toLowerCase();
+  const fallbackType = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
+  return {
+    bytes: new Uint8Array(await object.arrayBuffer()),
+    contentType: object.httpMetadata?.contentType || fallbackType,
   };
 }
 

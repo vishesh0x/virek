@@ -61,14 +61,15 @@ See [Environment Variables](#environment-variables) below for details. All Cloud
 npm run dev
 ```
 
-The Express + Vite server runs on `http://localhost:3000`.
+The Cloudflare Vite plugin runs the frontend and API in the Workers runtime locally.
 
-### 4. Build and run for production
+### 4. Build and deploy to Cloudflare Workers
 
 ```bash
-npm run build
-npm start
+npm run deploy
 ```
+
+For local development and preview, run `npm run dev`. The `npm start` command remains available for running the Express API on a standard Node.js host after `npm run build:node`.
 
 ### 5. Typecheck
 
@@ -86,6 +87,7 @@ npm run lint
 | `ADMIN_PASSWORD` | Optional | Initial password for `/admin`. If omitted, set via first-visit setup on `/admin` |
 | `RAZORPAY_KEY_ID` | For test or live billing | Razorpay public key ID used during `/pay` checkout |
 | `RAZORPAY_KEY_SECRET` | For test or live billing | Server-side Razorpay secret for order creation and HMAC verification |
+| `SESSION_SECRET` | Recommended in production | Stable secret for signing admin session tokens |
 | `CLOUDFLARE_ACCOUNT_ID` | For D1 | Cloudflare account ID (32-character hex) |
 | `CLOUDFLARE_D1_DATABASE_ID` | For D1 | Target Cloudflare D1 database UUID |
 | `CLOUDFLARE_API_TOKEN` | For D1 | API token with D1 edit permissions |
@@ -101,6 +103,8 @@ npm run lint
 
 ## Cloudflare Setup
 
+This repository deploys as a Cloudflare Worker with Static Assets. The Worker handles `/api/*` requests while Cloudflare serves the React app. Set `CLOUDFLARE_D1_DATABASE_ID`, `CLOUDFLARE_R2_BUCKET`, and `CLOUDFLARE_R2_PUBLIC_URL` in the Cloudflare Workers Builds environment so `cloudflare.config.ts` can bind the existing resources as `DB` and `MEDIA`. Set the same values in `.env` for local development. Add `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and a long random `SESSION_SECRET` as Worker secrets. If you use the legacy Cloudflare REST/S3 integrations instead of native bindings, set the corresponding variables in `.env.example` as Worker variables or secrets.
+
 ### Cloudflare D1 Database
 
 Apply the initial SQL schema in `migrations/0001_virek_d1.sql` using Wrangler or allow the server to initialize tables automatically on first D1 connection:
@@ -113,8 +117,8 @@ Tables created: `admin_auth`, `site_settings`, `projects`, `capabilities`, `proc
 
 ### Cloudflare R2 Media Uploads
 
-1. Create an R2 bucket and bind a custom HTTPS domain (for example `https://media.virek.in`).
-2. Create an R2 API token with Object Read & Write access and set `CLOUDFLARE_R2_*` variables.
+1. Create an R2 bucket, bind it to the Worker as `MEDIA`, and bind a custom HTTPS domain (for example `https://media.virek.in`).
+2. Set `CLOUDFLARE_R2_PUBLIC_URL` to the public domain for the bucket.
 3. Images uploaded in `/admin` are validated by binary header bytes (PNG/JPEG/WebP, max 2 MB) before upload.
 
 ### Cloudflare Image Optimization

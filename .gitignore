@@ -5,3 +5,6 @@ data/
 .env.*
 !.env.example
 *.log
+.wrangler/
+.dev.vars*
+.cloudflare/

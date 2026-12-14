@@ -1,4 +1,3 @@
-import 'dotenv/config';
 import express, { type Request, type Response } from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,6 +11,7 @@ import {
   verifyAdminToken,
 } from './server/adminAuth.ts';
 import {
+  readStudioImageFromWorkerR2,
   resolveSafeLocalUpload,
   saveStudioImageUpload,
 } from './server/cloudflareR2.ts';
@@ -43,9 +43,9 @@ function getRazorpayCredentials(): { keyId: string; keySecret: string } | null {
   return { keyId, keySecret };
 }
 
-async function startServer() {
+export async function createExpressApp(options: { serveAssets?: boolean; useLocalStorage?: boolean } = {}) {
   const app = express();
-  const studioStore = new StudioStore(DATA_DIR);
+  const studioStore = new StudioStore(DATA_DIR, { useLocalStorage: options.useLocalStorage ?? true });
 
   const authRateLimit = createRateLimiter(15 * 60 * 1000, 25);
   const contactRateLimit = createRateLimiter(10 * 60 * 1000, 20);
@@ -104,6 +104,27 @@ async function startServer() {
   });
 
   // Safe local upload static delivery (when Cloudflare R2 env vars are not set)
+  app.get('/uploads/studio/:filename', async (req: Request, res: Response) => {
+    try {
+      const filename = typeof req.params.filename === 'string' ? req.params.filename : '';
+      const image = await readStudioImageFromWorkerR2(filename);
+      if (image) {
+        res.setHeader('Content-Type', image.contentType);
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        return res.send(Buffer.from(image.bytes));
+      }
+      const localImage = resolveSafeLocalUpload(UPLOADS_DIR, filename);
+      if (!localImage) return res.status(404).send('Not found');
+      res.setHeader('Content-Type', localImage.contentType);
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      return res.sendFile(localImage.filePath);
+    } catch {
+      return res.status(404).send('Not found');
+    }
+  });
+
   app.get('/uploads/:filename', (req: Request, res: Response) => {
     const filename = typeof req.params.filename === 'string' ? req.params.filename : '';
     const resolved = resolveSafeLocalUpload(UPLOADS_DIR, filename);
@@ -605,14 +626,14 @@ async function startServer() {
     res.status(404).json({ success: false, message: 'API endpoint not found.' });
   });
 
-  if (!IS_PRODUCTION) {
+  if (options.serveAssets !== false && !IS_PRODUCTION) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);
-  } else {
+  } else if (options.serveAssets !== false) {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(
       express.static(distDir, {
@@ -633,9 +654,5 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Virek server listening on http://localhost:${PORT}`);
-  });
+  return app;
 }
-
-startServer();
