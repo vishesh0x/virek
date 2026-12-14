@@ -105,6 +105,8 @@ npm run lint
 
 This repository deploys as a Cloudflare Worker with Static Assets. The Worker handles `/api/*` requests while Cloudflare serves the React app. Set `CLOUDFLARE_D1_DATABASE_ID`, `CLOUDFLARE_R2_BUCKET`, and `CLOUDFLARE_R2_PUBLIC_URL` in the Cloudflare Workers Builds environment so `cloudflare.config.ts` can bind the existing resources as `DB` and `MEDIA`. Set the same values in `.env` for local development. Add `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and a long random `SESSION_SECRET` as Worker secrets. If you use the legacy Cloudflare REST/S3 integrations instead of native bindings, set the corresponding variables in `.env.example` as Worker variables or secrets.
 
+For **Workers Builds**, set **Build command** to `npm run build` and **Deploy command** to `npm run deploy`. The latter runs `cf deploy`, which publishes the Build Output produced by `cf build`. Do not use `npx wrangler deploy` with this Vite plugin v2 project.
+
 ### Cloudflare D1 Database
 
 Apply the initial SQL schema in `migrations/0001_virek_d1.sql` using Wrangler or allow the server to initialize tables automatically on first D1 connection:
