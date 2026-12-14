@@ -1,0 +1,623 @@
+import type { GstLineItem, EngagementModel } from '../utils/businessLogic';
+
+export interface CapabilityItem {
+  index: string;
+  title: string;
+  outcome: string;
+  description: string;
+  deliverables: string[];
+}
+
+export interface ShippedProduct {
+  id: 'voffice' | 'gitaverse' | 'wanderhost';
+  name: string;
+  subdomain: string;
+  url: string;
+  category: string;
+  availability: string;
+  image: string;
+  imageAlt: string;
+  headline: string;
+  summary: string;
+  highlights: string[];
+}
+
+export interface ProofBuild {
+  id: 'clinic' | 'gst' | 'storefront';
+  index: string;
+  title: string;
+  sector: string;
+  before: {
+    label: string;
+    metric: string;
+    painPoints: string[];
+  };
+  after: {
+    label: string;
+    metric: string;
+    outcomes: string[];
+  };
+}
+
+export interface ProcessStep {
+  step: string;
+  title: string;
+  duration: string;
+  description: string;
+  artifact: string;
+}
+
+export interface EngagementTrack {
+  id: EngagementModel;
+  name: string;
+  idealFor: string;
+  timeline: string;
+  quoteModel: string;
+  billingNote: string;
+  included: string[];
+  ctaLabel: string;
+}
+
+export interface FaqEntry {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface StudioPrinciple {
+  index: string;
+  title: string;
+  summary: string;
+}
+
+export const INITIAL_GST_ITEMS: GstLineItem[] = [
+  {
+    id: 'sku-valve',
+    sku: 'IND-402',
+    name: 'Brass Valve Set (10 Units)',
+    unitPriceInr: 4200,
+    qty: 4,
+    gstRatePercent: 18,
+  },
+  {
+    id: 'sku-sensor',
+    sku: 'IND-118',
+    name: 'Pressure Sensor Unit',
+    unitPriceInr: 2850,
+    qty: 6,
+    gstRatePercent: 18,
+  },
+  {
+    id: 'sku-seal',
+    sku: 'IND-095',
+    name: 'Gasket Kit (50 Units)',
+    unitPriceInr: 950,
+    qty: 10,
+    gstRatePercent: 12,
+  },
+];
+
+export const CLINIC_SLOTS = [
+  { id: 'slot-1', time: '10:30 AM', doctor: 'Dr. Kavita Rao', room: 'Room 2' },
+  { id: 'slot-2', time: '12:15 PM', doctor: 'Dr. Arjun Nair', room: 'Room 1' },
+  { id: 'slot-3', time: '04:00 PM', doctor: 'Dr. Kavita Rao', room: 'Room 2' },
+];
+
+export const CAPABILITIES: CapabilityItem[] = [
+  {
+    index: '01',
+    title: 'Fast Websites',
+    outcome: 'Pages load in under one second and convert visitors into leads.',
+    description:
+      'We build custom websites and product pages with clean HTML, structured data, and technical SEO. Pages rank well in search and answer engines on mobile networks.',
+    deliverables: [
+      'Custom responsive pages with clear, direct copy',
+      'Fast page load and technical search optimization',
+      'Validated inquiry forms and direct WhatsApp links',
+      'Global edge hosting and clean URL structure',
+    ],
+  },
+  {
+    index: '02',
+    title: 'Web and Mobile Apps',
+    outcome: 'Android apps and web platforms that run reliably every day.',
+    description:
+      'We build focused Android utilities like Voffice and GitaVerse. We also build full-stack web applications like our WanderHost demo with clean databases and server APIs.',
+    deliverables: [
+      'Native Android apps ready for Google Play',
+      'Booking portals and customer accounts',
+      'Local phone storage and offline-ready tools',
+      'Clean interfaces for phones and desktops',
+    ],
+  },
+  {
+    index: '03',
+    title: 'Business Systems and Automation',
+    outcome: 'Replace manual spreadsheets with one reliable operations tool.',
+    description:
+      'We build custom CRMs, GST billing panels, stock trackers, payment portals, and WhatsApp alerts. Your team runs daily work from one owned system.',
+    deliverables: [
+      'Custom stock, GST billing, and CRM panels',
+      'Online invoice links and milestone payment workflows',
+      'Automated WhatsApp alerts and staff roles',
+      'Full source code ownership with zero seat fees',
+    ],
+  },
+];
+
+export const SHIPPED_PRODUCTS: ShippedProduct[] = [
+  {
+    id: 'voffice',
+    name: 'Voffice',
+    subdomain: 'voffice.virek.in',
+    url: 'https://voffice.virek.in',
+    category: 'Android App · Offline Office Suite',
+    availability: 'Android 10+ · v2.3.0 · Google Play',
+    image: '/assets/aistudio/image_6e7ffd9f.png',
+    imageAlt: 'Voffice home screen on Android showing search, scanner, PDF tools, and local files',
+    headline: 'Your whole office works offline with zero internet permission.',
+    summary:
+      'Open, edit, and create Word, Excel, PowerPoint, and PDF files on Android using Kotlin, Jetpack Compose, and a Rust core. Scan paper into searchable PDFs, run mail merge, and work with no ads, no account, and no internet permission.',
+    highlights: [
+      'Four editors: Documents (.docx/.odt + mail merge), Sheets (Rust engine, 80+ functions), Slides, and PDF',
+      'Full PDF tools: merge, split, redact, sign, watermark, reflow reading view, compare, and convert',
+      'On-device scanner: book spine split, A4 ID copies, whiteboard filter, and 5-script ML Kit OCR',
+      'Apache-2.0 stack on phones, tablets, foldables, and Chromebooks with zero internet permission',
+    ],
+  },
+  {
+    id: 'gitaverse',
+    name: 'GitaVerse',
+    subdomain: 'gitaverse.virek.in',
+    url: 'https://gitaverse.virek.in',
+    category: 'Android App · Offline Bhagavad Gita Reader',
+    availability: 'Free · Android 8.0+ · v2.0.1',
+    image: '/assets/aistudio/image_d7da953b.png',
+    imageAlt: 'GitaVerse light and dark reader screens on Android showing Bhagavad Gita 2.47',
+    headline: 'The Bhagavad Gita, offline with word-by-word meanings.',
+    summary:
+      'Read all 18 chapters and 700 verses in Sanskrit, transliteration, Hindi, and English. Tap any word for its meaning, keep private notes on your device, and study with no ads and no internet permission.',
+    highlights: [
+      'Four layers (Sanskrit, transliteration, Hindi, English) plus tap-any-word meanings',
+      '18 chapters, 700 verses, chapter summaries, glossary, private notes, and streak widget',
+      'Zero internet permission, zero ads, and Material 3 light, dark, and AMOLED themes',
+      'Open source in Kotlin and Jetpack Compose (GPL v3+) for phones, tablets, and foldables',
+    ],
+  },
+  {
+    id: 'wanderhost',
+    name: 'WanderHost',
+    subdomain: 'wanderhost.virek.in',
+    url: 'https://wanderhost.virek.in',
+    category: 'Web App Demo · Stays & Booking UI',
+    availability: 'Demo Build · Sample Data',
+    image: '/assets/aistudio/image_cad1e525.png',
+    imageAlt: 'WanderHost web demo interface showing transparent all-in stay pricing and search filters',
+    headline: 'Transparent stays search and all-in pricing demo build.',
+    summary:
+      'A full-stack demonstration platform built with sample property listings to test transparent GST-inclusive pricing, date availability filters, and host listing flows with public source code.',
+    highlights: [
+      'All-in nightly pricing showing cleaning fees, service fees, and GST upfront',
+      'Filter sample listings by destination, dates, and guest count',
+      'Host workflow prototype for listing rates and calendar blocks',
+    ],
+  },
+];
+
+export const VOFFICE_GALLERY = [
+  {
+    title: 'Your whole office, offline',
+    src: '/assets/aistudio/image_6e7ffd9f.png',
+    alt: 'Voffice home screen showing local files, full-text search, scan, and PDF tools',
+  },
+  {
+    title: 'Word files that look right',
+    src: '/assets/aistudio/image_0522dec9.png',
+    alt: 'Voffice document viewer showing formatted DOCX page, lists, table, and embedded picture',
+  },
+  {
+    title: 'Edit, sign and convert PDFs',
+    src: '/assets/aistudio/image_13230fe2.png',
+    alt: 'Voffice PDF tools workshop showing scan to PDF, merge, organize, split, and extract',
+  },
+  {
+    title: 'Spreadsheets with real formulas',
+    src: '/assets/aistudio/image_e679484a.png',
+    alt: 'Voffice spreadsheet editor showing sales.xlsx grid, formula bar, and sums',
+  },
+  {
+    title: 'Slides you can edit and present',
+    src: '/assets/aistudio/image_ba0eadf9.png',
+    alt: 'Voffice presentation editor showing launch.pptx slides, shapes, and chart preview',
+  },
+  {
+    title: 'Format like a desktop editor',
+    src: '/assets/aistudio/image_5a64e2c0.png',
+    alt: 'Voffice rich formatting toolbar with fonts, colors, highlights, and lists',
+  },
+  {
+    title: 'Mail merge from a sheet',
+    src: '/assets/aistudio/image_22725e5c.png',
+    alt: 'Voffice mail merge dialog generating letters from CSV, Excel, or ODS rows',
+  },
+  {
+    title: 'Scan paper into searchable PDFs',
+    src: '/assets/aistudio/image_39e43e54.png',
+    alt: 'Voffice Scans view with camera edge detection, clean-paper filters, and import',
+  },
+] as const;
+
+export const VOFFICE_SPEC_TABS = [
+  {
+    id: 'editors',
+    label: '4 Editors',
+    title: 'Documents, Sheets (Rust core), Slides, and PDF run offline in one Android app.',
+    items: [
+      'Documents (.docx, .doc, .odt, .fodt, .rtf, .md): tracked changes, footnotes, TOC, and mail merge.',
+      'Spreadsheets (.xlsx, .xls, .ods, .fods, .csv): Rust formula engine (~80 functions), charts, filters.',
+      'Presentations (.pptx, .ppt, .pps, .odp): presenter view with pen, laser pointer, and second screen.',
+      'Files save cleanly to Documents/Voffice/ via Android MediaStore without storage permissions.',
+    ],
+  },
+  {
+    id: 'screens',
+    label: 'App Screens (8)',
+    title: 'Real Voffice v2.3.0 Android screens across Home, Docs, Sheets, Slides, PDF tools, and Scans.',
+    items: [
+      'Material 3 Expressive adaptive navigation across phones, foldables, tablets, and Chromebooks.',
+      'Full keyboard and mouse support, desktop windowing, and instant in-file text search.',
+    ],
+  },
+  {
+    id: 'pdf',
+    label: 'PDF Tools',
+    title: 'View, annotate, sign, redact, organize, and convert PDFs on device.',
+    items: [
+      'Single-page, scroll, and book layouts plus reflow reading view, bookmarks, and text comments.',
+      'Saved hand-drawn or imported signatures, form filling, redaction, watermarks, and page numbers.',
+      'Merge, split, extract, rotate, crop, reorder, password lock/unlock, and compare two PDFs.',
+      'Convert PDF to Word (.docx), Excel (.xlsx), or images without uploading files to any server.',
+    ],
+  },
+  {
+    id: 'scanner',
+    label: 'Scanner & OCR',
+    title: 'Live camera edge detection and 5-script text recognition on device.',
+    items: [
+      'Batch auto-capture waits for the next page so pages are not captured twice.',
+      'Clean-paper and whiteboard filters plus two-up book spine splitting and A4 ID card copy sheets.',
+      'ML Kit OCR extracts text in Latin, Chinese, Devanagari, Japanese, and Korean scripts offline.',
+      'Output saves directly as searchable PDFs, Word (.docx), or plain text.',
+    ],
+  },
+  {
+    id: 'privacy',
+    label: 'Privacy & Stack',
+    title: 'Zero internet permission enforced directly in AndroidManifest.xml.',
+    items: [
+      'Built in Kotlin, Jetpack Compose (Material 3 Expressive), and a Rust calculation core (Apache-2.0).',
+      'Available in 7 languages: English, Hindi, Spanish, Portuguese (Brazil), German, French, Indonesian.',
+      'Only CAMERA and optional USE_BIOMETRIC permissions; INTERNET is removed with tools:node="remove".',
+      'Distributed exclusively on Google Play for Android 10 and above (v2.3.0).',
+    ],
+    codeSnippet: `<uses-permission android:name="android.permission.CAMERA" />
+<uses-permission android:name="android.permission.USE_BIOMETRIC" />
+<uses-permission android:name="android.permission.INTERNET" tools:node="remove" />`,
+  },
+] as const;
+
+export const GITAVERSE_VERSE_SAMPLE = {
+  reference: 'Bhagavad Gita 2.47 · Path of Knowledge (साङ्ख्ययोग)',
+  transliteration:
+    'karmaṇy-evādhikāras te mā phaleṣhu kadāchana | mā karma-phala-hetur bhūr mā te saṅgo ’stvakarmaṇi ||',
+  hindi:
+    'कर्तव्य-कर्म करनेमें ही तेरा अधिकार है, फलोंमें कभी नहीं। अतः तू कर्मफलका हेतु भी मत बन और तेरी अकर्मण्यतामें भी आसक्ति न हो।',
+  english:
+    'Your right is only to work, but not to its results; do not let the results of action be your motive, nor let your attachment be to inaction.',
+  sanskritWords: [
+    { id: 'w1', word: 'कर्मणि', en: 'in prescribed duty / action', hi: 'कर्तव्य कर्म में' },
+    { id: 'w2', word: 'एव', en: 'only', hi: 'ही' },
+    { id: 'w3', word: 'अधिकारः', en: 'right / control', hi: 'अधिकार' },
+    { id: 'w4', word: 'ते', en: 'your', hi: 'तेरा' },
+    { id: 'w5', word: 'मा', en: 'never / do not', hi: 'कभी नहीं' },
+    { id: 'w6', word: 'फलेषु', en: 'in the fruits / results', hi: 'फलों में' },
+    { id: 'w7', word: 'कदाचन', en: 'at any time', hi: 'कभी भी' },
+    { id: 'w8', word: 'कर्मफलहेतुः', en: 'motivated by fruit of action', hi: 'कर्मफल का हेतु' },
+    { id: 'w9', word: 'भूः', en: 'become', hi: 'बन' },
+    { id: 'w10', word: 'ते', en: 'your', hi: 'तेरी' },
+    { id: 'w11', word: 'सङ्गः', en: 'attachment', hi: 'आसक्ति' },
+    { id: 'w12', word: 'अस्तु', en: 'let there be', hi: 'हो' },
+    { id: 'w13', word: 'अकर्मणि', en: 'in inaction', hi: 'अकर्मण्यता में' },
+  ],
+} as const;
+
+export const GITAVERSE_GALLERY = [
+  {
+    title: 'The Gita in your pocket',
+    src: '/assets/aistudio/image_d7da953b.png',
+    alt: 'GitaVerse light and dark reader screens showing Bhagavad Gita 2.47',
+  },
+  {
+    title: 'Every word, explained',
+    src: '/assets/aistudio/image_b0420853.png',
+    alt: 'GitaVerse word-by-word Sanskrit tap view explaining कर्मफलहेतुः in Hindi and English',
+  },
+  {
+    title: '18 chapters. 700 verses.',
+    src: '/assets/aistudio/image_8a582e6b.png',
+    alt: 'GitaVerse 18 chapters progress screen in dark and light Material 3 themes',
+  },
+  {
+    title: 'A verse for every day',
+    src: '/assets/aistudio/image_3f95c898.png',
+    alt: 'GitaVerse Home screen showing Verse of the Day and reading streak badge',
+  },
+  {
+    title: 'Find any verse in seconds',
+    src: '/assets/aistudio/image_8bfbc3cb.png',
+    alt: 'GitaVerse instant search jumping directly to verse 2.47 and browsing topics',
+  },
+  {
+    title: 'Build a daily reading habit',
+    src: '/assets/aistudio/image_0506718d.png',
+    alt: 'GitaVerse streak tracker, reading stats, and Android home screen widget',
+  },
+  {
+    title: 'Three languages, one verse',
+    src: '/assets/aistudio/image_3bbe9ec9.png',
+    alt: 'GitaVerse Sanskrit, Hindi, and English side-by-side layout plus chapter summaries',
+  },
+  {
+    title: 'Light or dark, your choice',
+    src: '/assets/aistudio/image_4e15870e.png',
+    alt: 'GitaVerse Material 3 dynamic light theme, dark theme, and AMOLED black mode',
+  },
+] as const;
+
+export const GITAVERSE_SPEC_TABS = [
+  {
+    id: 'reader',
+    label: '4 Layers & Words',
+    title: 'Try Bhagavad Gita 2.47 across all 4 reading layers and word-by-word meanings.',
+    items: [
+      'Toggle Sanskrit, transliteration, Hindi, and English individually as you read.',
+      'Tap any Sanskrit word chip below to view its meaning in English, Hindi, or Both.',
+    ],
+  },
+  {
+    id: 'screens',
+    label: 'App Screens (8)',
+    title: 'Real GitaVerse v2.0.1 screenshots from Android phones.',
+    items: [
+      'All 18 chapters across Action (1-6), Devotion (7-12), and Knowledge (13-18).',
+      'Instant number jumps like 2.47, topic filters (Karma, Detachment, Duty), and recent searches.',
+    ],
+  },
+  {
+    id: 'habits',
+    label: 'Privacy & Habits',
+    title: 'Zero internet permission, zero tracking, private notes, and reading streaks.',
+    items: [
+      'Manifest requests zero network access: no ads, no analytics, no accounts.',
+      'Verse of the Day card plus Android home screen widget and quiet reading streaks.',
+      'Bookmarks, personal verse notes, and one-tap plain-text export stored locally on device.',
+      'Built-in key-terms glossary for words such as Dharma, Karma, Yoga, and Sthitaprajna.',
+    ],
+  },
+  {
+    id: 'design',
+    label: 'Material 3 & Layout',
+    title: 'Light, dark, system default, and true AMOLED black for comfortable study.',
+    items: [
+      'Material 3 dynamic color on Android 12+ and adaptive navigation on phones and tablets.',
+      'Five font size choices with crisp Devanagari and Latin type pairing.',
+    ],
+  },
+  {
+    id: 'source',
+    label: 'Open Source & Credits',
+    title: 'Kotlin, Jetpack Compose, GPL v3+, and public-domain Ved Vyas Foundation text.',
+    items: [
+      'Free and open source on GitHub (github.com/vishesh0x/gitaverse) under GPL v3+.',
+      'Sanskrit, transliteration, Hindi, and English verses from the public-domain Ved Vyas Foundation edition.',
+      'Android 8.0 and up, current release Version 2.0.1.',
+    ],
+  },
+] as const;
+
+export const PROOF_BUILDS: ProofBuild[] = [
+  {
+    id: 'clinic',
+    index: '01',
+    title: 'Clinic Booking and WhatsApp Reminder System',
+    sector: 'Medical Clinics',
+    before: {
+      label: 'Manual Front Desk',
+      metric: '34% missed visits',
+      painPoints: [
+        'Staff spent 2.5 hours each day calling patients to confirm slots.',
+        'Paper registers caused double bookings across doctors.',
+        'Patients received zero automatic reminders before visits.',
+      ],
+    },
+    after: {
+      label: 'Automated Clinic Portal',
+      metric: '8% missed visits in 60 days',
+      outcomes: [
+        'Patients pick open doctor slots directly from mobile browsers.',
+        'System sends WhatsApp confirmations and 24-hour reminders automatically.',
+        'Front-desk staff save 14 hours each week.',
+      ],
+    },
+  },
+  {
+    id: 'gst',
+    index: '02',
+    title: 'B2B Stock and GST Billing Dashboard',
+    sector: 'Wholesale and Manufacturing',
+    before: {
+      label: 'Separate Excel Sheets',
+      metric: '14 hrs/week manual checks',
+      painPoints: [
+        'Warehouse dispatch counts disagreed with office billing sheets.',
+        'Manual GST tax calculations caused frequent invoice mistakes.',
+        'Staff tracked unpaid bills slowly across 180 buyers.',
+      ],
+    },
+    after: {
+      label: 'Central Operations Ledger',
+      metric: '90-second GST invoice flow',
+      outcomes: [
+        'System updates SKU stock counts live and flags low stock.',
+        'Billing panel computes CGST and SGST and exports PDF invoices.',
+        'Team exports monthly GST report sheets in under 10 seconds.',
+      ],
+    },
+  },
+  {
+    id: 'storefront',
+    index: '03',
+    title: 'Fast D2C Online Storefront',
+    sector: 'Direct Consumer Brands',
+    before: {
+      label: 'Slow Template Store',
+      metric: '4.8s load · 1.4% checkout rate',
+      painPoints: [
+        'Heavy scripts slowed product pages on 4G mobile phones.',
+        'Unclear delivery fees caused buyers to leave the cart.',
+        'Paid ad traffic dropped off before checkout.',
+      ],
+    },
+    after: {
+      label: 'Edge-Hosted Storefront',
+      metric: '0.7s load · 3.6% checkout rate',
+      outcomes: [
+        'Edge delivery opens product pages fast on mobile networks.',
+        'Buyers switch product options and view bundle prices instantly.',
+        'Mobile checkout completion increased 2.5 times.',
+      ],
+    },
+  },
+];
+
+export const PROCESS_STEPS: ProcessStep[] = [
+  {
+    step: '01',
+    title: 'Scope Review',
+    duration: '1 to 2 Days',
+    description:
+      'We inspect your manual bottlenecks, define required pages or app features, and send a written milestone scope.',
+    artifact: 'Written technical scope and quote',
+  },
+  {
+    step: '02',
+    title: 'Core Architecture',
+    duration: 'Weeks 1 to 2',
+    description:
+      'We set up database tables, server APIs, authentication, and the clean interface layout on a private test link.',
+    artifact: 'Live preview link',
+  },
+  {
+    step: '03',
+    title: 'Integration and Testing',
+    duration: 'Weeks 2 to 4',
+    description:
+      'We connect payment links, WhatsApp alerts, and automated tests, then check performance across phone and desktop screens.',
+    artifact: 'Verified staging build',
+  },
+  {
+    step: '04',
+    title: 'Handover and Launch',
+    duration: 'Final Week',
+    description:
+      'We deploy to your domain or Google Play account and transfer the repository, keys, and setup guide to your team.',
+    artifact: '100% source code ownership',
+  },
+];
+
+export const ENGAGEMENT_TRACKS: EngagementTrack[] = [
+  {
+    id: 'fixed-scope',
+    name: 'Focused Website or MVP Track',
+    idealFor: 'Company sites, D2C storefronts, search optimization, and fast product launches.',
+    timeline: '2 to 4 Weeks',
+    quoteModel: 'Milestone Quote After Scope',
+    billingNote: 'Split into agreed milestones after scope sign-off.',
+    included: [
+      'Clean architecture built for search and AI answer engines',
+      'Mobile-first interface with direct WhatsApp and form routing',
+      'Global edge deployment on your domain',
+      'Full Git repository and setup ownership',
+    ],
+    ctaLabel: 'Request Website Quote',
+  },
+  {
+    id: 'custom-system',
+    name: 'Custom System and App Track',
+    idealFor: 'Native Android apps, GST billing dashboards, booking platforms, and workflow tools.',
+    timeline: '4 to 10 Weeks',
+    quoteModel: 'Phased Milestone Schedule',
+    billingNote: 'Issued via signed milestone invoice links.',
+    included: [
+      'Role-based staff permissions, SQL database, and API integrations',
+      'Online invoice verification and automated WhatsApp alerts',
+      'Offline Android storage or cloud backup support',
+      'Zero recurring per-seat license fees',
+    ],
+    ctaLabel: 'Request Custom System Quote',
+  },
+];
+
+export const FAQ_ITEMS: FaqEntry[] = [
+  {
+    id: 'pricing-quotes',
+    question: 'Why are project prices quoted after a scope review instead of fixed online?',
+    answer:
+      'Every website, mobile app, and internal system has different data tables, user roles, and third-party tools. Reviewing your scope first keeps your milestone quote accurate with zero surprise fees later.',
+  },
+  {
+    id: 'how-billing-works',
+    question: 'How do clients pay project milestones and invoices?',
+    answer:
+      'Once we agree on a milestone schedule, Virek generates an invoice with an assigned code and sends you a direct payment link. Each invoice link locks the verified amount and currency, or you can settle via bank transfer.',
+  },
+  {
+    id: 'code-ownership',
+    question: 'Do we own all source code and hosting accounts when the build finishes?',
+    answer:
+      'Yes. Once final milestones clear, your company owns the full Git repository, cloud hosting setup, and Android app signing keys with no ongoing software lock-in.',
+  },
+  {
+    id: 'geo-regions',
+    question: 'Do you work with clients outside India?',
+    answer:
+      'Yes. Virek operates from India and delivers software remotely for teams across India, the United States, Europe, Singapore, and the Middle East.',
+  },
+];
+
+export const STUDIO_PRINCIPLES: StudioPrinciple[] = [
+  {
+    index: '01',
+    title: 'Clear scope before code',
+    summary:
+      'Every project starts with a written list of screens, tables, and milestones so nobody guesses deadlines or cost.',
+  },
+  {
+    index: '02',
+    title: 'Fast by default on mobile networks',
+    summary:
+      'We avoid heavy page builders and unused scripts so pages and web apps respond quickly even on standard 4G phones.',
+  },
+  {
+    index: '03',
+    title: 'Search and answer engine clarity',
+    summary:
+      'Pages use direct headings, canonical metadata, Schema.org markup, and structured text so search crawlers and AI models cite your business accurately.',
+  },
+  {
+    index: '04',
+    title: 'Clean handover with zero lock-in',
+    summary:
+      'You receive the full source code, clear documentation, and full control over hosting and accounts after delivery.',
+  },
+];

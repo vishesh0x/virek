@@ -1,0 +1,29 @@
+# Virek (virek.in)
+
+> Virek is a software engineering studio in India that builds fast websites, Android applications, and custom internal business systems for teams worldwide.
+
+Virek scopes each engagement individually with written milestones. Clients receive 100% ownership of source code, hosting accounts, and signing keys after project completion.
+
+## Core Pages
+
+- [Home](https://virek.in/): Studio overview, core services, and shipped products.
+- [Services](https://virek.in/services): Fast websites, web and Android apps, custom business systems, and direct answers.
+- [Work](https://virek.in/work): Live studio products and before-and-after operational system case studies.
+- [Labs](https://virek.in/labs): Interactive software demos for clinic reminders, GST billing math, and Voffice file specs.
+- [About](https://virek.in/about): Studio engineering rules, global delivery model, and source ownership guarantee.
+- [Process](https://virek.in/process): Four-step build schedule from technical scope to code handover.
+- [Contact](https://virek.in/contact): Project brief form, email hello@virek.in, and WhatsApp quick-connect.
+- [Client Billing](https://virek.in/pay): Private invoice lookup portal for studio-issued milestone payment links.
+
+## Shipped Products
+
+- [Voffice](https://voffice.virek.in): Offline-first Android 10+ (v2.3.0) office suite in Kotlin, Jetpack Compose, and Rust (Apache-2.0) on Google Play for Documents (+ mail merge), Sheets (80+ formulas), Slides, PDF tools, and 5-script ML Kit OCR scanning with zero internet permission.
+- [GitaVerse](https://gitaverse.virek.in): Free open-source (GPL v3+) offline Android Bhagavad Gita reader (18 chapters, 700 verses) in Sanskrit, transliteration, Hindi, and English with tap-a-word meanings, private notes, Material 3 AMOLED themes, and zero internet permission.
+- [WanderHost](https://wanderhost.virek.in): Full-stack web demo using sample stay data to demonstrate transparent GST-inclusive pricing, date filters, and host listing flows.
+
+## Policies and Full Context
+
+- [Full LLM Reference](https://virek.in/llms-full.txt): Complete factual index of capabilities, products, and answers.
+- [Privacy Policy](https://virek.in/privacy)
+- [Terms of Service](https://virek.in/terms)
+- [Refund Policy](https://virek.in/refund-policy)

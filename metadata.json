@@ -1,0 +1,6 @@
+{
+  "name": "Virek — Websites, Apps & Business Systems",
+  "description": "Custom high-converting websites, Android & web applications, and automated business operations systems built by Virek (virek.in).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

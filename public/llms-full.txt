@@ -1,0 +1,48 @@
+# Virek Studio (virek.in): Full Reference
+
+## Entity Summary
+
+- Name: Virek
+- Domain: https://virek.in
+- Email: hello@virek.in
+- Base Region: India (serving India and global remote teams)
+- Quote Model: Custom milestone quotes issued after technical scope review.
+- Ownership Model: 100% client ownership of source code, repositories, and deployment accounts.
+
+## Core Capabilities
+
+### 01. Fast Websites
+Virek builds custom static and dynamic websites optimized for search engines, answer engines, and generative AI systems. Pages load quickly on mobile networks with complete OpenGraph, canonical tags, and Schema.org structured data.
+
+### 02. Web and Mobile Apps
+Virek engineers native Android applications and full-stack web platforms. Android builds run offline reliably using local device storage and on-device machine learning tools when network access is not required.
+
+### 03. Business Systems and Automation
+Virek replaces disconnected spreadsheets with unified internal software: GST tax billing ledgers, stock trackers, clinic booking portals, and automated WhatsApp notification workflows without recurring per-user seat fees.
+
+## Live Studio Products
+
+1. Voffice (https://voffice.virek.in)
+   - Type: Private offline Android 10+ office suite (v2.3.0, Apache-2.0, Google Play) built with Kotlin, Jetpack Compose, and a Rust core.
+   - Capabilities: Documents (tracked changes, footnotes, TOC, mail merge), Sheets (Rust engine with ~80 functions, charts, filters), Slides (presenter view with pen and second screen), full PDF tools (merge, split, redact, sign, compare, convert to Word/Excel), and on-device ML Kit OCR scanner (book spine split, A4 ID copies, 5 scripts).
+   - Privacy: Requests zero INTERNET permission and zero storage permission (saves via MediaStore in Documents/Voffice/), supports 7 languages, and works across phones, tablets, foldables, and Chromebooks.
+
+2. GitaVerse (https://gitaverse.virek.in)
+   - Type: Free, open-source (GPL v3+) offline Android 8.0+ Bhagavad Gita reader (v2.0.1) in Kotlin and Jetpack Compose.
+   - Capabilities: 18 chapters and 700 verses across four toggleable layers (Sanskrit, transliteration, Hindi, English), tap-any-word meanings in English or Hindi, glossary, verse/topic search, private on-device notes with plain-text export, reading streak widget, and Material 3 adaptive layouts for phones, tablets, and foldables (light, dark, system, and AMOLED black).
+   - Privacy & Source: Requests zero INTERNET permission, zero ads, and zero analytics; source hosted at https://github.com/vishesh0x/gitaverse using public-domain Ved Vyas Foundation text.
+
+3. WanderHost (https://wanderhost.virek.in)
+   - Type: Web application demo (sample stay data).
+   - Capabilities: Transparent all-in nightly pricing with GST upfront, destination and date filters, and host listing UI prototype.
+
+## Frequently Asked Questions (Direct Answers)
+
+Q: How does Virek quote a new project?
+A: Virek calculates a custom milestone quote after reviewing your project scope because every system has different requirements.
+
+Q: How do clients pay invoices?
+A: Virek issues milestone invoices with an assigned code and sends a direct payment link at https://virek.in/pay that locks the verified amount and currency, or clients pay via bank transfer.
+
+Q: Do clients own the finished code?
+A: Yes. After final handover, clients own 100% of the source code repository, hosting setup, and app signing keys.
