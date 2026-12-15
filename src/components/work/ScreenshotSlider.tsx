@@ -182,7 +182,6 @@ export function ScreenshotSlider({
                   className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:scale-[1.02]"
                 />
               </span>
-              <span className="mt-3 block text-sm leading-snug text-ink-2 group-hover:text-ink">{slide.title}</span>
             </button>
           </li>
         ))}
