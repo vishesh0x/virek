@@ -116,7 +116,7 @@ export function buildWhatsAppInquiryUrl(
     ? getEngagementLabel(input.engagementModel)
     : 'Custom Website or System';
   const lines = [
-    'Hello Virek team. I want to start a project from virek.in.',
+    'Hello Virek Studio team. I want to start a project from virek.in.',
     `Track: ${modelLabel}`,
   ];
   if (input.name?.trim()) lines.push(`Name: ${input.name.trim()}`);

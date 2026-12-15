@@ -149,7 +149,7 @@ export function TermsPage() {
         {
           heading: '3. Invoice Payments',
           body: [
-            'Virek issues milestone invoices with locked amounts via direct payment links at the Virek payment page, or clients may settle via approved direct bank transfer.',
+            'Virek Studio issues milestone invoices with locked amounts via direct payment links at the Virek Studio payment page, or clients may settle via approved direct bank transfer.',
           ],
         },
         {
@@ -176,7 +176,7 @@ export function RefundPolicyPage() {
         {
           heading: '1. Milestone Cancellation Before Work Starts',
           body: [
-            'If a client cancels a scheduled milestone before engineering begins on that milestone, Virek refunds the unused advance amount within 5 to 7 business days.',
+            'If a client cancels a scheduled milestone before engineering begins on that milestone, Virek Studio refunds the unused advance amount within 5 to 7 business days.',
           ],
         },
         {

@@ -165,6 +165,7 @@ const LEGACY_SEED: LegacySeed = {
     }
   },
   "siteSettings": {
+    "studioName": "Virek",
     "heroEyebrow": "Virek Studio · Websites, Mobile Apps, and Custom Systems",
     "heroHeadline": "We build fast websites, mobile apps, and business systems.",
     "heroSubheadline": "We replace slow websites and manual spreadsheets with fast software that your team owns outright.",

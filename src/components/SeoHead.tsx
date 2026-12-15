@@ -39,7 +39,8 @@ export function buildOrganizationSchema(instagramHandle = DEFAULT_SITE_COPY.inst
     '@context': 'https://schema.org',
     '@type': ['Organization', 'ProfessionalService'],
     '@id': `${SITE_BASE_URL}/#organization`,
-    name: 'Virek',
+    name: 'Virek Studio',
+    alternateName: 'Virek',
     url: SITE_BASE_URL,
     logo: `${SITE_BASE_URL}/logo.svg`,
     email: 'hello@virek.in',
@@ -89,7 +90,7 @@ export function SeoHead({
     setMetaTag('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
 
     setMetaTag('property', 'og:type', 'website');
-    setMetaTag('property', 'og:site_name', 'Virek');
+    setMetaTag('property', 'og:site_name', 'Virek Studio');
     setMetaTag('property', 'og:title', title);
     setMetaTag('property', 'og:description', description);
     setMetaTag('property', 'og:url', canonicalUrl);

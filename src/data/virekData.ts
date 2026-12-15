@@ -631,7 +631,7 @@ export const WEBSITES: WebsiteEntry[] = [
 
 /** Default copy. The admin panel can change every field; text in *stars* shows in the accent colour. */
 export const DEFAULT_SITE_COPY = {
-  studioName: 'Virek',
+  studioName: 'Virek Studio',
   domain: 'Virek',
   contactEmail: 'hello@virek.in',
   whatsappNumber: '',
@@ -639,12 +639,12 @@ export const DEFAULT_SITE_COPY = {
   heroEyebrow: 'Independent software studio',
   heroHeadline: 'Websites, Android apps and the software your business runs on.',
   heroSubheadline:
-    'Virek designs and builds fast websites, Android and web apps, and the internal tools that replace your spreadsheets. You get a clear scope before we start and the full source code when we finish.',
+    'Virek Studio designs and builds fast websites, Android and web apps, and the internal tools that replace your spreadsheets. You get a clear scope before we start and the full source code when we finish.',
   heroImage: '/images/studio-desk.webp',
   heroImageAlt: 'A calm studio desk with a laptop, a notebook and a coffee cup in daylight',
   aboutHeadline: 'A small studio in Indore that builds software and hands it over.',
   aboutIntro:
-    'Virek is an independent studio from Indore, India. We design and build websites, Android apps and business systems for founders and teams in India and abroad, and we hand over every line of code.',
+    'Virek Studio is an independent studio from Indore, India. We design and build websites, Android apps and business systems for founders and teams in India and abroad, and we hand over every line of code.',
   footerTagline: 'Fast websites, Android and web apps, and business systems. Built in India for teams everywhere.',
   locationNote: 'Based in Indore, India. We work with teams worldwide.',
   responseSla: 'We reply within one business day with a first plan and the next step.',

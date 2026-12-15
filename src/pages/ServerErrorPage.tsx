@@ -30,7 +30,7 @@ export function ServerErrorPage({
           Something stopped on this page.
         </h1>
         <p className="mx-auto text-base text-ink-2">
-          Reload this view or return to the Virek home page. If this error continues, send a note to hello@virek.in.
+          Reload this view or return to the Virek Studio home page. If this error continues, send a note to hello@virek.in.
         </p>
         {errorDetail && (
           <p className="text-[0.8125rem] text-ink-3 pt-2">
@@ -68,7 +68,7 @@ export function ServerErrorPage({
     return (
       <div className="min-h-screen bg-paper text-ink flex items-center">
         <SeoHead
-          title="500 Application Error | Virek"
+          title="500 Application Error | Virek Studio"
           description="The page stopped due to an unexpected error."
           canonicalPath="/500"
           noindex
@@ -81,7 +81,7 @@ export function ServerErrorPage({
   return (
     <>
       <SeoHead
-        title="500 Application Error | Virek"
+        title="500 Application Error | Virek Studio"
         description="The page stopped due to an unexpected error."
         canonicalPath="/500"
         noindex

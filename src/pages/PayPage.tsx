@@ -366,7 +366,7 @@ export function PayPage() {
             {status === 'verified' && receipt ? (
               <div className="space-y-6">
                 <div className="print-only border-b border-line-strong pb-5">
-                  <p className="font-display text-2xl font-semibold">Virek</p>
+                  <p className="font-display text-2xl font-semibold">Virek Studio</p>
                   <h2 className="mt-2 text-lg font-medium">Payment receipt</h2>
                   <p className="mt-1 text-xs text-ink-3">Verified {new Date(receipt.verifiedAt).toLocaleString()}</p>
                 </div>
@@ -476,7 +476,7 @@ export function PayPage() {
                       <p>
                         If you have not received an invoice code yet, request a scope review at{' '}
                         <Link to="/contact" className="underline underline-offset-4">
-                          contact Virek
+                          contact Virek Studio
                         </Link>
                         .
                       </p>

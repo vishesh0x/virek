@@ -144,7 +144,7 @@ export function ContactPage() {
           ]),
           {
             '@type': 'ContactPage',
-            name: 'Contact Virek',
+            name: 'Contact Virek Studio',
             url: 'https://virek.in/contact',
           },
         ]}

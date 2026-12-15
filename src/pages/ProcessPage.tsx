@@ -21,7 +21,7 @@ export function ProcessPage() {
           ]),
           {
             '@type': 'HowTo',
-            name: 'How Virek builds and delivers custom software',
+            name: 'How Virek Studio builds and delivers custom software',
             step: content.processSteps.map((s, idx) => ({
               '@type': 'HowToStep',
               position: idx + 1,
@@ -43,7 +43,7 @@ export function ProcessPage() {
       <PageNext
         items={[
           { to: '/services', label: 'What we build', title: 'Services' },
-          { to: '/about', label: 'Who we are', title: 'About Virek' },
+          { to: '/about', label: 'Who we are', title: 'About Virek Studio' },
         ]}
       />
     </>

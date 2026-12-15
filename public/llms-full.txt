@@ -1,8 +1,8 @@
-# Virek: Full Reference
+# Virek Studio: Full Reference
 
 ## Entity Summary
 
-- Name: Virek
+- Name: Virek Studio (short name: Virek)
 - Domain: https://virek.in
 - Email: hello@virek.in
 - Instagram: https://www.instagram.com/virekstudio/ (@virekstudio)
@@ -13,7 +13,7 @@
 ## Core Capabilities
 
 ### 01. Fast Websites
-Virek builds custom static and dynamic websites optimized for search engines, answer engines, and generative AI systems. Pages load quickly on mobile networks with complete OpenGraph, canonical tags, and Schema.org structured data.
+Virek Studio builds custom static and dynamic websites optimized for search engines, answer engines, and generative AI systems. Pages load quickly on mobile networks with complete OpenGraph, canonical tags, and Schema.org structured data.
 
 ### 02. Web and Mobile Apps
 Virek engineers native Android applications and full-stack web platforms. Android builds run offline reliably using local device storage and on-device machine learning tools when network access is not required.

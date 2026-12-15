@@ -40,7 +40,7 @@ export function ProjectPage() {
   return (
     <>
       <SeoHead
-        title={`${project.name}: ${project.category} | Virek`}
+        title={`${project.name}: ${project.category} | Virek Studio`}
         description={project.summary}
         canonicalPath={`/work/${project.id}`}
         schema={[
