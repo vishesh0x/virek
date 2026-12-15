@@ -57,7 +57,7 @@ export function ProjectFeature({ project, index }: { project: StudioProject; ind
 
           {!isApp && (
             <Link to={`/work/${project.id}`} className="group col-span-12 block lg:col-span-7" aria-label={`${project.name} case study`}>
-              <BrowserFrame host={hostOf(project.url)}>
+              <BrowserFrame>
                 <div className="aspect-[16/10] bg-sunken">
                   {webShot && (
                     <img src={webShot} alt={project.imageAlt} loading="lazy" className="h-full w-full object-cover object-top" />
@@ -130,7 +130,7 @@ export function WebsiteGrid() {
             rel="noopener noreferrer"
             className="group block"
           >
-            <BrowserFrame host={site.host}>
+            <BrowserFrame>
               <div className="aspect-[16/10] overflow-hidden bg-sunken">
                 <WebsiteCover site={site} />
               </div>

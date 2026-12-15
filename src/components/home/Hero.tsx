@@ -4,7 +4,7 @@ import { resolveWorkImage } from '../../data/virekData';
 import { toSafeDisplayImageUrl } from '../../utils/securityValidation';
 import { ButtonLink } from '../ui/Button';
 import { Emphasis } from '../ui/SectionHeading';
-import { BrowserFrame, hostOf } from '../work/DeviceFrames';
+import { BrowserFrame } from '../work/DeviceFrames';
 
 export function Hero() {
   const { content } = useStudioData();
@@ -48,10 +48,7 @@ export function Hero() {
             className="group block min-w-0 md:flex-1"
             aria-label={wanderhost ? `${wanderhost.name} case study` : 'Our work'}
           >
-            <BrowserFrame
-              host={wanderhost ? hostOf(wanderhost.url) : 'virek.in'}
-              className="md:h-[var(--shot-h)]"
-            >
+            <BrowserFrame className="md:h-[var(--shot-h)]">
               <div className="aspect-[16/10] bg-sunken md:aspect-auto md:h-full">
                 {webShot && (
                   <img

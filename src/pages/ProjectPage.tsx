@@ -100,7 +100,7 @@ export function ProjectPage() {
         ) : (
           <section aria-label={`${project.name} home page`} className="border-y border-line bg-sunken py-12 sm:py-16">
             <div className="shell">
-              <BrowserFrame host={hostOf(project.url)}>
+              <BrowserFrame>
                 <img
                   src={toSafeDisplayImageUrl(resolveWorkImage(project.image))}
                   alt={project.imageAlt}
