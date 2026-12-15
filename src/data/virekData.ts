@@ -689,6 +689,8 @@ export const WEBSITES: WebsiteEntry[] = [
     year: '2026',
     stack: 'Astro · static, edge-hosted',
     summary: 'The launch site for the Voffice Android app, with features, privacy facts and the Google Play link.',
+    image: '/images/work/voffice-home.webp',
+    imageAlt: 'Voffice website home page with the headline Your whole office, offline and two phones',
     tone: 'paper',
   },
   {
@@ -700,6 +702,8 @@ export const WEBSITES: WebsiteEntry[] = [
     year: '2026',
     stack: 'Astro · static, edge-hosted',
     summary: 'The home of the GitaVerse reader, with screens, the reading layers and the download link.',
+    image: '/images/work/gitaverse-home.webp',
+    imageAlt: 'GitaVerse website home page with the headline The Gita, offline and two phones showing verse 2.47',
     tone: 'saffron',
   },
   {
