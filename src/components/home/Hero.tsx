@@ -80,7 +80,7 @@ export function Hero() {
                         width={720}
                         height={1280}
                         fetchPriority={i === 0 ? 'high' : undefined}
-                        className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:scale-[1.02]"
+                        className="h-full w-full object-cover"
                       />
                     )}
                   </span>

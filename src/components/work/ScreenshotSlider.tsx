@@ -177,7 +177,7 @@ export function ScreenshotSlider({
                   loading={i < 3 ? 'eager' : 'lazy'}
                   decoding="async"
                   draggable={false}
-                  className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:scale-[1.02]"
+                  className="h-full w-full object-cover"
                 />
               </span>
             </button>
