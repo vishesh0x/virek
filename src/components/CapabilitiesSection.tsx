@@ -67,18 +67,25 @@ export function CapabilitiesSection({
           ))}
         </ol>
 
-        <div className="space-y-6">
-          <h3 className="text-2xl font-medium tracking-[-0.02em] text-ink">Every project includes</h3>
-          <dl className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-            {EVERY_PROJECT.map((item) => (
-              <div key={item.title} className="space-y-2 border-t border-ink pt-4">
-                <dt className="text-base font-medium text-ink">{item.title}</dt>
-                <dd className="text-sm leading-relaxed text-ink-2">{item.text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <EveryProjectIncludes />
       </div>
     </section>
+  );
+}
+
+/** The four promises that come with every project. */
+export function EveryProjectIncludes({ title = 'Every project includes' }: { title?: string }) {
+  return (
+    <div className="space-y-6">
+      <h3 className="text-2xl font-medium tracking-[-0.02em] text-ink">{title}</h3>
+      <dl className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        {EVERY_PROJECT.map((item) => (
+          <div key={item.title} className="space-y-2 border-t border-ink pt-4">
+            <dt className="text-base font-medium text-ink">{item.title}</dt>
+            <dd className="text-sm leading-relaxed text-ink-2">{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
