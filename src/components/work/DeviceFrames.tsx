@@ -17,9 +17,9 @@ export function PhoneFrame({
   const safe = toSafeDisplayImageUrl(resolveWorkImage(src));
   return (
     <div
-      className={`relative aspect-[9/19] rounded-[2.1rem] bg-[#121210] p-[0.42rem] shadow-[0_30px_60px_-30px_rgb(var(--shadow-color)/0.55),inset_0_0_0_1px_rgb(255_255_255/0.08)] ${className}`}
+      className={`relative aspect-[9/19] rounded-[14%/6.6%] bg-[#121210] p-[3%] shadow-[0_30px_60px_-30px_rgb(var(--shadow-color)/0.55),inset_0_0_0_1px_rgb(255_255_255/0.08)] ${className}`}
     >
-      <div className="relative h-full w-full overflow-hidden rounded-[1.7rem] bg-sunken">
+      <div className="relative h-full w-full overflow-hidden rounded-[11.5%/5.5%] bg-sunken">
         {safe && (
           <img
             src={safe}
@@ -34,7 +34,7 @@ export function PhoneFrame({
         )}
         <span
           aria-hidden="true"
-          className="absolute left-1/2 top-2 h-[0.9rem] w-[0.9rem] -translate-x-1/2 rounded-full bg-[#121210]"
+          className="absolute left-1/2 top-[1.6%] aspect-square w-[6.5%] -translate-x-1/2 rounded-full bg-[#121210]"
         />
       </div>
     </div>
