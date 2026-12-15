@@ -44,8 +44,8 @@ export function ServicesPage() {
 
       <PageIntro
         label="Services"
-        title="Software built around *how you work*."
-        intro="Websites, Android and web apps, and business systems. Each one starts with a written scope, ships in weekly demos and ends with the code in your hands."
+        title="Websites, Android apps and business systems."
+        intro="Each project starts with a written scope, moves in weekly previews and ends with the code in your hands."
       />
 
       <CapabilitiesSection index="01" showLink={false} />

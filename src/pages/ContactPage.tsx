@@ -164,7 +164,7 @@ export function ContactPage() {
                 </span>
               </nav>
               <h1 className="display-xl balance-text mt-8 text-ink sm:mt-10">
-                <Emphasis text="Tell us what you want to *build*." />
+                <Emphasis text="Tell us what you want to build." />
               </h1>
               <p className="lede pretty-text mt-8 max-w-[30rem]">
                 A few lines are enough. {siteSettings.responseSla}

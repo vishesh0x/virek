@@ -631,19 +631,19 @@ export const WEBSITES: WebsiteEntry[] = [
   },
 ];
 
-/** Default copy. The admin panel can change every field; text in *stars* shows in the accent italic. */
+/** Default copy. The admin panel can change every field; text in *stars* shows in the accent colour. */
 export const DEFAULT_SITE_COPY = {
   studioName: 'Virek',
   domain: 'Virek',
   contactEmail: 'hello@virek.in',
   whatsappNumber: '',
   heroEyebrow: 'Independent software studio',
-  heroHeadline: 'Websites, apps and systems your business *owns*.',
+  heroHeadline: 'Websites, Android apps and the software your business runs on.',
   heroSubheadline:
     'Virek designs and builds fast websites, Android and web apps, and the internal tools that replace your spreadsheets. You get a clear scope before we start and the full source code when we finish.',
   heroImage: '/images/studio-desk.webp',
   heroImageAlt: 'A calm studio desk with a laptop, a notebook and a coffee cup in daylight',
-  aboutHeadline: 'A small studio that builds software you *keep*.',
+  aboutHeadline: 'A small studio in Indore that builds software and hands it over.',
   aboutIntro:
     'Virek is an independent studio from Indore, India. We design and build websites, Android apps and business systems for founders and teams in India and abroad, and we hand over every line of code.',
   footerTagline: 'Fast websites, Android and web apps, and business systems. Built in India for teams everywhere.',
@@ -652,10 +652,10 @@ export const DEFAULT_SITE_COPY = {
   heroPrimaryCta: 'Start a project',
   heroSecondaryCta: 'See our work',
   navCta: 'Start a project',
-  workHeadline: 'Things we have *shipped*.',
+  workHeadline: 'Apps and websites we have built.',
   workIntro:
-    'Two Android apps that run with zero internet permission, the websites that launch them, and web builds for real-world workflows.',
-  footerCtaHeadline: 'Have a project in mind? Let’s make it *real*.',
+    'Two Android apps on Google Play, the websites for them, and a web app demo built on sample data.',
+  footerCtaHeadline: 'Tell us what you need built.',
   footerPrimaryCta: 'Start a project',
   footerSecondaryCta: 'See our work',
 };

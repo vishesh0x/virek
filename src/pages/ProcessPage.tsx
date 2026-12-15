@@ -33,7 +33,7 @@ export function ProcessPage() {
 
       <PageIntro
         label="Process"
-        title="Weekly demos. *Clear* milestones."
+        title="From the first call to the handover."
         intro="Every build moves through the same four steps, from the first scope call to the moment we hand over the repository and the keys."
       />
 

@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { Emphasis } from './SectionHeading';
 
-/** Top of an inner page: breadcrumb, oversized serif title, intro on the right. */
+/** Top of an inner page: breadcrumb, title, intro. */
 export function PageIntro({
   label,
   title,
@@ -17,7 +18,7 @@ export function PageIntro({
   return (
     <section className="pb-16 pt-10 sm:pb-20 sm:pt-16">
       <div className="shell">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2" data-reveal data-revealed="true">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2">
           <Link to="/" className="eyebrow hover:text-ink">
             Virek
           </Link>
@@ -29,7 +30,7 @@ export function PageIntro({
           </span>
         </nav>
         <div className="mt-8 grid grid-cols-12 gap-x-6 gap-y-8 sm:mt-10">
-          <h1 className="display-xl balance-text col-span-12 text-ink lg:col-span-9">
+          <h1 className="display-lg balance-text col-span-12 max-w-[20ch] text-ink lg:col-span-9">
             <Emphasis text={title} />
           </h1>
           {(intro || children) && (
@@ -44,30 +45,25 @@ export function PageIntro({
   );
 }
 
-/** Closing band used at the bottom of inner pages (the footer CTA stays the main action). */
+/** Links to the next pages, at the bottom of inner pages. */
 export function PageNext({ items }: { items: { to: string; label: string; title: string }[] }) {
   return (
-    <section className="pb-24 sm:pb-32">
-      <div className="shell grid gap-4 md:grid-cols-2">
+    <nav aria-label="More pages" className="pb-24 sm:pb-32">
+      <div className="shell grid gap-x-6 md:grid-cols-2">
         {items.map((item) => (
           <Link
             key={item.to}
             to={item.to}
-            className="group flex items-end justify-between gap-6 rounded-[1.75rem] border border-line bg-raised p-7 transition-colors duration-500 hover:border-ink sm:p-9"
+            className="group flex items-end justify-between gap-6 border-t border-ink py-6"
           >
-            <span className="space-y-3">
+            <span className="space-y-2">
               <span className="eyebrow block">{item.label}</span>
               <span className="display-md block text-ink transition-colors group-hover:text-accent">{item.title}</span>
             </span>
-            <span
-              aria-hidden="true"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-[transform,background-color,color,border-color] duration-500 ease-[var(--ease-out-quint)] group-hover:translate-x-1 group-hover:border-ink group-hover:bg-ink group-hover:text-paper"
-            >
-              →
-            </span>
+            <ArrowRight className="h-6 w-6 shrink-0 text-ink transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
           </Link>
         ))}
       </div>
-    </section>
+    </nav>
   );
 }
