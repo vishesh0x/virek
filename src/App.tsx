@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
@@ -6,19 +6,41 @@ import { Navbar } from './components/Navbar';
 import { StudioDataProvider } from './context/StudioDataContext';
 import { ServerErrorPage } from './pages/ServerErrorPage';
 
-const AboutPage = lazy(() => import('./pages/AboutPage').then((module) => ({ default: module.AboutPage })));
-const AdminPage = lazy(() => import('./pages/AdminPage').then((module) => ({ default: module.AdminPage })));
-const ContactPage = lazy(() => import('./pages/ContactPage').then((module) => ({ default: module.ContactPage })));
-const HomePage = lazy(() => import('./pages/HomePage').then((module) => ({ default: module.HomePage })));
-const PrivacyPage = lazy(() => import('./pages/LegalPages').then((module) => ({ default: module.PrivacyPage })));
-const TermsPage = lazy(() => import('./pages/LegalPages').then((module) => ({ default: module.TermsPage })));
-const RefundPolicyPage = lazy(() => import('./pages/LegalPages').then((module) => ({ default: module.RefundPolicyPage })));
-const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })));
-const PayPage = lazy(() => import('./pages/PayPage').then((module) => ({ default: module.PayPage })));
-const ProcessPage = lazy(() => import('./pages/ProcessPage').then((module) => ({ default: module.ProcessPage })));
-const ServicesPage = lazy(() => import('./pages/ServicesPage').then((module) => ({ default: module.ServicesPage })));
-const WorkPage = lazy(() => import('./pages/WorkPage').then((module) => ({ default: module.WorkPage })));
-const ProjectPage = lazy(() => import('./pages/ProjectPage').then((module) => ({ default: module.ProjectPage })));
+const CHUNK_RELOAD_KEY = 'virek:chunk-reload';
+
+// After a deploy, a tab that was open before it asks for page files that no longer exist.
+// Reload once to get the new files, instead of showing the error page.
+function lazyPage(load: () => Promise<{ default: ComponentType }>) {
+  return lazy(() =>
+    load().catch((error: unknown) => {
+      try {
+        const last = Number(sessionStorage.getItem(CHUNK_RELOAD_KEY) ?? 0);
+        if (Date.now() - last > 10_000) {
+          sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
+          window.location.reload();
+          return new Promise<never>(() => {});
+        }
+      } catch {
+        // Storage is blocked. Show the error page.
+      }
+      throw error;
+    }),
+  );
+}
+
+const AboutPage = lazyPage(() => import('./pages/AboutPage').then((module) => ({ default: module.AboutPage })));
+const AdminPage = lazyPage(() => import('./pages/AdminPage').then((module) => ({ default: module.AdminPage })));
+const ContactPage = lazyPage(() => import('./pages/ContactPage').then((module) => ({ default: module.ContactPage })));
+const HomePage = lazyPage(() => import('./pages/HomePage').then((module) => ({ default: module.HomePage })));
+const PrivacyPage = lazyPage(() => import('./pages/LegalPages').then((module) => ({ default: module.PrivacyPage })));
+const TermsPage = lazyPage(() => import('./pages/LegalPages').then((module) => ({ default: module.TermsPage })));
+const RefundPolicyPage = lazyPage(() => import('./pages/LegalPages').then((module) => ({ default: module.RefundPolicyPage })));
+const NotFoundPage = lazyPage(() => import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })));
+const PayPage = lazyPage(() => import('./pages/PayPage').then((module) => ({ default: module.PayPage })));
+const ProcessPage = lazyPage(() => import('./pages/ProcessPage').then((module) => ({ default: module.ProcessPage })));
+const ServicesPage = lazyPage(() => import('./pages/ServicesPage').then((module) => ({ default: module.ServicesPage })));
+const WorkPage = lazyPage(() => import('./pages/WorkPage').then((module) => ({ default: module.WorkPage })));
+const ProjectPage = lazyPage(() => import('./pages/ProjectPage').then((module) => ({ default: module.ProjectPage })));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
