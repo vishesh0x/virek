@@ -1,4 +1,7 @@
 import { useEffect } from 'react';
+import { useStudioData } from '../context/StudioDataContext';
+import { DEFAULT_SITE_COPY } from '../data/virekData';
+import { instagramProfileUrl } from '../utils/securityValidation';
 
 export interface SeoHeadProps {
   title: string;
@@ -31,7 +34,7 @@ function setCanonicalLink(href: string) {
   link.setAttribute('href', href);
 }
 
-export function buildOrganizationSchema() {
+export function buildOrganizationSchema(instagramHandle = DEFAULT_SITE_COPY.instagramHandle) {
   return {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'ProfessionalService'],
@@ -51,6 +54,7 @@ export function buildOrganizationSchema() {
       'https://voffice.virek.in',
       'https://gitaverse.virek.in',
       'https://wanderhost.virek.in',
+      ...(instagramHandle ? [instagramProfileUrl(instagramHandle)] : []),
     ],
   };
 }
@@ -75,6 +79,7 @@ export function SeoHead({
   noindex = false,
   schema,
 }: SeoHeadProps) {
+  const instagramHandle = useStudioData().content.siteSettings.instagramHandle ?? '';
   useEffect(() => {
     const cleanPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
     const canonicalUrl = `${SITE_BASE_URL}${cleanPath === '/' ? '/' : cleanPath}`;
@@ -106,12 +111,12 @@ export function SeoHead({
       document.head.appendChild(jsonLdScript);
     }
 
-    const graph = [buildOrganizationSchema(), ...(Array.isArray(schema) ? schema : schema ? [schema] : [])];
+    const graph = [buildOrganizationSchema(instagramHandle), ...(Array.isArray(schema) ? schema : schema ? [schema] : [])];
     jsonLdScript.textContent = JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': graph,
     }).replace(/</g, '\\u003c');
-  }, [title, description, canonicalPath, noindex, schema]);
+  }, [title, description, canonicalPath, noindex, schema, instagramHandle]);
 
   return null;
 }

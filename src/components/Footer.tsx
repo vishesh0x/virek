@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUp, Check, Copy } from 'lucide-react';
 import { useStudioData } from '../context/StudioDataContext';
 import { buildWhatsAppInquiryUrl } from '../utils/businessLogic';
+import { instagramProfileUrl } from '../utils/securityValidation';
 import { VirekMark } from './VirekLogo';
 import { ButtonLink } from './ui/Button';
 import { Emphasis } from './ui/SectionHeading';
@@ -99,6 +100,18 @@ export function Footer() {
                 <li>
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={linkCls}>
                     WhatsApp
+                  </a>
+                </li>
+              )}
+              {siteSettings.instagramHandle && (
+                <li>
+                  <a
+                    href={instagramProfileUrl(siteSettings.instagramHandle)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkCls}
+                  >
+                    Instagram @{siteSettings.instagramHandle}
                   </a>
                 </li>
               )}

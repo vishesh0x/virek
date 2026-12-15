@@ -635,6 +635,7 @@ export const DEFAULT_SITE_COPY = {
   domain: 'Virek',
   contactEmail: 'hello@virek.in',
   whatsappNumber: '',
+  instagramHandle: 'virekstudio',
   heroEyebrow: 'Independent software studio',
   heroHeadline: 'Websites, Android apps and the software your business runs on.',
   heroSubheadline:

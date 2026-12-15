@@ -36,6 +36,7 @@ import {
   isSafeExternalHttpUrl,
   isValidSlugId,
   isValidWhatsAppDigits,
+  normalizeInstagramHandle,
   sanitizePlainText,
 } from '../src/utils/securityValidation.ts';
 import {
@@ -716,6 +717,11 @@ export class StudioStore {
       throw new Error('WhatsApp number must contain 10 to 15 digits.');
     }
 
+    const cleanInstagram = normalizeInstagramHandle(raw.instagramHandle ?? current.instagramHandle ?? '');
+    if (cleanInstagram === null) {
+      throw new Error('Instagram handle can use only letters, digits, dots and underscores, up to 30.');
+    }
+
     const nextHeroImage = sanitizePlainText(raw.heroImage ?? current.heroImage, 600);
     if (!isSafeDisplayImageUrl(nextHeroImage)) {
       throw new Error('Hero image URL must be a valid HTTPS link or studio asset path.');
@@ -726,6 +732,7 @@ export class StudioStore {
       domain: sanitizePlainText(raw.domain ?? current.domain, 80) || current.domain,
       contactEmail: cleanEmail,
       whatsappNumber: cleanWhatsApp.replace(/[\s\-()+]/g, ''),
+      instagramHandle: cleanInstagram,
       heroEyebrow: sanitizePlainText(raw.heroEyebrow ?? current.heroEyebrow, 160),
       heroHeadline: sanitizePlainText(raw.heroHeadline ?? current.heroHeadline, 200),
       heroSubheadline: sanitizePlainText(raw.heroSubheadline ?? current.heroSubheadline, 360),

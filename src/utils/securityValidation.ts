@@ -73,6 +73,18 @@ export function toSafeExternalHttpUrl(value: unknown, fallback = 'https://virek.
   return isSafeExternalHttpUrl(value) ? value.trim() : fallback;
 }
 
+/** Instagram user names: 1 to 30 letters, digits, dots or underscores. Empty is allowed. */
+export function normalizeInstagramHandle(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const cleaned = value.trim().replace(/^@/, '');
+  if (cleaned === '') return '';
+  return /^[A-Za-z0-9._]{1,30}$/.test(cleaned) ? cleaned : null;
+}
+
+export function instagramProfileUrl(handle: string): string {
+  return `https://www.instagram.com/${encodeURIComponent(handle)}/`;
+}
+
 export function isValidWhatsAppDigits(value: unknown): boolean {
   if (typeof value !== 'string') return false;
   const cleaned = value.replace(/[\s\-()+]/g, '');

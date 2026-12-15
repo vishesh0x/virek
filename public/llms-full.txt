@@ -5,6 +5,7 @@
 - Name: Virek
 - Domain: https://virek.in
 - Email: hello@virek.in
+- Instagram: https://www.instagram.com/virekstudio/ (@virekstudio)
 - Base Region: India (serving India and global remote teams)
 - Quote Model: Custom milestone quotes issued after technical scope review.
 - Ownership Model: 100% client ownership of source code, repositories, and deployment accounts.

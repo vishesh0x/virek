@@ -25,6 +25,8 @@ import {
 } from './razorpaySignature.ts';
 import {
   detectRasterImageMime,
+  instagramProfileUrl,
+  normalizeInstagramHandle,
   escapeCsvCell,
   isSafeDisplayImageUrl,
   isSafeExternalHttpUrl,
@@ -352,4 +354,14 @@ test('generateInvoiceCode makes valid codes that do not repeat', () => {
     codes.add(code);
   }
   assert.equal(codes.size, 200);
+});
+
+test('normalizeInstagramHandle accepts real handles and rejects anything else', () => {
+  assert.equal(normalizeInstagramHandle('virekstudio'), 'virekstudio');
+  assert.equal(normalizeInstagramHandle(' @virekstudio '), 'virekstudio');
+  assert.equal(normalizeInstagramHandle(''), '');
+  assert.equal(normalizeInstagramHandle('virek studio'), null);
+  assert.equal(normalizeInstagramHandle('https://evil.example/x'), null);
+  assert.equal(normalizeInstagramHandle('a'.repeat(31)), null);
+  assert.equal(instagramProfileUrl('virekstudio'), 'https://www.instagram.com/virekstudio/');
 });

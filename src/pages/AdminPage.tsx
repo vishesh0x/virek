@@ -1409,6 +1409,23 @@ export function AdminPage() {
                       className="w-full px-3 py-2 text-xs font-mono rounded-[4px] border border-line-strong bg-paper text-ink focus:outline-none focus:ring-2 focus:ring-accent"
                     />
                   </div>
+                  <div className="space-y-1">
+                    <label htmlFor="site-instagram" className="text-xs font-medium text-ink-2">
+                      Instagram handle (leave empty to hide)
+                    </label>
+                    <input
+                      id="site-instagram"
+                      type="text"
+                      value={siteSettings.instagramHandle ?? ''}
+                      onChange={(e) =>
+                        setSiteSettings({ ...siteSettings, instagramHandle: e.target.value })
+                      }
+                      placeholder="virekstudio"
+                      autoCapitalize="none"
+                      spellCheck={false}
+                      className="w-full px-3 py-2 text-xs font-mono rounded-[4px] border border-line-strong bg-paper text-ink focus:outline-none focus:ring-2 focus:ring-accent"
+                    />
+                  </div>
                 </div>
 
 

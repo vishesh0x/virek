@@ -6,6 +6,8 @@ export interface SiteSettings {
   domain: string;
   contactEmail: string;
   whatsappNumber: string;
+  /** Instagram user name without the @. Empty hides the link. */
+  instagramHandle: string;
   heroEyebrow: string;
   heroHeadline: string;
   heroSubheadline: string;

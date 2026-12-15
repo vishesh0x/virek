@@ -13,6 +13,7 @@ import {
   type InquiryFormInput,
   type InquiryValidationErrors,
 } from '../utils/businessLogic';
+import { instagramProfileUrl } from '../utils/securityValidation';
 
 export function ContactPage() {
   const [searchParams] = useSearchParams();
@@ -203,6 +204,22 @@ export function ContactPage() {
                       className="inline-flex items-center gap-1.5 text-lg text-ink link-underline"
                     >
                       Send a message
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </dd>
+                </div>
+              )}
+              {siteSettings.instagramHandle && (
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
+                  <dt className="meta-label">Instagram</dt>
+                  <dd>
+                    <a
+                      href={instagramProfileUrl(siteSettings.instagramHandle)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-lg text-ink link-underline"
+                    >
+                      @{siteSettings.instagramHandle}
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
                   </dd>
