@@ -2,9 +2,9 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
 import { ButtonLink } from '../components/ui/Button';
-import { Reveal } from '../components/ui/Reveal';
 import { SectionHeading } from '../components/ui/SectionHeading';
-import { BrowserFrame, PhoneFrame, hostOf } from '../components/work/DeviceFrames';
+import { BrowserFrame, hostOf } from '../components/work/DeviceFrames';
+import { ScreenshotSlider } from '../components/work/ScreenshotSlider';
 import { SpecTabs, VerseDemo } from '../components/work/ProductDetails';
 import { isAppProject } from '../components/work/WorkShowcase';
 import { useStudioData } from '../context/StudioDataContext';
@@ -72,12 +72,12 @@ export function ProjectPage() {
             <div className="mt-10 grid grid-cols-12 gap-x-6 gap-y-10">
               <div className="col-span-12 lg:col-span-7">
                 <p className="eyebrow text-accent">{project.category}</p>
-                <h1 className="mt-5 font-display text-[clamp(3.5rem,2rem+8vw,9.5rem)] leading-[0.88] tracking-[-0.045em] text-ink">
+                <h1 className="mt-5 font-display text-[clamp(3rem,1.8rem+6vw,7.5rem)] font-medium leading-[0.92] tracking-[-0.05em] text-ink">
                   {project.name}
                 </h1>
               </div>
               <div className="col-span-12 flex flex-col justify-end gap-6 lg:col-span-5">
-                <p className="font-display text-[1.75rem] leading-[1.15] tracking-[-0.02em] text-ink">{project.headline}</p>
+                <p className="font-display text-[1.625rem] font-medium leading-[1.15] tracking-[-0.03em] text-ink">{project.headline}</p>
                 <p className="pretty-text text-base leading-relaxed text-ink-2">{project.summary}</p>
                 <div className="flex flex-wrap items-center gap-3">
                   {url && (
@@ -93,50 +93,34 @@ export function ProjectPage() {
         </header>
 
         {/* Screens */}
-        <section aria-label={`${project.name} screens`} className="border-y border-line bg-sunken">
-          {isApp ? (
-            <div className="overflow-x-auto py-14 [scrollbar-width:thin] sm:py-20">
-              <ul className="flex w-max gap-6 px-[max(1.25rem,calc((100vw-1280px)/2+2.5rem))] sm:gap-8">
-                {shots.map((shot, i) => (
-                  <li key={shot.id} className="w-[200px] shrink-0 sm:w-[240px]">
-                    <figure className="space-y-4">
-                      <PhoneFrame src={shot.src} alt={shot.alt} priority={i < 2} />
-                      <figcaption className="flex gap-2 text-sm text-ink-2">
-                        <span className="font-mono text-xs tabular-nums text-ink-3">{String(i + 1).padStart(2, '0')}</span>
-                        {shot.title}
-                      </figcaption>
-                    </figure>
-                  </li>
-                ))}
-              </ul>
+        {isApp ? (
+          <section aria-label={`${project.name} screenshots`} className="border-y border-line bg-sunken py-12 sm:py-16">
+            <ScreenshotSlider items={shots} label={`${project.name} screenshots`} bleed />
+          </section>
+        ) : (
+          <section aria-label={`${project.name} home page`} className="border-y border-line bg-sunken py-12 sm:py-16">
+            <div className="shell">
+              <BrowserFrame host={hostOf(project.url)}>
+                <img
+                  src={toSafeDisplayImageUrl(resolveWorkImage(project.image))}
+                  alt={project.imageAlt}
+                  className="aspect-[16/10] w-full object-cover object-top"
+                />
+              </BrowserFrame>
             </div>
-          ) : (
-            <div className="py-14 sm:py-20">
-              <div className="shell">
-                <BrowserFrame host={hostOf(project.url)}>
-                  <img
-                    src={toSafeDisplayImageUrl(resolveWorkImage(project.image))}
-                    alt={project.imageAlt}
-                    className="aspect-[16/9] w-full object-cover object-top"
-                  />
-                </BrowserFrame>
-              </div>
-            </div>
-          )}
-        </section>
+          </section>
+        )}
 
         {/* What we built */}
         <section className="py-24 sm:py-32">
           <div className="shell space-y-14">
-            <SectionHeading index="01" label="What we built" title="The short version." />
-            <ol className="grid gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line md:grid-cols-2">
+            <SectionHeading label="What we built" title="What it does." />
+            <ol className="grid gap-x-6 gap-y-8 md:grid-cols-2">
               {project.highlights.map((item, i) => (
-                <Reveal as="li" key={item} delay={i * 60} className="flex gap-5 bg-raised p-7 sm:p-9">
-                  <span className="font-display text-[2rem] italic leading-none text-accent tabular-nums">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
+                <li key={item} className="flex gap-5 border-t border-line pt-5">
+                  <span className="font-mono text-xs tabular-nums text-ink-3">{String(i + 1).padStart(2, '0')}</span>
                   <p className="pretty-text text-base leading-relaxed text-ink">{item}</p>
-                </Reveal>
+                </li>
               ))}
             </ol>
           </div>
@@ -146,7 +130,6 @@ export function ProjectPage() {
           <section className="pb-24 sm:pb-32">
             <div className="shell space-y-14">
               <SectionHeading
-                index="02"
                 label="Try it here"
                 title="Tap a word. Read its meaning."
                 intro="This is the reading view from the app, rebuilt for the web. Switch layers on and off, then tap any Sanskrit word."
@@ -160,9 +143,8 @@ export function ProjectPage() {
           <section className="pb-24 sm:pb-32">
             <div className="shell space-y-14">
               <SectionHeading
-                index={project.id === 'gitaverse' ? '03' : '02'}
-                label="Under the hood"
-                title="The details that matter."
+                label="Details"
+                title="How it is built."
               />
               <SpecTabs productId={project.id} />
             </div>
@@ -173,18 +155,18 @@ export function ProjectPage() {
           <div className="shell grid gap-4 md:grid-cols-2">
             <Link
               to={`/contact?similar=${encodeURIComponent(project.name)}`}
-              className="group flex flex-col justify-between gap-12 rounded-[1.75rem] bg-ink p-7 text-paper sm:p-9"
+              className="group flex flex-col justify-between gap-12 bg-ink p-7 text-paper sm:p-9"
             >
-              <span className="font-mono text-xs uppercase tracking-[0.04em] text-paper/60">Have a similar idea?</span>
+              <span className="font-mono text-xs text-paper/60">Have a similar project?</span>
               <span className="flex items-end justify-between gap-6">
-                <span className="display-md">Let’s build yours.</span>
+                <span className="display-md">Tell us about it.</span>
                 <ArrowUpRight className="h-7 w-7 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
               </span>
             </Link>
             {next && next.id !== project.id && (
               <Link
                 to={`/work/${next.id}`}
-                className="group flex flex-col justify-between gap-12 rounded-[1.75rem] border border-line bg-raised p-7 transition-colors hover:border-ink sm:p-9"
+                className="group flex flex-col justify-between gap-12 border border-line bg-raised p-7 transition-colors hover:border-ink sm:p-9"
               >
                 <span className="eyebrow">Next project</span>
                 <span className="flex items-end justify-between gap-6">

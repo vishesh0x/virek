@@ -58,7 +58,7 @@ export function VerseDemo() {
             </div>
           )}
           {layers.transliteration && (
-            <p className="font-display text-xl italic leading-snug text-ink-2">{verse.transliteration}</p>
+            <p className="text-xl leading-snug text-ink-2">{verse.transliteration}</p>
           )}
           {layers.hindi && <p className="text-lg leading-relaxed text-ink">{verse.hindi}</p>}
           {layers.english && <p className="text-base leading-relaxed text-ink-2">{verse.english}</p>}
