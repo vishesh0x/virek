@@ -68,7 +68,7 @@ export function ServerErrorPage({
     return (
       <div className="min-h-screen bg-paper text-ink flex items-center">
         <SeoHead
-          title="500 Application Error | Virek Studio"
+          title="Something went wrong | Virek Studio"
           description="The page stopped due to an unexpected error."
           canonicalPath="/500"
           noindex
@@ -81,7 +81,7 @@ export function ServerErrorPage({
   return (
     <>
       <SeoHead
-        title="500 Application Error | Virek Studio"
+        title="Something went wrong | Virek Studio"
         description="The page stopped due to an unexpected error."
         canonicalPath="/500"
         noindex

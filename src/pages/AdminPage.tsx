@@ -583,7 +583,7 @@ export function AdminPage() {
     return (
       <>
         <SeoHead
-          title="Studio Admin | Virek Studio"
+          title="Admin sign-in | Virek Studio"
           description="Protected management dashboard for Virek Studio."
           canonicalPath="/admin"
           noindex
@@ -681,7 +681,7 @@ export function AdminPage() {
   return (
     <>
       <SeoHead
-        title="Studio Dashboard | Virek Studio"
+        title="Admin | Virek Studio"
         description="Manage Virek Studio projects, images, contact form submissions, site copy, and invoices."
         canonicalPath="/admin"
         noindex
