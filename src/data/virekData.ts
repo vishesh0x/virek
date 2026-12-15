@@ -719,19 +719,6 @@ export const WEBSITES: WebsiteEntry[] = [
     imageAlt: 'WanderHost home page with a stays search and all-in nightly prices',
     tone: 'ink',
   },
-  {
-    id: 'folio',
-    name: 'Folio',
-    url: 'https://visheshraghuvanshi.cv',
-    host: 'visheshraghuvanshi.cv',
-    kind: 'Personal portfolio',
-    year: '2026',
-    stack: 'Static site · light and dark themes',
-    summary: 'The portfolio of Virek’s founder, with a bold mono type system, projects, a now page and a résumé.',
-    image: '/images/work/folio-home.webp',
-    imageAlt: 'Portfolio home page with a large mono headline in black and vermilion and an illustrated portrait',
-    tone: 'paper',
-  },
 ];
 
 /** Default copy. The admin panel can change every field; text in *stars* shows in the accent italic. */
