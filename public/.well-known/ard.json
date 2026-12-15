@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:virek.in:studio-services",
+      "displayName": "Virek Studio services",
+      "type": "text/html",
+      "url": "https://virek.in/services",
+      "description": "Services from Virek Studio, an independent software studio in India building websites, Android and web apps, and internal business systems.",
+      "representativeQueries": [
+        "Find a software studio in India to build a company website.",
+        "Get help building an Android app or custom internal business system.",
+        "See website, app, and business software services offered by Virek Studio."
+      ],
+      "tags": ["websites", "Android apps", "web apps", "business software", "India"]
+    }
+  ]
+}

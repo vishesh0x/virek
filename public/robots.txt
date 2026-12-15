@@ -42,4 +42,5 @@ Disallow: /admin
 Disallow: /api/
 
 Sitemap: https://virek.in/sitemap.xml
+Agentmap: https://virek.in/.well-known/ard.json
 # LLM Directory: https://virek.in/llms.txt

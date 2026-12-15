@@ -93,8 +93,8 @@ export async function createExpressApp(options: { serveAssets?: boolean; useLoca
     res.json({ ok: true });
   });
 
-  app.get('/.well-known/ard.json', (_req: Request, res: Response) => {
-    return res.status(404).json({ success: false, message: 'No agentic resources are published.' });
+  app.get('/.well-known/ai-catalog.json', (_req: Request, res: Response) => {
+    return res.status(404).type('text/plain').send('This legacy manifest is no longer published.');
   });
 
   app.get('/favicon.ico', (_req: Request, res: Response) => {

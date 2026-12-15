@@ -15,7 +15,7 @@ export default defineConfig({
     compatibilityFlags: ['nodejs_compat', 'nodejs_compat_populate_process_env'],
     assets: {
       notFoundHandling: 'single-page-application',
-      runWorkerFirst: ['/api/*', '/uploads/*', '/.well-known/ard.json'],
+      runWorkerFirst: ['/api/*', '/uploads/*', '/.well-known/ai-catalog.json'],
     },
     env: {
       DB: bindings.d1({ id: databaseId, name: 'virek-db' }),
