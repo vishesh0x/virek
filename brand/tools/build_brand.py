@@ -62,28 +62,44 @@ for k in 'abc':
 png(f'{BRAND}/directions/directions.svg', f'{BRAND}/directions/directions.png', 1500)
 
 # Site icons
+# Small-size mark for favicons: a full tile, a heavier v on whole pixels at 16 px,
+# and a clear 1 px gap at 16 px between the dot and the v.
+FAV_V = 'M4 12H12L16 22L20 12H28L21 28H11Z'
+FAV_DOT = 'x="22" y="4" width="6" height="6"'
 fav = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><style>'
        '.t{fill:#15140f}.v{fill:#f2f0ea}.d{fill:#8b94ff}'
        '@media (prefers-color-scheme: dark){.t{fill:#eeece5}.v{fill:#0f0f0d}.d{fill:#2b35e8}}</style>'
-       '<rect class="t" width="32" height="32" rx="8"/>'
-       '<path class="v" d="M7 12.5H12.6L16 21.8L19.4 12.5H25L19.2 26.5H12.8Z"/>'
-       '<rect class="d" x="19.4" y="5.5" width="5.6" height="5.6"/></svg>\n')
+       '<rect class="t" width="32" height="32" rx="6"/>'
+       f'<path class="v" d="{FAV_V}"/>'
+       f'<rect class="d" {FAV_DOT}/></svg>\n')
 write(f'{PUBLIC}/favicon.svg', fav)
 logo = r2(mark_svg(C, L, 128))
 write(f'{PUBLIC}/logo.svg', logo + '\n')
-# Touch icon: square and full bleed, the system rounds the corners.
-touch = svg(180, 180, f'<rect width="180" height="180" fill="{L["ink"]}"/>'
-            f'<g transform="translate(90 90) scale(4.6) translate(-16 -16)">'
-            f'<path d="M7 12.5H12.6L16 21.8L19.4 12.5H25L19.2 26.5H12.8Z" fill="{L["on"]}"/>'
-            f'<rect x="19.4" y="5.5" width="5.6" height="5.6" fill="#8b94ff"/></g>')
-write('/tmp/virek-touch.svg', touch)
+
+def full_bleed(size, scale):
+    """Square and full bleed: the system rounds the corners or crops a circle."""
+    return svg(size, size, f'<rect width="{size}" height="{size}" fill="{L["ink"]}"/>'
+               f'<g transform="translate({size/2} {size/2}) scale({scale}) translate(-16 -16)">'
+               f'<path d="M7 12.5H12.6L16 21.8L19.4 12.5H25L19.2 26.5H12.8Z" fill="{L["on"]}"/>'
+               f'<rect x="19.4" y="5.5" width="5.6" height="5.6" fill="#8b94ff"/></g>')
+
+write('/tmp/virek-touch.svg', full_bleed(180, 4.6))
 png('/tmp/virek-touch.svg', f'{PUBLIC}/apple-touch-icon.png', 180)
-small = mark_svg(C, L, 64)
+# Web app manifest icons. The mark stays inside the 80% safe zone for maskable icons.
+for sz in (192, 512):
+    write(f'/tmp/virek-icon-{sz}.svg', full_bleed(sz, sz * 0.025))
+    png(f'/tmp/virek-icon-{sz}.svg', f'{PUBLIC}/icon-{sz}.png', sz)
+
+small = svg(32, 32, f'<rect width="32" height="32" rx="6" fill="{L["ink"]}"/>'
+            f'<path d="{FAV_V}" fill="{L["on"]}"/><rect {FAV_DOT} fill="#8b94ff"/>')
 write('/tmp/virek-ico.svg', small)
 for sz in (16, 32, 48):
     png('/tmp/virek-ico.svg', f'/tmp/virek-ico-{sz}.png', sz)
 from PIL import Image
-Image.open('/tmp/virek-ico-48.png').save(f'{PUBLIC}/favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
+# Each size is drawn on its own, so the 16 px icon is not a blurred copy of the 48 px one.
+ico = [Image.open(f'/tmp/virek-ico-{sz}.png').convert('RGBA') for sz in (48, 32, 16)]
+ico[0].save(f'{PUBLIC}/favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)], append_images=ico[1:])
+png('/tmp/virek-ico.svg', f'{PUBLIC}/favicon-32.png', 32)
 
 # Open Graph image
 lock, lw = lockup(C, L, 46)
