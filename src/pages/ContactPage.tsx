@@ -226,7 +226,7 @@ export function ContactPage() {
                 </div>
               )}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
-                <dt className="meta-label">Based in</dt>
+                <dt className="meta-label">Location</dt>
                 <dd className="text-right text-base text-ink-2">{siteSettings.locationNote}</dd>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
