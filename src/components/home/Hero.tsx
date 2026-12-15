@@ -41,14 +41,18 @@ export function Hero() {
         </div>
 
         {/* Real work: one web build and the Play Store pages of two Android apps */}
-        <div className="mt-14 grid grid-cols-12 items-end gap-3 sm:mt-20 sm:gap-4">
+        {/* On wider screens all three pictures share one height (--shot-h). */}
+        <div className="mt-14 flex flex-col gap-4 [--shot-h:clamp(16rem,28vw,26rem)] sm:mt-20 md:flex-row">
           <Link
             to={wanderhost ? `/work/${wanderhost.id}` : '/work'}
-            className="group col-span-12 block md:col-span-8"
+            className="group block min-w-0 md:flex-1"
             aria-label={wanderhost ? `${wanderhost.name} case study` : 'Our work'}
           >
-            <BrowserFrame host={wanderhost ? hostOf(wanderhost.url) : 'virek.in'}>
-              <div className="aspect-[16/10] bg-sunken">
+            <BrowserFrame
+              host={wanderhost ? hostOf(wanderhost.url) : 'virek.in'}
+              className="md:h-[var(--shot-h)]"
+            >
+              <div className="aspect-[16/10] bg-sunken md:aspect-auto md:h-full">
                 {webShot && (
                   <img
                     src={webShot}
@@ -69,12 +73,12 @@ export function Hero() {
             )}
           </Link>
 
-          <div className="col-span-12 grid grid-cols-2 gap-3 sm:gap-4 md:col-span-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:flex md:shrink-0">
             {apps.map((app, i) => {
               const shot = toSafeDisplayImageUrl(resolveWorkImage(app.image));
               return (
                 <Link key={app.id} to={`/work/${app.id}`} className="group block" aria-label={`${app.name} case study`}>
-                  <span className="block aspect-[9/16] overflow-hidden rounded-[1.1rem] border border-line bg-sunken">
+                  <span className="block aspect-[9/16] overflow-hidden rounded-[1.1rem] border border-line bg-sunken md:h-[var(--shot-h)]">
                     {shot && (
                       <img
                         src={shot}
