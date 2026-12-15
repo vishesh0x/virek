@@ -147,7 +147,7 @@ export function PayPage() {
 
     if (!isValidInvoiceCode(normalized)) {
       setInvoice(null);
-      setLookupError('Enter a valid invoice code (for example, VRK-2026-041).');
+      setLookupError('Enter a valid invoice code (for example, VRK-2026-7KQ4MX9T).');
       return;
     }
 
@@ -192,7 +192,7 @@ export function PayPage() {
     const normalized = normalizeInvoiceId(lookupInput);
     if (!isValidInvoiceCode(normalized)) {
       setInvoice(null);
-      setLookupError('Enter a valid invoice code (for example, VRK-2026-041).');
+      setLookupError('Enter a valid invoice code (for example, VRK-2026-7KQ4MX9T).');
       return;
     }
     setSearchParams({ invoice: normalized });
@@ -443,7 +443,7 @@ export function PayPage() {
                         setLookupInput(e.target.value);
                         if (lookupError) setLookupError('');
                       }}
-                      placeholder="VRK-2026-041"
+                      placeholder="VRK-2026-7KQ4MX9T"
                       className="flex-1 px-3.5 py-2.5 text-sm font-mono uppercase rounded-2xl border border-line-strong bg-paper text-ink focus:outline-none focus:ring-2 focus:ring-ink"
                     />
                     <button

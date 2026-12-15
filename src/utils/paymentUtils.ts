@@ -77,7 +77,7 @@ export function validatePaymentOrderRequest(
   const errors: PaymentValidationErrors = {};
 
   if (!isValidInvoiceCode(input.invoiceId)) {
-    errors.invoiceId = 'Enter a valid invoice code (for example, VRK-2026-041).';
+    errors.invoiceId = 'Enter a valid invoice code (for example, VRK-2026-7KQ4MX9T).';
   }
 
   if (!isSupportedCurrency(input.currency)) {

@@ -1092,7 +1092,7 @@ export class StudioStore {
   }): Promise<StudioInvoiceRecord> {
     const invoiceCode = normalizeInvoiceId(sanitizePlainText(raw.invoiceCode, 32));
     if (!/^[A-Z0-9][A-Z0-9\-_]{2,31}$/.test(invoiceCode)) {
-      throw new Error('Enter a valid invoice code (for example, VRK-2026-041).');
+      throw new Error('Enter a valid invoice code (for example, VRK-2026-7KQ4MX9T).');
     }
 
     const currency: PaymentCurrency = raw.currency === 'USD' ? 'USD' : 'INR';

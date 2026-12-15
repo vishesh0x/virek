@@ -431,7 +431,7 @@ export async function createExpressApp(options: { serveAssets?: boolean; useLoca
           success: false,
           found: false,
           code: 'INVALID_INVOICE_CODE',
-          message: 'Enter a valid invoice code (for example, VRK-2026-041).',
+          message: 'Enter a valid invoice code (for example, VRK-2026-7KQ4MX9T).',
         });
       }
 
