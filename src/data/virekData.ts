@@ -238,7 +238,7 @@ export const VOFFICE_GALLERY = [
 export const VOFFICE_SPEC_TABS = [
   {
     id: 'editors',
-    label: '4 Editors',
+    label: 'Four editors',
     title: 'Documents, Sheets (Rust core), Slides, and PDF run offline in one Android app.',
     items: [
       'Documents (.docx, .doc, .odt, .fodt, .rtf, .md): tracked changes, footnotes, TOC, and mail merge.',
@@ -249,7 +249,7 @@ export const VOFFICE_SPEC_TABS = [
   },
   {
     id: 'screens',
-    label: 'App Screens (8)',
+    label: 'App screens',
     title: 'Real Voffice v2.3.0 Android screens across Home, Docs, Sheets, Slides, PDF tools, and Scans.',
     items: [
       'Material 3 Expressive adaptive navigation across phones, foldables, tablets, and Chromebooks.',
@@ -258,7 +258,7 @@ export const VOFFICE_SPEC_TABS = [
   },
   {
     id: 'pdf',
-    label: 'PDF Tools',
+    label: 'PDF tools',
     title: 'View, annotate, sign, redact, organize, and convert PDFs on device.',
     items: [
       'Single-page, scroll, and book layouts plus reflow reading view, bookmarks, and text comments.',
@@ -269,7 +269,7 @@ export const VOFFICE_SPEC_TABS = [
   },
   {
     id: 'scanner',
-    label: 'Scanner & OCR',
+    label: 'Scanner and text recognition',
     title: 'Live camera edge detection and 5-script text recognition on device.',
     items: [
       'Batch auto-capture waits for the next page so pages are not captured twice.',
@@ -280,7 +280,7 @@ export const VOFFICE_SPEC_TABS = [
   },
   {
     id: 'privacy',
-    label: 'Privacy & Stack',
+    label: 'Privacy and stack',
     title: 'Zero internet permission enforced directly in AndroidManifest.xml.',
     items: [
       'Built in Kotlin, Jetpack Compose (Material 3 Expressive), and a Rust calculation core (Apache-2.0).',
@@ -379,7 +379,7 @@ export function getDefaultProjectScreenshots(projectId: string) {
 export const GITAVERSE_SPEC_TABS = [
   {
     id: 'reader',
-    label: '4 Layers & Words',
+    label: 'Four layers and word meanings',
     title: 'Try Bhagavad Gita 2.47 across all 4 reading layers and word-by-word meanings.',
     items: [
       'Toggle Sanskrit, transliteration, Hindi, and English individually as you read.',
@@ -388,7 +388,7 @@ export const GITAVERSE_SPEC_TABS = [
   },
   {
     id: 'screens',
-    label: 'App Screens (8)',
+    label: 'App screens',
     title: 'Real GitaVerse v2.0.1 screenshots from Android phones.',
     items: [
       'All 18 chapters across Action (1-6), Devotion (7-12), and Knowledge (13-18).',
@@ -397,7 +397,7 @@ export const GITAVERSE_SPEC_TABS = [
   },
   {
     id: 'habits',
-    label: 'Privacy & Habits',
+    label: 'Privacy and reading habit',
     title: 'Zero internet permission, zero tracking, private notes, and reading streaks.',
     items: [
       'Manifest requests zero network access: no ads, no analytics, no accounts.',
@@ -408,7 +408,7 @@ export const GITAVERSE_SPEC_TABS = [
   },
   {
     id: 'design',
-    label: 'Material 3 & Layout',
+    label: 'Themes and layout',
     title: 'Light, dark, system default, and true AMOLED black for comfortable study.',
     items: [
       'Material 3 dynamic color on Android 12+ and adaptive navigation on phones and tablets.',
@@ -417,7 +417,7 @@ export const GITAVERSE_SPEC_TABS = [
   },
   {
     id: 'source',
-    label: 'Open Source & Credits',
+    label: 'Open source and credits',
     title: 'Kotlin, Jetpack Compose, GPL v3+, and public-domain Ved Vyas Foundation text.',
     items: [
       'Free and open source on GitHub (github.com/vishesh0x/gitaverse) under GPL v3+.',
