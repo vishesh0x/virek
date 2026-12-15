@@ -29,17 +29,12 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     console.error('Application error boundary caught an error:', error.message, info.componentStack);
   }
 
-  handleReset = () => {
-    this.setState({ hasError: false, errorMessage: '' });
-  };
-
   render() {
     if (this.state.hasError) {
       return (
         <ServerErrorPage
           standalone
           errorDetail={this.state.errorMessage}
-          onRetry={this.handleReset}
         />
       );
     }

@@ -3,21 +3,16 @@ import { SeoHead } from '../components/SeoHead';
 
 interface ServerErrorPageProps {
   errorDetail?: string;
-  onRetry?: () => void;
   standalone?: boolean;
 }
 
 export function ServerErrorPage({
   errorDetail,
-  onRetry,
   standalone = false,
 }: ServerErrorPageProps) {
+  // A full reload also fetches page files that changed in a new deploy.
   const handleReload = () => {
-    if (onRetry) {
-      onRetry();
-    } else {
-      window.location.href = '/';
-    }
+    window.location.reload();
   };
 
   const content = (
