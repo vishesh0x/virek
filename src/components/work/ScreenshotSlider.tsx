@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type Poin
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { resolveWorkImage } from '../../data/virekData';
 import { toSafeDisplayImageUrl } from '../../utils/securityValidation';
+import { OptimizedImage } from '../OptimizedImage';
 
 export interface SlideItem {
   id: string;
@@ -19,12 +20,15 @@ export function ScreenshotSlider({
   label,
   className = '',
   bleed = false,
+  priorityFirst = false,
 }: {
   items: SlideItem[];
   label: string;
   className?: string;
   /** Let the track run to the right edge of the window while the first card lines up with the page. */
   bleed?: boolean;
+  /** Prioritize the first slide when the carousel is the page's leading content. */
+  priorityFirst?: boolean;
 }) {
   const trackRef = useRef<HTMLUListElement | null>(null);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
@@ -169,13 +173,17 @@ export function ScreenshotSlider({
               aria-label={`View larger: ${slide.title}`}
             >
               <span className="block aspect-[9/16] overflow-hidden rounded-[1.25rem] border border-line bg-sunken">
-                <img
+                <OptimizedImage
                   src={slide.safe}
                   alt={slide.alt}
-                  width={720}
-                  height={1280}
-                  loading={i < 3 ? 'eager' : 'lazy'}
-                  decoding="async"
+                  width={640}
+                  height={1138}
+                  widths={[320, 480, 640]}
+                  sizes="(max-width: 640px) 64vw, 248px"
+                  quality={80}
+                  fit="cover"
+                  loading={priorityFirst && i === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={priorityFirst && i === 0 ? 'high' : undefined}
                   draggable={false}
                   className="h-full w-full object-cover"
                 />

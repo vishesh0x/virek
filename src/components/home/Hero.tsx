@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useStudioData } from '../../context/StudioDataContext';
 import { resolveWorkImage } from '../../data/virekData';
 import { toSafeDisplayImageUrl } from '../../utils/securityValidation';
+import { OptimizedImage } from '../OptimizedImage';
 import { ButtonLink } from '../ui/Button';
 import { Emphasis } from '../ui/SectionHeading';
 import { BrowserFrame } from '../work/DeviceFrames';
@@ -48,11 +49,16 @@ export function Hero() {
             <BrowserFrame className="md:h-[var(--shot-h)]">
               <div className="aspect-[16/10] bg-sunken md:aspect-auto md:h-full">
                 {webShot && (
-                  <img
+                  <OptimizedImage
                     src={webShot}
                     alt={wanderhost?.imageAlt ?? ''}
-                    width={1366}
-                    height={854}
+                    width={960}
+                    height={600}
+                    widths={[480, 720, 960, 1280]}
+                    sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1280px) calc(100vw - 36rem), 680px"
+                    quality={80}
+                    fit="cover"
+                    loading="eager"
                     fetchPriority="high"
                     className="h-full w-full object-cover object-top"
                   />
@@ -74,11 +80,16 @@ export function Hero() {
                 <Link key={app.id} to={`/work/${app.id}`} className="group block" aria-label={`${app.name} case study`}>
                   <span className="block aspect-[9/16] overflow-hidden rounded-[1.1rem] border border-line bg-sunken md:h-[var(--shot-h)]">
                     {shot && (
-                      <img
+                      <OptimizedImage
                         src={shot}
                         alt={app.imageAlt}
-                        width={720}
-                        height={1280}
+                        width={640}
+                        height={1138}
+                        widths={[320, 480, 640]}
+                        sizes="(max-width: 767px) 46vw, 248px"
+                        quality={80}
+                        fit="cover"
+                        loading="eager"
                         fetchPriority={i === 0 ? 'high' : undefined}
                         className="h-full w-full object-cover"
                       />

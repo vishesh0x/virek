@@ -10,6 +10,7 @@ interface OptimizedImageProps {
   src: string;
   alt: string;
   width?: number;
+  height?: number;
   widths?: number[];
   sizes?: string;
   quality?: number;
@@ -18,6 +19,7 @@ interface OptimizedImageProps {
   loading?: 'eager' | 'lazy';
   decoding?: 'async' | 'sync' | 'auto';
   fetchPriority?: 'high' | 'low' | 'auto';
+  draggable?: boolean;
   fallback?: ReactNode;
   onFinalError?: () => void;
 }
@@ -26,6 +28,7 @@ export function OptimizedImage({
   src,
   alt,
   width = 960,
+  height,
   widths,
   sizes,
   quality = 82,
@@ -34,6 +37,7 @@ export function OptimizedImage({
   loading = 'lazy',
   decoding = 'async',
   fetchPriority,
+  draggable,
   fallback = null,
   onFinalError,
 }: OptimizedImageProps) {
@@ -79,9 +83,12 @@ export function OptimizedImage({
       srcSet={activeSrcSet}
       sizes={activeSrcSet ? sizes : undefined}
       alt={alt}
+      width={width}
+      height={height}
       loading={loading}
       decoding={decoding}
       fetchPriority={fetchPriority}
+      draggable={draggable}
       referrerPolicy="no-referrer"
       onError={handleError}
       className={className}

@@ -3,13 +3,14 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
 import { ButtonLink } from '../components/ui/Button';
 import { SectionHeading } from '../components/ui/SectionHeading';
+import { OptimizedImage } from '../components/OptimizedImage';
 import { BrowserFrame, hostOf } from '../components/work/DeviceFrames';
 import { ScreenshotSlider } from '../components/work/ScreenshotSlider';
 import { SpecTabs, VerseDemo } from '../components/work/ProductDetails';
 import { isAppProject } from '../components/work/WorkShowcase';
 import { useStudioData } from '../context/StudioDataContext';
 import { resolveWorkImage } from '../data/virekData';
-import { toSafeDisplayImageUrl, toSafeExternalHttpUrl } from '../utils/securityValidation';
+import { toSafeExternalHttpUrl } from '../utils/securityValidation';
 
 export function ProjectPage() {
   const { projectId = '' } = useParams();
@@ -95,15 +96,22 @@ export function ProjectPage() {
         {/* Screens */}
         {isApp ? (
           <section className="border-y border-line bg-sunken py-12 sm:py-16">
-            <ScreenshotSlider items={shots} label={`${project.name} screenshots`} bleed />
+            <ScreenshotSlider items={shots} label={`${project.name} screenshots`} bleed priorityFirst />
           </section>
         ) : (
           <section aria-label={`${project.name} home page`} className="border-y border-line bg-sunken py-12 sm:py-16">
             <div className="shell">
               <BrowserFrame>
-                <img
-                  src={toSafeDisplayImageUrl(resolveWorkImage(project.image))}
+                <OptimizedImage
+                  src={resolveWorkImage(project.image)}
                   alt={project.imageAlt}
+                  width={960}
+                  height={600}
+                  widths={[480, 720, 960, 1280]}
+                  sizes="(max-width: 767px) 100vw, 56vw"
+                  quality={80}
+                  fit="cover"
+                  loading="eager"
                   className="aspect-[16/10] w-full object-cover object-top"
                 />
               </BrowserFrame>

@@ -6,6 +6,7 @@ import type { StudioProject } from '../../types/studio';
 import { toSafeDisplayImageUrl, toSafeExternalHttpUrl } from '../../utils/securityValidation';
 import { BrowserFrame, hostOf } from './DeviceFrames';
 import { ScreenshotSlider } from './ScreenshotSlider';
+import { OptimizedImage } from '../OptimizedImage';
 
 export function isAppProject(project: Pick<StudioProject, 'category'>) {
   return /android|ios|mobile|app\b/i.test(project.category) && !/web app/i.test(project.category);
@@ -60,7 +61,18 @@ export function ProjectFeature({ project }: { project: StudioProject }) {
               <BrowserFrame>
                 <div className="aspect-[16/10] bg-sunken">
                   {webShot && (
-                    <img src={webShot} alt={project.imageAlt} loading="lazy" className="h-full w-full object-cover object-top" />
+                    <OptimizedImage
+                      src={webShot}
+                      alt={project.imageAlt}
+                      width={800}
+                      height={500}
+                      widths={[480, 640, 800, 960]}
+                      sizes="(max-width: 767px) 100vw, 56vw"
+                      quality={80}
+                      fit="cover"
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top"
+                    />
                   )}
                 </div>
               </BrowserFrame>
@@ -101,9 +113,15 @@ function WebsiteCover({ site }: { site: WebsiteEntry }) {
   const shot = site.image ? toSafeDisplayImageUrl(site.image) : '';
   if (shot) {
     return (
-      <img
+      <OptimizedImage
         src={shot}
         alt={site.imageAlt ?? ''}
+        width={800}
+        height={500}
+        widths={[480, 640, 800, 960]}
+        sizes="(max-width: 767px) 100vw, 50vw"
+        quality={80}
+        fit="cover"
         loading="lazy"
         className="h-full w-full object-cover object-top"
       />
