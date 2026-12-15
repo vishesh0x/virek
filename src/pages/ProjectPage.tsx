@@ -1,37 +1,201 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
-import { OptimizedImage } from '../components/OptimizedImage';
+import { ButtonLink } from '../components/ui/Button';
+import { Reveal } from '../components/ui/Reveal';
+import { SectionHeading } from '../components/ui/SectionHeading';
+import { BrowserFrame, PhoneFrame, hostOf } from '../components/work/DeviceFrames';
+import { SpecTabs, VerseDemo } from '../components/work/ProductDetails';
+import { isAppProject } from '../components/work/WorkShowcase';
 import { useStudioData } from '../context/StudioDataContext';
+import { resolveWorkImage } from '../data/virekData';
 import { toSafeDisplayImageUrl, toSafeExternalHttpUrl } from '../utils/securityValidation';
 
 export function ProjectPage() {
   const { projectId = '' } = useParams();
   const { content } = useStudioData();
-  const project = content.projects.find((item) => item.id === projectId);
+  const index = content.projects.findIndex((item) => item.id === projectId);
+  const project = content.projects[index];
 
   if (!project) {
-    return <section className="mx-auto max-w-3xl px-5 py-24 text-center"><p className="font-mono text-xs uppercase tracking-widest text-[#666660]">Project not found</p><h1 className="mt-4 font-display text-4xl">That project is unavailable.</h1><Link to="/work" className="mt-8 inline-flex items-center gap-2 text-sm underline underline-offset-4"><ArrowLeft className="h-4 w-4" />Back to work</Link></section>;
+    return (
+      <section className="shell py-32">
+        <p className="eyebrow">Project not found</p>
+        <h1 className="display-lg mt-6 text-ink">That project is not here.</h1>
+        <Link to="/work" className="mt-10 inline-flex items-center gap-2 text-sm text-ink">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span className="link-underline">Back to all work</span>
+        </Link>
+      </section>
+    );
   }
 
-  const image = toSafeDisplayImageUrl(project.image);
   const url = toSafeExternalHttpUrl(project.url);
+  const isApp = isAppProject(project);
+  const next = content.projects[(index + 1) % content.projects.length];
+  const shots = project.screenshots.length > 0
+    ? project.screenshots
+    : [{ id: 'main', title: project.name, src: project.image, alt: project.imageAlt }];
 
-  return <>
-    <SeoHead title={`${project.name} | Virek`} description={project.summary} canonicalPath={`/work/${project.id}`} schema={[
-      buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }, { name: project.name, path: `/work/${project.id}` }]),
-      { '@type': 'SoftwareApplication', name: project.name, description: project.summary, applicationCategory: project.category, url },
-    ]} />
-    <article className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-20">
-      <Link to="/work" className="inline-flex items-center gap-2 text-xs text-[#555550] dark:text-[#A0A09A] hover:text-[#111111] dark:hover:text-white"><ArrowLeft className="h-4 w-4" />All projects</Link>
-      <header className="grid gap-10 py-12 lg:grid-cols-[1fr_0.8fr] lg:items-end sm:py-16">
-        <div className="space-y-5"><p className="font-mono text-xs uppercase tracking-[0.14em] text-[#666660] dark:text-[#8E8E88]">{project.category} · {project.availability}</p><h1 className="max-w-[12ch] font-display text-5xl font-medium leading-[0.98] tracking-[-0.04em] sm:text-7xl">{project.name}</h1><p className="max-w-2xl text-xl font-medium leading-snug text-[#333330] dark:text-[#D4D4CE]">{project.headline}</p></div>
-        <div className="space-y-5"><p className="text-base leading-relaxed text-[#555550] dark:text-[#A0A09A]">{project.summary}</p><a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#111111] px-5 py-3 text-xs font-medium text-white dark:bg-white dark:text-black">Visit project <ArrowUpRight className="h-4 w-4" /></a></div>
-      </header>
-      <div className="overflow-hidden rounded-2xl border border-[#E2E2DC] bg-white dark:border-[#343439] dark:bg-[#17171A]"><OptimizedImage src={image} alt={project.imageAlt} width={1440} widths={[640, 960, 1440]} sizes="(max-width: 1280px) 100vw, 1280px" className="h-[360px] w-full object-cover sm:h-[620px]" /></div>
-      {project.screenshots.length > 0 && <section aria-label={`${project.name} screenshots`} className="py-12 sm:py-16"><div className="mb-6 flex items-end justify-between gap-4"><div><p className="font-mono text-xs uppercase tracking-[0.14em] text-[#666660] dark:text-[#8E8E88]">Inside the product</p><h2 className="mt-2 font-display text-2xl tracking-tight">Screenshots</h2></div><p className="text-xs text-[#666660] dark:text-[#8E8E88]">{project.screenshots.length} images</p></div><div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{project.screenshots.map((screen) => <figure key={screen.id} className="overflow-hidden rounded-xl border border-[#E2E2DC] bg-white dark:border-[#343439] dark:bg-[#17171A]"><div className="aspect-[4/3] bg-[#F0F0EC] p-3 dark:bg-[#202024]"><OptimizedImage src={toSafeDisplayImageUrl(screen.src)} alt={screen.alt} width={800} widths={[400, 800]} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" fit="scale-down" className="h-full w-full object-contain" /></div><figcaption className="px-4 py-3 text-xs font-medium text-[#333330] dark:text-[#D4D4CE]">{screen.title}</figcaption></figure>)}</div></section>}
-      <section className="grid gap-10 py-16 sm:grid-cols-[0.7fr_1.3fr] sm:py-24"><div><p className="font-mono text-xs uppercase tracking-[0.14em] text-[#666660]">Project overview</p><h2 className="mt-3 font-display text-3xl tracking-tight">What we built</h2></div><div className="space-y-6"><p className="text-base leading-relaxed text-[#555550] dark:text-[#A0A09A]">{project.summary}</p><ul className="divide-y divide-[#E2E2DC] dark:divide-[#343439]">{project.highlights.map((item) => <li key={item} className="flex gap-3 py-4 text-sm leading-relaxed text-[#333330] dark:text-[#D4D4CE]"><Check className="mt-0.5 h-4 w-4 shrink-0" />{item}</li>)}</ul></div></section>
-      <section className="rounded-2xl bg-[#ECECE7] p-8 dark:bg-[#1C1C20] sm:flex sm:items-center sm:justify-between sm:p-12"><div><p className="font-mono text-xs uppercase tracking-[0.14em] text-[#666660] dark:text-[#8E8E88]">Have a similar challenge?</p><h2 className="mt-3 font-display text-3xl tracking-tight">Let’s build something useful.</h2></div><Link to={`/contact?similar=${encodeURIComponent(project.name)}`} className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#111111] px-5 py-3 text-xs font-medium text-white dark:bg-white dark:text-black sm:mt-0">Start a project <ArrowUpRight className="h-4 w-4" /></Link></section>
-    </article>
-  </>;
+  return (
+    <>
+      <SeoHead
+        title={`${project.name}: ${project.category} | Virek`}
+        description={project.summary}
+        canonicalPath={`/work/${project.id}`}
+        schema={[
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Work', path: '/work' },
+            { name: project.name, path: `/work/${project.id}` },
+          ]),
+          {
+            '@type': isApp ? 'SoftwareApplication' : 'WebApplication',
+            name: project.name,
+            description: project.summary,
+            applicationCategory: project.category,
+            url,
+          },
+        ]}
+      />
+
+      <article>
+        <header className="pb-14 pt-10 sm:pt-16">
+          <div className="shell">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2">
+              <Link to="/" className="eyebrow hover:text-ink">Virek</Link>
+              <span className="eyebrow" aria-hidden="true">/</span>
+              <Link to="/work" className="eyebrow hover:text-ink">Work</Link>
+              <span className="eyebrow" aria-hidden="true">/</span>
+              <span className="eyebrow text-ink" aria-current="page">{project.name}</span>
+            </nav>
+            <div className="mt-10 grid grid-cols-12 gap-x-6 gap-y-10">
+              <div className="col-span-12 lg:col-span-7">
+                <p className="eyebrow text-accent">{project.category}</p>
+                <h1 className="mt-5 font-display text-[clamp(3.5rem,2rem+8vw,9.5rem)] leading-[0.88] tracking-[-0.045em] text-ink">
+                  {project.name}
+                </h1>
+              </div>
+              <div className="col-span-12 flex flex-col justify-end gap-6 lg:col-span-5">
+                <p className="font-display text-[1.75rem] leading-[1.15] tracking-[-0.02em] text-ink">{project.headline}</p>
+                <p className="pretty-text text-base leading-relaxed text-ink-2">{project.summary}</p>
+                <div className="flex flex-wrap items-center gap-3">
+                  {url && (
+                    <ButtonLink href={url} external variant="ink">
+                      Visit {hostOf(project.url)}
+                    </ButtonLink>
+                  )}
+                  <span className="font-mono text-xs text-ink-3">{project.availability}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        {/* Screens */}
+        <section aria-label={`${project.name} screens`} className="border-y border-line bg-sunken">
+          {isApp ? (
+            <div className="blueprint overflow-x-auto py-14 [scrollbar-width:thin] sm:py-20">
+              <ul className="flex w-max gap-6 px-[max(1.25rem,calc((100vw-1280px)/2+2.5rem))] sm:gap-8">
+                {shots.map((shot, i) => (
+                  <li key={shot.id} className="w-[200px] shrink-0 sm:w-[240px]">
+                    <figure className="space-y-4">
+                      <PhoneFrame src={shot.src} alt={shot.alt} priority={i < 2} />
+                      <figcaption className="flex gap-2 text-sm text-ink-2">
+                        <span className="font-mono text-xs tabular-nums text-ink-3">{String(i + 1).padStart(2, '0')}</span>
+                        {shot.title}
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <div className="blueprint py-14 sm:py-20">
+              <div className="shell">
+                <BrowserFrame host={hostOf(project.url)}>
+                  <img
+                    src={toSafeDisplayImageUrl(resolveWorkImage(project.image))}
+                    alt={project.imageAlt}
+                    className="aspect-[16/9] w-full object-cover object-top"
+                  />
+                </BrowserFrame>
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* What we built */}
+        <section className="py-24 sm:py-32">
+          <div className="shell space-y-14">
+            <SectionHeading index="01" label="What we built" title="The short version." />
+            <ol className="grid gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line md:grid-cols-2">
+              {project.highlights.map((item, i) => (
+                <Reveal as="li" key={item} delay={i * 60} className="flex gap-5 bg-raised p-7 sm:p-9">
+                  <span className="font-display text-[2rem] italic leading-none text-accent tabular-nums">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <p className="pretty-text text-base leading-relaxed text-ink">{item}</p>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {project.id === 'gitaverse' && (
+          <section className="pb-24 sm:pb-32">
+            <div className="shell space-y-14">
+              <SectionHeading
+                index="02"
+                label="Try it here"
+                title="Tap a word. Read its meaning."
+                intro="This is the reading view from the app, rebuilt for the web. Switch layers on and off, then tap any Sanskrit word."
+              />
+              <VerseDemo />
+            </div>
+          </section>
+        )}
+
+        {(project.id === 'voffice' || project.id === 'gitaverse') && (
+          <section className="pb-24 sm:pb-32">
+            <div className="shell space-y-14">
+              <SectionHeading
+                index={project.id === 'gitaverse' ? '03' : '02'}
+                label="Under the hood"
+                title="The details that matter."
+              />
+              <SpecTabs productId={project.id} />
+            </div>
+          </section>
+        )}
+
+        <section className="pb-24 sm:pb-32">
+          <div className="shell grid gap-4 md:grid-cols-2">
+            <Link
+              to={`/contact?similar=${encodeURIComponent(project.name)}`}
+              className="group grain flex flex-col justify-between gap-12 rounded-[1.75rem] bg-ink p-7 text-paper sm:p-9"
+            >
+              <span className="font-mono text-xs uppercase tracking-[0.04em] text-paper/60">Have a similar idea?</span>
+              <span className="flex items-end justify-between gap-6">
+                <span className="display-md">Let’s build yours.</span>
+                <ArrowUpRight className="h-7 w-7 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
+              </span>
+            </Link>
+            {next && next.id !== project.id && (
+              <Link
+                to={`/work/${next.id}`}
+                className="group flex flex-col justify-between gap-12 rounded-[1.75rem] border border-line bg-raised p-7 transition-colors hover:border-ink sm:p-9"
+              >
+                <span className="eyebrow">Next project</span>
+                <span className="flex items-end justify-between gap-6">
+                  <span className="display-md text-ink transition-colors group-hover:text-accent">{next.name}</span>
+                  <span className="text-sm text-ink-3">{next.category}</span>
+                </span>
+              </Link>
+            )}
+          </div>
+        </section>
+      </article>
+    </>
+  );
 }

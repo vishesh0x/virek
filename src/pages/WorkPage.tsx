@@ -1,25 +1,20 @@
-import { useNavigate } from 'react-router-dom';
-import { ShippedProductsSection } from '../components/ShippedProductsSection';
-import { ProofShowcaseSection } from '../components/ProofShowcaseSection';
+import { ConceptBuildsSection } from '../components/ConceptBuildsSection';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
+import { PageIntro, PageNext } from '../components/ui/PageIntro';
+import { SectionHeading } from '../components/ui/SectionHeading';
+import { ProjectFeatureList, WebsiteGrid } from '../components/work/WorkShowcase';
 import { useStudioData } from '../context/StudioDataContext';
 import { toSafeExternalHttpUrl } from '../utils/securityValidation';
 
 export function WorkPage() {
-  const navigate = useNavigate();
   const { content } = useStudioData();
-
-  const handleRequestSimilar = (projectTitle: string) => {
-    navigate(
-      `/contact?track=custom-system&similar=${encodeURIComponent(projectTitle)}`
-    );
-  };
+  const { siteSettings } = content;
 
   return (
     <>
       <SeoHead
-        title="Work & Project Case Studies | Virek"
-        description="Inspect Voffice (v2.3.0 offline Android office suite on Google Play), GitaVerse (offline Bhagavad Gita reader), the WanderHost stays UI demo, and Virek case studies."
+        title="Work: Android apps, websites and web builds | Virek"
+        description="Voffice, an offline office suite for Android; GitaVerse, an offline Bhagavad Gita reader; the websites that launch them; and the WanderHost stays demo."
         canonicalPath="/work"
         schema={[
           buildBreadcrumbSchema([
@@ -36,23 +31,50 @@ export function WorkPage() {
         ]}
       />
 
-      <section className="pt-14 pb-6 sm:pt-20">
-        <div className="mx-auto max-w-3xl px-5 sm:px-8 text-center space-y-4">
-          <p className="font-mono text-xs text-[#666660] dark:text-[#8E8E88]">
-            Work and Case Studies
-          </p>
-          <h1 className="font-display text-[clamp(2.25rem,4.4vw,4rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#111111] dark:text-[#F5F5F2] balance-text">
-            {content.siteSettings.workHeadline}
-          </h1>
-          <p className="mx-auto text-base sm:text-lg leading-[1.6] text-[#555550] dark:text-[#A0A09A] max-w-2xl">
-            {content.siteSettings.workIntro}
-          </p>
+      <PageIntro label="Work" title={siteSettings.workHeadline} intro={siteSettings.workIntro} />
+
+      <section aria-labelledby="apps-title" className="pb-24 sm:pb-32">
+        <div className="shell space-y-14">
+          <SectionHeading
+            id="apps-title"
+            index="01"
+            label="Apps and web apps"
+            title={
+              <>
+                Built, shipped and <em className="italic text-accent">maintained</em>.
+              </>
+            }
+            intro="Open any project for the full story, real screens and what it took to build."
+          />
+          <ProjectFeatureList />
         </div>
       </section>
 
-      <ShippedProductsSection />
+      <section aria-labelledby="sites-title" className="py-24 sm:py-32">
+        <div className="shell space-y-14">
+          <SectionHeading
+            id="sites-title"
+            index="02"
+            label="Websites"
+            title={
+              <>
+                Sites that <em className="italic text-accent">launch</em> products.
+              </>
+            }
+            intro="Fast, static where possible, and served from the edge. Each one opens in a new tab."
+          />
+          <WebsiteGrid />
+        </div>
+      </section>
 
-      <ProofShowcaseSection onRequestSimilar={handleRequestSimilar} />
+      <ConceptBuildsSection index="03" />
+
+      <PageNext
+        items={[
+          { to: '/services', label: 'What we build', title: 'Services' },
+          { to: '/process', label: 'Step by step', title: 'How we work' },
+        ]}
+      />
     </>
   );
 }

@@ -1,23 +1,17 @@
-import { useNavigate } from 'react-router-dom';
 import { CapabilitiesSection } from '../components/CapabilitiesSection';
 import { EngagementSection } from '../components/EngagementSection';
 import { FaqSection } from '../components/FaqSection';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
 import { useStudioData } from '../context/StudioDataContext';
-import type { EngagementModel } from '../utils/businessLogic';
+import { PageIntro, PageNext } from '../components/ui/PageIntro';
 
 export function ServicesPage() {
-  const navigate = useNavigate();
   const { content } = useStudioData();
-
-  const handleSelectModel = (model: EngagementModel) => {
-    navigate(`/contact?track=${encodeURIComponent(model)}`);
-  };
 
   return (
     <>
       <SeoHead
-        title="Services: Fast Websites, Android Apps, and Custom Systems | Virek"
+        title="Services: websites, Android apps and business systems | Virek"
         description="Virek engineers fast websites, native Android utilities, and custom internal business systems on a milestone quote model."
         canonicalPath="/services"
         schema={[
@@ -48,25 +42,21 @@ export function ServicesPage() {
         ]}
       />
 
-      <section className="pt-14 pb-6 sm:pt-20">
-        <div className="mx-auto max-w-3xl px-5 sm:px-8 text-center space-y-4">
-          <p className="font-mono text-xs text-[#666660] dark:text-[#8E8E88]">
-            Services
-          </p>
-          <h1 className="font-display text-[clamp(2.25rem,4.4vw,4rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#111111] dark:text-[#F5F5F2] balance-text">
-            Websites, mobile apps, and operations tools built for your exact workflow
-          </h1>
-          <p className="mx-auto text-base sm:text-lg leading-[1.6] text-[#555550] dark:text-[#A0A09A] max-w-2xl">
-            We replace slow templates and disconnected sheets with software your team owns outright.
-          </p>
-        </div>
-      </section>
+      <PageIntro
+        label="Services"
+        title="Software built around *how you work*."
+        intro="Websites, Android and web apps, and business systems. Each one starts with a written scope, ships in weekly demos and ends with the code in your hands."
+      />
 
-      <CapabilitiesSection />
-
-      <EngagementSection onSelectModel={handleSelectModel} />
-
-      <FaqSection />
+      <CapabilitiesSection index="01" showLink={false} />
+      <EngagementSection index="02" />
+      <FaqSection index="03" />
+      <PageNext
+        items={[
+          { to: '/work', label: 'See it shipped', title: 'Our work' },
+          { to: '/process', label: 'Step by step', title: 'How we work' },
+        ]}
+      />
     </>
   );
 }
