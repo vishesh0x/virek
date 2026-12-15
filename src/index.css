@@ -121,6 +121,7 @@ html.dark {
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
   html.dark {
@@ -130,6 +131,7 @@ html.dark {
   body {
     background: var(--paper);
     color: var(--ink);
+    overflow-x: clip;
   }
 
   ::selection {
@@ -146,6 +148,8 @@ html.dark {
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
     font-optical-sizing: auto;
+    overflow-wrap: break-word;
+    min-width: 0;
   }
 
   summary::-webkit-details-marker {
