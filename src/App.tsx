@@ -55,7 +55,7 @@ export default function App() {
       <ErrorBoundary>
         <StudioDataProvider>
           <ScrollToTop />
-          <div className="min-h-screen flex flex-col bg-[#F7F7F5] text-[#111111] dark:bg-[#0D0D0F] dark:text-[#F5F5F2] transition-colors duration-150">
+          <div className="min-h-screen flex flex-col bg-paper text-ink">
             <Navbar theme={theme} onToggleTheme={setTheme} />
 
             <main className="flex-1">
