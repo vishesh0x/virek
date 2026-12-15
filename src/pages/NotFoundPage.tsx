@@ -22,7 +22,7 @@ export function NotFoundPage() {
               We cannot find this page.
             </h1>
             <p className="mx-auto text-base text-ink-2">
-              Check the URL address or return to a main Virek page below.
+              Check the address, or open one of the pages below.
             </p>
           </div>
 
