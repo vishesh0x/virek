@@ -171,7 +171,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
             <div className="relative z-10 flex items-center gap-1">
               <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
-              <ButtonLink to="/contact" size="sm" variant="ink" className="hidden sm:inline-flex">
+              <ButtonLink to="/contact" size="sm" variant="ink" className="max-sm:hidden">
                 {ctaLabel}
               </ButtonLink>
               <button
