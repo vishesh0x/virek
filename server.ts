@@ -512,6 +512,41 @@ export async function createExpressApp(options: { serveAssets?: boolean; useLoca
         key_secret: creds.keySecret,
       });
 
+      // Reuse the order that is already attached to this invoice. A second order would replace it,
+      // so a payment on the first order could no longer be confirmed, and the client could pay twice.
+      if (invoice.orderId) {
+        try {
+          const existing = await razorpay.orders.fetch(invoice.orderId);
+          if (existing.status === 'paid') {
+            return res.status(409).json({
+              success: false,
+              code: 'INVOICE_PAYMENT_PENDING_CONFIRMATION',
+              message: `A payment for invoice ${invoiceCode} is already complete. Write to hello@virek.in with your order ID so we can confirm it.`,
+            });
+          }
+          if (
+            Number(existing.amount) === toMinorUnits(invoice.amount) &&
+            existing.currency === invoice.currency
+          ) {
+            return res.json({
+              success: true,
+              keyId: creds.keyId,
+              order: {
+                id: existing.id,
+                amount: existing.amount,
+                currency: existing.currency,
+                receipt: existing.receipt,
+              },
+            });
+          }
+        } catch (fetchError) {
+          console.error(
+            'Could not read the existing order:',
+            fetchError instanceof Error ? fetchError.message : 'Unknown error'
+          );
+        }
+      }
+
       const order = await razorpay.orders.create({
         amount: toMinorUnits(invoice.amount),
         currency: invoice.currency,
