@@ -1,56 +1,47 @@
-import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useStudioData } from '../context/StudioDataContext';
 
-export function FaqSection() {
+export function FaqSection({ index = '06', limit }: { index?: string; limit?: number }) {
   const { content } = useStudioData();
-  const faqs = content.faqs;
-  const [openFaqId, setOpenFaqId] = useState<string>(faqs[0]?.id ?? '');
+  const faqs = limit ? content.faqs.slice(0, limit) : content.faqs;
+  const email = content.siteSettings.contactEmail || 'hello@virek.in';
 
   return (
-    <section
-      id="faq"
-      className="py-20 sm:py-24 border-t border-[#E2E2DC] dark:border-[#232327]"
-    >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 space-y-12">
-        <div className="mx-auto max-w-2xl text-center space-y-3">
-          <p className="font-mono text-xs text-[#666660] dark:text-[#8E8E88]">FAQ</p>
-          <h2 className="font-display text-[clamp(1.85rem,3vw,2.5rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[#111111] dark:text-[#F5F5F2] balance-text">
-            Common questions
-          </h2>
-          <p className="text-sm text-[#555550] dark:text-[#A0A09A]">
-            Direct answers on project scope, code ownership, delivery timelines, and support.
-          </p>
+    <section id="faq" aria-labelledby="faq-title" className="py-24 sm:py-32">
+      <div className="shell grid grid-cols-12 gap-x-6 gap-y-12">
+        <div className="col-span-12 lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <div className="flex items-center gap-3 border-t border-line pt-4">
+              <span className="eyebrow tabular-nums text-ink">{index}</span>
+              <span className="eyebrow">Questions</span>
+            </div>
+            <h2 id="faq-title" className="display-lg mt-6 text-ink">
+              Good <em className="italic text-accent">questions</em>.
+            </h2>
+            <p className="mt-6 text-[0.9375rem] leading-relaxed text-ink-2">
+              Something else on your mind? Write to{' '}
+              <a href={`mailto:${email}`} className="text-ink underline decoration-line-strong underline-offset-4 hover:decoration-accent">
+                {email}
+              </a>
+              .
+            </p>
+          </div>
         </div>
 
-        <div className="mx-auto max-w-3xl divide-y divide-[#E2E2DC] dark:divide-[#232327] border-y border-[#E2E2DC] dark:border-[#232327]">
-          {faqs.map((item) => {
-            const isOpen = openFaqId === item.id;
-            return (
-              <div key={item.id}>
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenFaqId(isOpen ? '' : item.id)}
-                  className="w-full py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5F5F2]"
-                >
-                  <span className="font-display text-base sm:text-lg font-medium text-[#111111] dark:text-[#F5F5F2]">
-                    {item.question}
-                  </span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-[#666660] shrink-0 transition-transform duration-150 ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="pb-5 pr-8 text-sm leading-[1.65] text-[#555550] dark:text-[#A0A09A]">
-                    {item.answer}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+        <div className="col-span-12 border-t border-line lg:col-span-7 lg:col-start-6">
+          {faqs.map((item, i) => (
+            <details key={item.id} className="group border-b border-line" open={i === 0}>
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-left [&::-webkit-details-marker]:hidden">
+                <span className="font-display text-[1.375rem] leading-[1.2] tracking-[-0.015em] text-ink transition-colors group-hover:text-accent">
+                  {item.question}
+                </span>
+                <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-ink-2 transition-[transform,background-color,color] duration-500 ease-[var(--ease-out-quint)] group-open:rotate-45 group-open:bg-ink group-open:text-paper">
+                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </summary>
+              <p className="pretty-text max-w-[60ch] pb-7 pr-12 text-base leading-relaxed text-ink-2">{item.answer}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>

@@ -1,53 +1,68 @@
+import type { ReactNode } from 'react';
 import { useStudioData } from '../context/StudioDataContext';
+import { Reveal } from './ui/Reveal';
+import { SectionHeading } from './ui/SectionHeading';
 
-export function ProcessSection() {
+export function ProcessSection({
+  index = '04',
+  headingLevel = 'h2',
+  title,
+  intro,
+}: {
+  index?: string;
+  headingLevel?: 'h1' | 'h2';
+  title?: ReactNode;
+  intro?: string;
+}) {
   const { content } = useStudioData();
-  const processSteps = content.processSteps;
+  const steps = content.processSteps;
 
   return (
-    <section
-      id="process"
-      className="py-20 sm:py-28 border-t border-[#E2E2DC] dark:border-[#232327]"
-    >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 space-y-12">
-        <div className="mx-auto max-w-3xl text-center space-y-3">
-          <p className="font-mono text-xs text-[#666660] dark:text-[#8E8E88]">
-            How We Work
-          </p>
-          <h2 className="font-display text-[clamp(2rem,3.4vw,3rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[#111111] dark:text-[#F5F5F2] balance-text">
-            Four steps from first call to code handover
-          </h2>
-        </div>
+    <section aria-labelledby="process-title" className="py-24 sm:py-32">
+      <div className="shell space-y-14">
+        <SectionHeading
+          id="process-title"
+          as={headingLevel}
+          index={index}
+          label="How we work"
+          title={
+            title ?? (
+              <>
+                Four steps. <em className="italic text-accent">No</em> surprises.
+              </>
+            )
+          }
+          intro={intro ?? 'You see working software every week, and you always know what the next milestone costs.'}
+        />
 
-        {/* Hairline 4-Column Divided Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#E2E2DC] dark:border-[#232327] bg-white dark:bg-[#141417] rounded-[4px] overflow-hidden">
-          {processSteps.map((item) => (
-            <article
-              key={item.id || item.step}
-              className="p-7 flex flex-col justify-between gap-8 border-r border-b border-[#E2E2DC] dark:border-[#232327]"
+        <ol className="relative grid gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, i) => (
+            <Reveal
+              as="li"
+              key={step.id || step.step}
+              delay={i * 80}
+              className="group flex flex-col justify-between gap-12 bg-raised p-7 transition-colors duration-500 hover:bg-paper sm:p-8"
             >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between font-mono text-xs text-[#666660] dark:text-[#8E8E88]">
-                  <span>{item.step}</span>
-                  <span>{item.duration}</span>
+              <div className="space-y-6">
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="font-display text-[3.5rem] italic leading-none tracking-[-0.04em] text-ink-3 transition-colors duration-500 group-hover:text-accent">
+                    {step.step}
+                  </span>
+                  <span className="font-mono text-[0.6875rem] uppercase tracking-[0.04em] text-ink-3">{step.duration}</span>
                 </div>
-                <h3 className="font-display text-xl font-medium text-[#111111] dark:text-[#F5F5F2]">
-                  {item.title}
-                </h3>
-                <p className="text-sm leading-[1.65] text-[#555550] dark:text-[#A0A09A]">
-                  {item.description}
-                </p>
+                <h3 className="font-display text-[1.5rem] leading-[1.1] tracking-[-0.02em] text-ink">{step.title}</h3>
+                <p className="pretty-text text-[0.9375rem] leading-relaxed text-ink-2">{step.description}</p>
               </div>
-
-              <div className="pt-4 border-t border-[#E2E2DC] dark:border-[#232327]">
-                <p className="font-mono text-[11px] text-[#666660] dark:text-[#8E8E88]">Output</p>
-                <p className="text-xs font-medium text-[#111111] dark:text-[#F5F5F2] mt-1">
-                  {item.artifact}
-                </p>
-              </div>
-            </article>
+              <p className="flex items-center gap-2 border-t border-line pt-4 text-sm text-ink">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                <span>
+                  <span className="sr-only">You get: </span>
+                  {step.artifact}
+                </span>
+              </p>
+            </Reveal>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

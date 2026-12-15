@@ -1,95 +1,81 @@
-import { ArrowRight, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { ENGAGEMENT_TRACKS } from '../data/virekData';
 import type { EngagementModel } from '../utils/businessLogic';
+import { ButtonLink } from './ui/Button';
+import { Reveal } from './ui/Reveal';
+import { SectionHeading } from './ui/SectionHeading';
 
-interface EngagementSectionProps {
+export function EngagementSection({
+  index = '05',
+  selectedModel,
+}: {
+  index?: string;
   selectedModel?: EngagementModel;
-  onSelectModel: (model: EngagementModel) => void;
-}
-
-export function EngagementSection({ selectedModel, onSelectModel }: EngagementSectionProps) {
+}) {
   return (
-    <section
-      id="engagement"
-      className="py-20 sm:py-28 border-t border-[#E2E2DC] dark:border-[#232327]"
-    >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 space-y-12">
-        <div className="mx-auto max-w-3xl text-center space-y-3">
-          <p className="font-mono text-xs text-[#666660] dark:text-[#8E8E88]">
-            Project Tracks
-          </p>
-          <h2 className="font-display text-[clamp(2rem,3.4vw,3rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[#111111] dark:text-[#F5F5F2] balance-text">
-            Every project starts with a clear milestone scope
-          </h2>
-          <p className="mx-auto text-sm sm:text-base text-[#555550] dark:text-[#A0A09A] max-w-2xl">
-            We review your workflows and requirements first, then prepare a written milestone quote before work begins. Dedicated Web or Android Application builds follow the same milestone schedule.
-          </p>
-        </div>
+    <section id="engagement" aria-labelledby="engagement-title" className="py-24 sm:py-32">
+      <div className="shell space-y-14">
+        <SectionHeading
+          id="engagement-title"
+          index={index}
+          label="Ways to work together"
+          title={
+            <>
+              Pick a track. We <em className="italic text-accent">scope</em> it with you.
+            </>
+          }
+          intro="Prices follow a short scope review, so the quote matches your real screens, data and integrations. You pay by milestone."
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 border border-[#E2E2DC] dark:border-[#232327] divide-y lg:divide-y-0 lg:divide-x divide-[#E2E2DC] dark:divide-[#232327] bg-white dark:bg-[#141417] rounded-[4px] overflow-hidden">
-          {ENGAGEMENT_TRACKS.map((track) => {
-            const isSelected = selectedModel === track.id;
+        <div className="grid gap-4 lg:grid-cols-2">
+          {ENGAGEMENT_TRACKS.map((track, i) => {
+            const featured = i === 1;
+            const selected = selectedModel === track.id;
             return (
-              <article
+              <Reveal
+                as="article"
                 key={track.id}
-                className={`p-7 sm:p-10 flex flex-col justify-between gap-8 ${
-                  isSelected ? 'bg-[#EFEFEA]/55 dark:bg-[#1A1A1E]' : ''
-                }`}
+                delay={i * 90}
+                className={`flex flex-col justify-between gap-10 rounded-[1.75rem] border p-7 sm:p-10 ${
+                  featured ? 'grain border-ink bg-ink text-paper' : 'border-line bg-raised text-ink'
+                } ${selected ? 'ring-2 ring-accent ring-offset-4 ring-offset-paper' : ''}`}
               >
-                <div className="space-y-5">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#111111] dark:text-[#F5F5F2]">
-                      {track.name}
-                    </h3>
-                    <span className="font-mono text-xs text-[#666660] dark:text-[#8E8E88] tabular-nums">
+                <div className="space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className={`font-mono text-xs uppercase tracking-[0.04em] ${featured ? 'text-paper/60' : 'text-ink-3'}`}>
                       {track.timeline}
                     </span>
+                    <span
+                      className={`rounded-full px-3 py-1 font-mono text-[0.6875rem] ${
+                        featured ? 'bg-paper/10 text-paper/80' : 'bg-sunken text-ink-2'
+                      }`}
+                    >
+                      {track.quoteModel}
+                    </span>
                   </div>
-
-                  <p className="text-sm leading-[1.65] text-[#555550] dark:text-[#A0A09A]">
+                  <h3 className="display-md max-w-[16ch]">{track.name}</h3>
+                  <p className={`pretty-text text-base leading-relaxed ${featured ? 'text-paper/75' : 'text-ink-2'}`}>
                     {track.idealFor}
                   </p>
-
-                  <div className="py-4 border-y border-[#E2E2DC] dark:border-[#232327] space-y-1">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <span className="text-xs text-[#666660] dark:text-[#8E8E88]">
-                        Pricing Structure
-                      </span>
-                      <span className="font-mono text-sm font-medium text-[#111111] dark:text-[#F5F5F2]">
-                        {track.quoteModel}
-                      </span>
-                    </div>
-                    <p className="text-xs text-[#666660] dark:text-[#8E8E88]">
-                      {track.billingNote}
-                    </p>
-                  </div>
-
-                  <ul className="space-y-3">
-                    {track.included.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-sm text-[#333330] dark:text-[#D4D4CE]"
-                      >
-                        <Check className="w-4 h-4 mt-0.5 text-[#111111] dark:text-[#F5F5F2] shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => onSelectModel(track.id)}
-                  className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium rounded-[4px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    track.id === 'custom-system'
-                      ? 'bg-[#111111] hover:bg-[#2A2A28] text-[#F7F7F5] dark:bg-[#F5F5F2] dark:hover:bg-[#E0E0DC] dark:text-[#0D0D0F]'
-                      : 'border border-[#D4D4CE] dark:border-[#2E2E33] hover:border-[#111111] dark:hover:border-[#F5F5F2] text-[#111111] dark:text-[#F5F5F2]'
-                  }`}
-                >
-                  {track.ctaLabel}
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </article>
+                <ul className={`space-y-3 border-t pt-6 ${featured ? 'border-paper/15' : 'border-line'}`}>
+                  {track.included.map((item) => (
+                    <li key={item} className={`flex gap-3 text-[0.9375rem] leading-snug ${featured ? 'text-paper/85' : 'text-ink-2'}`}>
+                      <Check className={`mt-0.5 h-4 w-4 shrink-0 ${featured ? 'text-paper' : 'text-accent'}`} aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <p className={`max-w-[28ch] text-sm ${featured ? 'text-paper/60' : 'text-ink-3'}`}>{track.billingNote}</p>
+                  <ButtonLink
+                    to={`/contact?track=${encodeURIComponent(track.id)}`}
+                    variant={featured ? 'primary' : 'ink'}
+                  >
+                    {track.ctaLabel}
+                  </ButtonLink>
+                </div>
+              </Reveal>
             );
           })}
         </div>
