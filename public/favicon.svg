@@ -1,15 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <style>
-    .v-bg { fill: #15140F; }
-    .v-fg { fill: #F2F0EA; }
-    .v-key { fill: #2B35E8; }
-    @media (prefers-color-scheme: dark) {
-      .v-bg { fill: #EEECE5; }
-      .v-fg { fill: #0F0F0D; }
-      .v-key { fill: #9AA3FF; }
-    }
-  </style>
-  <rect class="v-bg" width="32" height="32" rx="7" />
-  <path class="v-fg" d="M5 8H11L16 18L21 8H27L19 24H13L5 8Z" />
-  <rect class="v-key" x="14" y="8" width="4" height="4" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><style>.t{fill:#15140f}.v{fill:#f2f0ea}.d{fill:#8b94ff}@media (prefers-color-scheme: dark){.t{fill:#eeece5}.v{fill:#0f0f0d}.d{fill:#2b35e8}}</style><rect class="t" width="32" height="32" rx="8"/><path class="v" d="M7 12.5H12.6L16 21.8L19.4 12.5H25L19.2 26.5H12.8Z"/><rect class="d" x="19.4" y="5.5" width="5.6" height="5.6"/></svg>
