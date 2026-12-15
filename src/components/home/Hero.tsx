@@ -18,7 +18,7 @@ export function Hero() {
   const apps = [voffice, gitaverse].filter(Boolean) as NonNullable<typeof voffice>[];
 
   return (
-    <section aria-labelledby="hero-title" className="pb-20 pt-12 sm:pt-20 lg:pb-28">
+    <section aria-labelledby="hero-title" className="pb-4 pt-12 sm:pt-20">
       <div className="shell">
         <div className="grid grid-cols-12 gap-x-6 gap-y-8">
           <h1 id="hero-title" className="display-xl balance-text col-span-12 max-w-[15ch] text-ink lg:col-span-9">
