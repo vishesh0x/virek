@@ -20,7 +20,7 @@ export function ProjectFeature({ project, index }: { project: StudioProject; ind
     : [{ id: 'main', src: project.image, alt: project.imageAlt, title: project.name }];
 
   return (
-    <article aria-labelledby={`project-${project.id}`} className="space-y-10">
+    <article aria-labelledby={`project-${project.id}`}>
       <div className="shell">
         <div className="grid grid-cols-12 gap-x-6 gap-y-8 border-t border-line pt-6">
           <div className="col-span-12 space-y-5 lg:col-span-5">
@@ -66,10 +66,14 @@ export function ProjectFeature({ project, index }: { project: StudioProject; ind
               </BrowserFrame>
             </Link>
           )}
+
+          {isApp && (
+            <div className="col-span-12 min-w-0 lg:col-span-7">
+              <ScreenshotSlider items={slides} label={`${project.name} screenshots`} />
+            </div>
+          )}
         </div>
       </div>
-
-      {isApp && <ScreenshotSlider items={slides} label={`${project.name} screenshots`} bleed />}
     </article>
   );
 }
