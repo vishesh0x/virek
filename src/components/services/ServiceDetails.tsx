@@ -35,6 +35,7 @@ type Proof =
 interface ServiceExtra {
   slug: string;
   track: EngagementModel;
+  cta: string;
   goodFor: string;
   proof: Proof;
 }
@@ -44,6 +45,7 @@ const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
   '01': {
     slug: 'websites',
     track: 'fixed-scope',
+    cta: 'Ask for a website quote',
     goodFor: 'Company websites, online shops, product launch pages and small web apps.',
     proof: {
       kind: 'site',
@@ -57,6 +59,7 @@ const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
   '02': {
     slug: 'apps',
     track: 'custom-system',
+    cta: 'Ask for an app quote',
     goodFor: 'Android apps for your customers or your staff, and web apps with accounts, bookings and a database.',
     proof: {
       kind: 'phones',
@@ -78,6 +81,7 @@ const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
   '03': {
     slug: 'systems',
     track: 'custom-system',
+    cta: 'Ask for a system quote',
     goodFor: 'Teams that keep billing, stock, bookings or customers in spreadsheets and WhatsApp chats.',
     proof: {
       kind: 'system',
@@ -238,7 +242,7 @@ export function ServiceDetails() {
                   </dl>
 
                   <ButtonLink to={`/contact?track=${encodeURIComponent(track.id)}`} variant="ink">
-                    {track.ctaLabel}
+                    {extra?.cta ?? track.ctaLabel}
                   </ButtonLink>
                 </div>
 
