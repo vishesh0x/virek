@@ -31,17 +31,14 @@ export function Footer() {
     }
   };
 
-  const wordmark = (siteSettings.studioName || 'Virek').toLowerCase();
-
   return (
-    <footer className="relative mt-24 overflow-hidden rounded-t-[2rem] bg-ink text-paper sm:mt-32">
+    <footer className="mt-24 bg-ink text-paper sm:mt-32">
       <div className="shell pt-16 sm:pt-24">
         {/* Closing call to action */}
         <div className="grid grid-cols-12 gap-x-6 gap-y-10 border-b border-paper/15 pb-16">
           <div className="col-span-12 lg:col-span-8">
-            <p className="eyebrow !text-paper/60">Next step</p>
-            <h2 className="mt-5 display-lg balance-text max-w-[18ch]">
-              <Emphasis text={siteSettings.footerCtaHeadline || 'Tell us what slows your team down.'} />
+            <h2 className="display-lg balance-text max-w-[18ch]">
+              <Emphasis text={siteSettings.footerCtaHeadline || 'Tell us what you need built.'} />
             </h2>
           </div>
           <div className="col-span-12 flex flex-col justify-end gap-6 lg:col-span-4">
@@ -111,20 +108,11 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Oversized wordmark that bleeds off the page */}
-      <div className="relative select-none" aria-hidden="true">
-        <p className="wordmark -mb-[0.24em] text-center font-display font-normal leading-[0.8] tracking-[-0.06em] text-paper text-[clamp(6rem,31vw,30rem)]">
-          {wordmark.split('').map((ch, i) => (
-            <span key={i} className="wordmark-letter">{ch}</span>
-          ))}
-        </p>
-      </div>
-
-      <div className="relative border-t border-paper/15 bg-ink">
+      <div className="border-t border-paper/15">
         <div className="shell flex flex-wrap items-center justify-between gap-4 py-5 text-sm text-paper/60">
           <div className="flex items-center gap-3">
             <VirekMark size={20} className="[&_rect:first-child]:fill-paper [&_path]:fill-ink" />
-            <span>© {new Date().getFullYear()} {siteSettings.studioName || 'Virek'}. Code you own, from day one.</span>
+            <span>© {new Date().getFullYear()} {siteSettings.studioName || 'Virek'}, Indore, India</span>
           </div>
           <button
             type="button"
