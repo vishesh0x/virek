@@ -95,7 +95,7 @@ export function ProjectPage() {
         {/* Screens */}
         <section aria-label={`${project.name} screens`} className="border-y border-line bg-sunken">
           {isApp ? (
-            <div className="blueprint overflow-x-auto py-14 [scrollbar-width:thin] sm:py-20">
+            <div className="overflow-x-auto py-14 [scrollbar-width:thin] sm:py-20">
               <ul className="flex w-max gap-6 px-[max(1.25rem,calc((100vw-1280px)/2+2.5rem))] sm:gap-8">
                 {shots.map((shot, i) => (
                   <li key={shot.id} className="w-[200px] shrink-0 sm:w-[240px]">
@@ -111,7 +111,7 @@ export function ProjectPage() {
               </ul>
             </div>
           ) : (
-            <div className="blueprint py-14 sm:py-20">
+            <div className="py-14 sm:py-20">
               <div className="shell">
                 <BrowserFrame host={hostOf(project.url)}>
                   <img
@@ -173,7 +173,7 @@ export function ProjectPage() {
           <div className="shell grid gap-4 md:grid-cols-2">
             <Link
               to={`/contact?similar=${encodeURIComponent(project.name)}`}
-              className="group grain flex flex-col justify-between gap-12 rounded-[1.75rem] bg-ink p-7 text-paper sm:p-9"
+              className="group flex flex-col justify-between gap-12 rounded-[1.75rem] bg-ink p-7 text-paper sm:p-9"
             >
               <span className="font-mono text-xs uppercase tracking-[0.04em] text-paper/60">Have a similar idea?</span>
               <span className="flex items-end justify-between gap-6">

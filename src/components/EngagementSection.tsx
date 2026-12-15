@@ -1,14 +1,12 @@
-import { Check } from 'lucide-react';
 import { ENGAGEMENT_TRACKS } from '../data/virekData';
 import type { EngagementModel } from '../utils/businessLogic';
 import { ButtonLink } from './ui/Button';
-import { Reveal } from './ui/Reveal';
 import { SectionHeading } from './ui/SectionHeading';
 
 export function EngagementSection({
-  index = '05',
   selectedModel,
 }: {
+  /** Kept for older callers. Section numbers are not shown. */
   index?: string;
   selectedModel?: EngagementModel;
 }) {
@@ -17,65 +15,41 @@ export function EngagementSection({
       <div className="shell space-y-14">
         <SectionHeading
           id="engagement-title"
-          index={index}
-          label="Ways to work together"
-          title={
-            <>
-              Pick a track. We <em className="italic text-accent">scope</em> it with you.
-            </>
-          }
-          intro="Prices follow a short scope review, so the quote matches your real screens, data and integrations. You pay by milestone."
+          label="Pricing"
+          title="How pricing works."
+          intro="We quote after a short scope review, so the price matches your real screens, data and integrations. You pay by milestone."
         />
 
-        <div className="grid gap-4 lg:grid-cols-2">
-          {ENGAGEMENT_TRACKS.map((track, i) => {
-            const featured = i === 1;
+        <div className="grid gap-x-6 gap-y-14 lg:grid-cols-2">
+          {ENGAGEMENT_TRACKS.map((track) => {
             const selected = selectedModel === track.id;
             return (
-              <Reveal
-                as="article"
+              <article
                 key={track.id}
-                delay={i * 90}
-                className={`flex flex-col justify-between gap-10 rounded-[1.75rem] border p-7 sm:p-10 ${
-                  featured ? 'grain border-ink bg-ink text-paper' : 'border-line bg-raised text-ink'
-                } ${selected ? 'ring-2 ring-accent ring-offset-4 ring-offset-paper' : ''}`}
+                className={`flex flex-col gap-8 border-t pt-6 ${selected ? 'border-accent' : 'border-ink'}`}
               >
-                <div className="space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className={`font-mono text-xs uppercase tracking-[0.04em] ${featured ? 'text-paper/60' : 'text-ink-3'}`}>
-                      {track.timeline}
-                    </span>
-                    <span
-                      className={`rounded-full px-3 py-1 font-mono text-[0.6875rem] ${
-                        featured ? 'bg-paper/10 text-paper/80' : 'bg-sunken text-ink-2'
-                      }`}
-                    >
-                      {track.quoteModel}
-                    </span>
-                  </div>
-                  <h3 className="display-md max-w-[16ch]">{track.name}</h3>
-                  <p className={`pretty-text text-base leading-relaxed ${featured ? 'text-paper/75' : 'text-ink-2'}`}>
-                    {track.idealFor}
+                <div className="space-y-4">
+                  <p className="font-mono text-xs text-ink-3">
+                    {track.timeline} · {track.quoteModel}
                   </p>
+                  <h3 className="display-md max-w-[18ch] text-ink">{track.name}</h3>
+                  <p className="pretty-text text-base leading-relaxed text-ink-2">{track.idealFor}</p>
                 </div>
-                <ul className={`space-y-3 border-t pt-6 ${featured ? 'border-paper/15' : 'border-line'}`}>
+                <ul className="space-y-2.5">
                   {track.included.map((item) => (
-                    <li key={item} className={`flex gap-3 text-[0.9375rem] leading-snug ${featured ? 'text-paper/85' : 'text-ink-2'}`}>
-                      <Check className={`mt-0.5 h-4 w-4 shrink-0 ${featured ? 'text-paper' : 'text-accent'}`} aria-hidden="true" />
+                    <li key={item} className="flex gap-3 text-[0.9375rem] leading-snug text-ink-2">
+                      <span className="mt-[0.6em] h-px w-3 shrink-0 bg-ink-3" aria-hidden="true" />
                       {item}
                     </li>
                   ))}
                 </ul>
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <p className={`max-w-[28ch] text-sm ${featured ? 'text-paper/60' : 'text-ink-3'}`}>{track.billingNote}</p>
-                  <ButtonLink
-                    to={`/contact?track=${encodeURIComponent(track.id)}`}
-                    variant={featured ? 'primary' : 'ink'}
-                  >
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <p className="max-w-[30ch] text-sm text-ink-3">{track.billingNote}</p>
+                  <ButtonLink to={`/contact?track=${encodeURIComponent(track.id)}`} variant="ink">
                     {track.ctaLabel}
                   </ButtonLink>
                 </div>
-              </Reveal>
+              </article>
             );
           })}
         </div>

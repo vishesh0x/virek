@@ -26,22 +26,6 @@ export interface ShippedProduct {
  * Concept builds show the kind of system Virek builds for a sector.
  * They are not client case studies, so they carry no client names and no result numbers.
  */
-export interface ConceptBuild {
-  id: 'clinic' | 'gst' | 'storefront';
-  index: string;
-  title: string;
-  sector: string;
-  typicalScope: string;
-  before: {
-    label: string;
-    painPoints: string[];
-  };
-  after: {
-    label: string;
-    outcomes: string[];
-  };
-  stack: string[];
-}
 
 export interface ProcessStep {
   step: string;
@@ -443,80 +427,6 @@ export const GITAVERSE_SPEC_TABS = [
   },
 ] as const;
 
-export const CONCEPT_BUILDS: ConceptBuild[] = [
-  {
-    id: 'clinic',
-    index: '01',
-    title: 'Clinic booking with WhatsApp reminders',
-    sector: 'Clinics and diagnostic centres',
-    typicalScope: '3 to 5 weeks',
-    before: {
-      label: 'The front desk today',
-      painPoints: [
-        'Staff call each patient to confirm the slot.',
-        'A paper register makes double bookings across doctors.',
-        'Patients get no reminder before the visit.',
-      ],
-    },
-    after: {
-      label: 'With a booking portal',
-      outcomes: [
-        'Patients pick an open slot from their phone browser.',
-        'The system sends a WhatsApp confirmation and a reminder one day before.',
-        'The front desk sees the full day for each doctor on one screen.',
-      ],
-    },
-    stack: ['Booking calendar', 'WhatsApp alerts', 'Staff roles'],
-  },
-  {
-    id: 'gst',
-    index: '02',
-    title: 'Stock and GST billing dashboard',
-    sector: 'Wholesale and manufacturing',
-    typicalScope: '5 to 8 weeks',
-    before: {
-      label: 'Spreadsheets today',
-      painPoints: [
-        'Dispatch counts and billing sheets do not agree.',
-        'GST is calculated by hand, so invoices have mistakes.',
-        'Unpaid bills are tracked slowly across many buyers.',
-      ],
-    },
-    after: {
-      label: 'With one operations ledger',
-      outcomes: [
-        'Stock counts update with each dispatch and flag low stock.',
-        'The billing panel calculates CGST, SGST or IGST and exports a PDF invoice.',
-        'Your accountant exports the monthly GST sheet in one click.',
-      ],
-    },
-    stack: ['Inventory', 'GST invoices', 'Payment links'],
-  },
-  {
-    id: 'storefront',
-    index: '03',
-    title: 'Fast direct-to-customer storefront',
-    sector: 'D2C brands',
-    typicalScope: '3 to 6 weeks',
-    before: {
-      label: 'A template store today',
-      painPoints: [
-        'Heavy scripts make product pages slow on mobile data.',
-        'Delivery fees show late, so buyers leave the cart.',
-        'Paid traffic lands on pages that do not load in time.',
-      ],
-    },
-    after: {
-      label: 'With an edge-hosted store',
-      outcomes: [
-        'Product pages are served from the edge, close to each buyer.',
-        'Buyers see variants, bundles and the full price before checkout.',
-        'You own the code and change the store without a page builder.',
-      ],
-    },
-    stack: ['Edge hosting', 'Clear pricing', 'Razorpay checkout'],
-  },
-];
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
@@ -556,33 +466,33 @@ export const PROCESS_STEPS: ProcessStep[] = [
 export const ENGAGEMENT_TRACKS: EngagementTrack[] = [
   {
     id: 'fixed-scope',
-    name: 'Focused Website or MVP Track',
-    idealFor: 'Company sites, D2C storefronts, search optimization, and fast product launches.',
-    timeline: '2 to 4 Weeks',
-    quoteModel: 'Milestone Quote After Scope',
-    billingNote: 'Split into agreed milestones after scope sign-off.',
+    name: 'A website or a first version of a product',
+    idealFor: 'Company websites, online shops, product launch pages and small web apps.',
+    timeline: '2 to 4 weeks',
+    quoteModel: 'quoted after a scope call',
+    billingNote: 'Paid in milestones that we agree before we start.',
     included: [
-      'Clean architecture built for search and AI answer engines',
-      'Mobile-first interface with direct WhatsApp and form routing',
-      'Global edge deployment on your domain',
-      'Full Git repository and setup ownership',
+      'Pages that search engines can read, with structured data',
+      'Designed for phones first, with forms and WhatsApp links that reach you',
+      'Hosted on Cloudflare, on your own domain',
+      'The Git repository and every account in your name',
     ],
-    ctaLabel: 'Request Website Quote',
+    ctaLabel: 'Ask for a website quote',
   },
   {
     id: 'custom-system',
-    name: 'Custom System and App Track',
-    idealFor: 'Native Android apps, GST billing dashboards, booking platforms, and workflow tools.',
-    timeline: '4 to 10 Weeks',
-    quoteModel: 'Phased Milestone Schedule',
-    billingNote: 'Issued via signed milestone invoice links.',
+    name: 'An Android app or a custom business system',
+    idealFor: 'Android apps, GST billing, booking systems and the internal tools your staff use every day.',
+    timeline: '4 to 10 weeks',
+    quoteModel: 'quoted per phase',
+    billingNote: 'Each milestone is billed with an online invoice link.',
     included: [
-      'Role-based staff permissions, SQL database, and API integrations',
-      'Online invoice verification and automated WhatsApp alerts',
-      'Offline Android storage or cloud backup support',
-      'Zero recurring per-seat license fees',
+      'Staff roles and permissions, a proper database and the integrations you need',
+      'Online invoices and WhatsApp alerts where they help',
+      'Offline storage on Android, or cloud backup',
+      'No monthly fee per user',
     ],
-    ctaLabel: 'Request Custom System Quote',
+    ctaLabel: 'Ask for a system quote',
   },
 ];
 
