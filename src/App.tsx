@@ -106,8 +106,14 @@ export default function App() {
           <div className="min-h-screen flex flex-col bg-paper text-ink">
             <Navbar theme={theme} onToggleTheme={chooseTheme} />
 
-            <main id="main" className="flex-1">
-              <Suspense fallback={<div aria-busy="true" className="min-h-[60vh]" />}>
+            <Suspense
+              fallback={(
+                <main id="main" className="flex-1">
+                  <div aria-busy="true" className="min-h-[60vh]" />
+                </main>
+              )}
+            >
+              <main id="main" className="flex-1">
                 <Routes>
                   <Route path="/" element={<HomePage />} />
                   <Route path="/services" element={<ServicesPage />} />
@@ -125,10 +131,9 @@ export default function App() {
                   <Route path="/404" element={<NotFoundPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>
-              </Suspense>
-            </main>
-
-            <Footer />
+              </main>
+              <Footer />
+            </Suspense>
           </div>
         </StudioDataProvider>
       </ErrorBoundary>
