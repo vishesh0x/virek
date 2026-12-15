@@ -226,7 +226,7 @@ export function ContactPage() {
 
           <div className="col-span-12 lg:col-span-6 lg:col-start-7">
             {submittedRecord ? (
-              <div className="flex h-full flex-col justify-between gap-10 rounded-[2rem] border border-line bg-raised p-7 sm:p-10" role="status">
+              <div className="flex h-full flex-col justify-between gap-10 rounded-[1.25rem] border border-line bg-raised p-7 sm:p-10" role="status">
                 <div className="space-y-6">
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent text-on-accent">
                     <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
@@ -287,7 +287,7 @@ export function ContactPage() {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="space-y-8 rounded-[2rem] border border-line bg-raised p-7 sm:p-10"
+                className="space-y-8 rounded-[1.25rem] border border-line bg-raised p-7 sm:p-10"
                 aria-label="Project brief"
               >
                 {submitError && (
