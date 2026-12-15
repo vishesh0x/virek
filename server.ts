@@ -195,19 +195,22 @@ export async function createExpressApp(options: { serveAssets?: boolean; useLoca
       const token = extractBearerToken(req);
       const session = verifyAdminToken(token);
       const needsSetup = await studioStore.needsAdminSetup();
+      // Name the storage services only to a signed-in admin.
       return res.json({
         needsSetup,
         authenticated: Boolean(session),
-        storageBackend: studioStore.getStorageBackend(),
-        mediaBackend: studioStore.getMediaBackend(),
+        ...(session
+          ? {
+              storageBackend: studioStore.getStorageBackend(),
+              mediaBackend: studioStore.getMediaBackend(),
+            }
+          : {}),
       });
     } catch (error) {
       console.error('Auth status error:', error instanceof Error ? error.message : 'Error');
       return res.status(500).json({
         needsSetup: false,
         authenticated: false,
-        storageBackend: studioStore.getStorageBackend(),
-        mediaBackend: studioStore.getMediaBackend(),
       });
     }
   });

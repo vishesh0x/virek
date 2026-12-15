@@ -51,8 +51,8 @@ type AdminTab = 'inbox' | 'projects' | 'site' | 'services' | 'invoices';
 interface AuthStatusResponse {
   needsSetup: boolean;
   authenticated: boolean;
-  storageBackend: 'cloudflare-d1' | 'local-store';
-  mediaBackend: 'cloudflare-r2' | 'local-uploads';
+  storageBackend?: 'cloudflare-d1' | 'local-store';
+  mediaBackend?: 'cloudflare-r2' | 'local-uploads';
 }
 
 export function AdminPage() {
@@ -123,8 +123,8 @@ export function AdminPage() {
       if (res.ok) {
         const data = (await res.json()) as AuthStatusResponse;
         setAuthStatus(data);
-        setStorageBackend(data.storageBackend);
-        setMediaBackend(data.mediaBackend);
+        if (data.storageBackend) setStorageBackend(data.storageBackend);
+        if (data.mediaBackend) setMediaBackend(data.mediaBackend);
       }
     } catch {
       // Keep default state
