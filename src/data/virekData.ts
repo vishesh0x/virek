@@ -22,21 +22,25 @@ export interface ShippedProduct {
   highlights: string[];
 }
 
-export interface ProofBuild {
+/**
+ * Concept builds show the kind of system Virek builds for a sector.
+ * They are not client case studies, so they carry no client names and no result numbers.
+ */
+export interface ConceptBuild {
   id: 'clinic' | 'gst' | 'storefront';
   index: string;
   title: string;
   sector: string;
+  typicalScope: string;
   before: {
     label: string;
-    metric: string;
     painPoints: string[];
   };
   after: {
     label: string;
-    metric: string;
     outcomes: string[];
   };
+  stack: string[];
 }
 
 export interface ProcessStep {
@@ -153,7 +157,7 @@ export const SHIPPED_PRODUCTS: ShippedProduct[] = [
     url: 'https://voffice.virek.in',
     category: 'Android App · Offline Office Suite',
     availability: 'Android 10+ · v2.3.0 · Google Play',
-    image: '/assets/aistudio/image_6e7ffd9f.png',
+    image: '/images/work/voffice-01.webp',
     imageAlt: 'Voffice home screen on Android showing search, scanner, PDF tools, and local files',
     headline: 'Your whole office works offline with zero internet permission.',
     summary:
@@ -172,7 +176,7 @@ export const SHIPPED_PRODUCTS: ShippedProduct[] = [
     url: 'https://gitaverse.virek.in',
     category: 'Android App · Offline Bhagavad Gita Reader',
     availability: 'Free · Android 8.0+ · v2.0.1',
-    image: '/assets/aistudio/image_d7da953b.png',
+    image: '/images/work/gitaverse-01.webp',
     imageAlt: 'GitaVerse light and dark reader screens on Android showing Bhagavad Gita 2.47',
     headline: 'The Bhagavad Gita, offline with word-by-word meanings.',
     summary:
@@ -191,7 +195,7 @@ export const SHIPPED_PRODUCTS: ShippedProduct[] = [
     url: 'https://wanderhost.virek.in',
     category: 'Web App Demo · Stays & Booking UI',
     availability: 'Demo Build · Sample Data',
-    image: '/assets/aistudio/image_cad1e525.png',
+    image: '/images/work/wanderhost-home.webp',
     imageAlt: 'WanderHost web demo interface showing transparent all-in stay pricing and search filters',
     headline: 'Transparent stays search and all-in pricing demo build.',
     summary:
@@ -207,42 +211,42 @@ export const SHIPPED_PRODUCTS: ShippedProduct[] = [
 export const VOFFICE_GALLERY = [
   {
     title: 'Your whole office, offline',
-    src: '/assets/aistudio/image_6e7ffd9f.png',
+    src: '/images/work/voffice-01.webp',
     alt: 'Voffice home screen showing local files, full-text search, scan, and PDF tools',
   },
   {
     title: 'Word files that look right',
-    src: '/assets/aistudio/image_0522dec9.png',
+    src: '/images/work/voffice-02.webp',
     alt: 'Voffice document viewer showing formatted DOCX page, lists, table, and embedded picture',
   },
   {
     title: 'Edit, sign and convert PDFs',
-    src: '/assets/aistudio/image_13230fe2.png',
+    src: '/images/work/voffice-03.webp',
     alt: 'Voffice PDF tools workshop showing scan to PDF, merge, organize, split, and extract',
   },
   {
     title: 'Spreadsheets with real formulas',
-    src: '/assets/aistudio/image_e679484a.png',
+    src: '/images/work/voffice-04.webp',
     alt: 'Voffice spreadsheet editor showing sales.xlsx grid, formula bar, and sums',
   },
   {
     title: 'Slides you can edit and present',
-    src: '/assets/aistudio/image_ba0eadf9.png',
+    src: '/images/work/voffice-05.webp',
     alt: 'Voffice presentation editor showing launch.pptx slides, shapes, and chart preview',
   },
   {
     title: 'Format like a desktop editor',
-    src: '/assets/aistudio/image_5a64e2c0.png',
+    src: '/images/work/voffice-06.webp',
     alt: 'Voffice rich formatting toolbar with fonts, colors, highlights, and lists',
   },
   {
     title: 'Mail merge from a sheet',
-    src: '/assets/aistudio/image_22725e5c.png',
+    src: '/images/work/voffice-07.webp',
     alt: 'Voffice mail merge dialog generating letters from CSV, Excel, or ODS rows',
   },
   {
     title: 'Scan paper into searchable PDFs',
-    src: '/assets/aistudio/image_39e43e54.png',
+    src: '/images/work/voffice-08.webp',
     alt: 'Voffice Scans view with camera edge detection, clean-paper filters, and import',
   },
 ] as const;
@@ -334,42 +338,42 @@ export const GITAVERSE_VERSE_SAMPLE = {
 export const GITAVERSE_GALLERY = [
   {
     title: 'The Gita in your pocket',
-    src: '/assets/aistudio/image_d7da953b.png',
+    src: '/images/work/gitaverse-01.webp',
     alt: 'GitaVerse light and dark reader screens showing Bhagavad Gita 2.47',
   },
   {
     title: 'Every word, explained',
-    src: '/assets/aistudio/image_b0420853.png',
+    src: '/images/work/gitaverse-02.webp',
     alt: 'GitaVerse word-by-word Sanskrit tap view explaining कर्मफलहेतुः in Hindi and English',
   },
   {
     title: '18 chapters. 700 verses.',
-    src: '/assets/aistudio/image_8a582e6b.png',
+    src: '/images/work/gitaverse-03.webp',
     alt: 'GitaVerse 18 chapters progress screen in dark and light Material 3 themes',
   },
   {
     title: 'A verse for every day',
-    src: '/assets/aistudio/image_3f95c898.png',
+    src: '/images/work/gitaverse-04.webp',
     alt: 'GitaVerse Home screen showing Verse of the Day and reading streak badge',
   },
   {
     title: 'Find any verse in seconds',
-    src: '/assets/aistudio/image_8bfbc3cb.png',
+    src: '/images/work/gitaverse-05.webp',
     alt: 'GitaVerse instant search jumping directly to verse 2.47 and browsing topics',
   },
   {
     title: 'Build a daily reading habit',
-    src: '/assets/aistudio/image_0506718d.png',
+    src: '/images/work/gitaverse-06.webp',
     alt: 'GitaVerse streak tracker, reading stats, and Android home screen widget',
   },
   {
     title: 'Three languages, one verse',
-    src: '/assets/aistudio/image_3bbe9ec9.png',
+    src: '/images/work/gitaverse-07.webp',
     alt: 'GitaVerse Sanskrit, Hindi, and English side-by-side layout plus chapter summaries',
   },
   {
     title: 'Light or dark, your choice',
-    src: '/assets/aistudio/image_4e15870e.png',
+    src: '/images/work/gitaverse-08.webp',
     alt: 'GitaVerse Material 3 dynamic light theme, dark theme, and AMOLED black mode',
   },
 ] as const;
@@ -439,78 +443,78 @@ export const GITAVERSE_SPEC_TABS = [
   },
 ] as const;
 
-export const PROOF_BUILDS: ProofBuild[] = [
+export const CONCEPT_BUILDS: ConceptBuild[] = [
   {
     id: 'clinic',
     index: '01',
-    title: 'Clinic Booking and WhatsApp Reminder System',
-    sector: 'Medical Clinics',
+    title: 'Clinic booking with WhatsApp reminders',
+    sector: 'Clinics and diagnostic centres',
+    typicalScope: '3 to 5 weeks',
     before: {
-      label: 'Manual Front Desk',
-      metric: '34% missed visits',
+      label: 'The front desk today',
       painPoints: [
-        'Staff spent 2.5 hours each day calling patients to confirm slots.',
-        'Paper registers caused double bookings across doctors.',
-        'Patients received zero automatic reminders before visits.',
+        'Staff call each patient to confirm the slot.',
+        'A paper register makes double bookings across doctors.',
+        'Patients get no reminder before the visit.',
       ],
     },
     after: {
-      label: 'Automated Clinic Portal',
-      metric: '8% missed visits in 60 days',
+      label: 'With a booking portal',
       outcomes: [
-        'Patients pick open doctor slots directly from mobile browsers.',
-        'System sends WhatsApp confirmations and 24-hour reminders automatically.',
-        'Front-desk staff save 14 hours each week.',
+        'Patients pick an open slot from their phone browser.',
+        'The system sends a WhatsApp confirmation and a reminder one day before.',
+        'The front desk sees the full day for each doctor on one screen.',
       ],
     },
+    stack: ['Booking calendar', 'WhatsApp alerts', 'Staff roles'],
   },
   {
     id: 'gst',
     index: '02',
-    title: 'B2B Stock and GST Billing Dashboard',
-    sector: 'Wholesale and Manufacturing',
+    title: 'Stock and GST billing dashboard',
+    sector: 'Wholesale and manufacturing',
+    typicalScope: '5 to 8 weeks',
     before: {
-      label: 'Separate Excel Sheets',
-      metric: '14 hrs/week manual checks',
+      label: 'Spreadsheets today',
       painPoints: [
-        'Warehouse dispatch counts disagreed with office billing sheets.',
-        'Manual GST tax calculations caused frequent invoice mistakes.',
-        'Staff tracked unpaid bills slowly across 180 buyers.',
+        'Dispatch counts and billing sheets do not agree.',
+        'GST is calculated by hand, so invoices have mistakes.',
+        'Unpaid bills are tracked slowly across many buyers.',
       ],
     },
     after: {
-      label: 'Central Operations Ledger',
-      metric: '90-second GST invoice flow',
+      label: 'With one operations ledger',
       outcomes: [
-        'System updates SKU stock counts live and flags low stock.',
-        'Billing panel computes CGST and SGST and exports PDF invoices.',
-        'Team exports monthly GST report sheets in under 10 seconds.',
+        'Stock counts update with each dispatch and flag low stock.',
+        'The billing panel calculates CGST, SGST or IGST and exports a PDF invoice.',
+        'Your accountant exports the monthly GST sheet in one click.',
       ],
     },
+    stack: ['Inventory', 'GST invoices', 'Payment links'],
   },
   {
     id: 'storefront',
     index: '03',
-    title: 'Fast D2C Online Storefront',
-    sector: 'Direct Consumer Brands',
+    title: 'Fast direct-to-customer storefront',
+    sector: 'D2C brands',
+    typicalScope: '3 to 6 weeks',
     before: {
-      label: 'Slow Template Store',
-      metric: '4.8s load · 1.4% checkout rate',
+      label: 'A template store today',
       painPoints: [
-        'Heavy scripts slowed product pages on 4G mobile phones.',
-        'Unclear delivery fees caused buyers to leave the cart.',
-        'Paid ad traffic dropped off before checkout.',
+        'Heavy scripts make product pages slow on mobile data.',
+        'Delivery fees show late, so buyers leave the cart.',
+        'Paid traffic lands on pages that do not load in time.',
       ],
     },
     after: {
-      label: 'Edge-Hosted Storefront',
-      metric: '0.7s load · 3.6% checkout rate',
+      label: 'With an edge-hosted store',
       outcomes: [
-        'Edge delivery opens product pages fast on mobile networks.',
-        'Buyers switch product options and view bundle prices instantly.',
-        'Mobile checkout completion increased 2.5 times.',
+        'Product pages are served from the edge, close to each buyer.',
+        'Buyers see variants, bundles and the full price before checkout.',
+        'You own the code and change the store without a page builder.',
       ],
     },
+    stack: ['Edge hosting', 'Clear pricing', 'Razorpay checkout'],
   },
 ];
 
@@ -635,3 +639,122 @@ export const STUDIO_PRINCIPLES: StudioPrinciple[] = [
       'You receive the full source code, clear documentation, and full control over hosting and accounts after delivery.',
   },
 ];
+
+/**
+ * Older content in the database points at large PNG files.
+ * Map them to the compressed WebP copies so pages load faster.
+ */
+const LEGACY_IMAGE_MAP: Record<string, string> = {
+  ...Object.fromEntries(
+    ['6e7ffd9f', '0522dec9', '13230fe2', 'e679484a', 'ba0eadf9', '5a64e2c0', '22725e5c', '39e43e54'].map(
+      (hash, i) => [`/assets/aistudio/image_${hash}.png`, `/images/work/voffice-0${i + 1}.webp`]
+    )
+  ),
+  ...Object.fromEntries(
+    ['d7da953b', 'b0420853', '8a582e6b', '3f95c898', '8bfbc3cb', '0506718d', '3bbe9ec9', '4e15870e'].map(
+      (hash, i) => [`/assets/aistudio/image_${hash}.png`, `/images/work/gitaverse-0${i + 1}.webp`]
+    )
+  ),
+  '/assets/aistudio/image_cad1e525.png': '/images/work/wanderhost-home.webp',
+  '/src/assets/images/virek_studio_workspace_1797225978373.jpg': '/images/studio-desk.webp',
+};
+
+export function resolveWorkImage(src: string | undefined | null): string {
+  if (!src) return '';
+  return LEGACY_IMAGE_MAP[src] ?? src;
+}
+
+export interface WebsiteEntry {
+  id: string;
+  name: string;
+  url: string;
+  host: string;
+  kind: string;
+  year: string;
+  stack: string;
+  summary: string;
+  image?: string;
+  imageAlt?: string;
+  /** Background tint for the cover when there is no screenshot. */
+  tone: 'paper' | 'ink' | 'accent' | 'saffron';
+}
+
+export const WEBSITES: WebsiteEntry[] = [
+  {
+    id: 'voffice-web',
+    name: 'Voffice',
+    url: 'https://voffice.virek.in',
+    host: 'voffice.virek.in',
+    kind: 'Product website',
+    year: '2026',
+    stack: 'Astro · static, edge-hosted',
+    summary: 'The launch site for the Voffice Android app, with features, privacy facts and the Google Play link.',
+    tone: 'paper',
+  },
+  {
+    id: 'gitaverse-web',
+    name: 'GitaVerse',
+    url: 'https://gitaverse.virek.in',
+    host: 'gitaverse.virek.in',
+    kind: 'Product website',
+    year: '2026',
+    stack: 'Astro · static, edge-hosted',
+    summary: 'The home of the GitaVerse reader, with screens, the reading layers and the download link.',
+    tone: 'saffron',
+  },
+  {
+    id: 'wanderhost-web',
+    name: 'WanderHost',
+    url: 'https://wanderhost.virek.in',
+    host: 'wanderhost.virek.in',
+    kind: 'Web app demo',
+    year: '2026',
+    stack: 'React · TypeScript',
+    summary: 'A stays search with all-in pricing, date filters and a host flow, built on sample data.',
+    image: '/images/work/wanderhost-home.webp',
+    imageAlt: 'WanderHost home page with a stays search and all-in nightly prices',
+    tone: 'ink',
+  },
+  {
+    id: 'folio',
+    name: 'Folio',
+    url: 'https://visheshraghuvanshi.cv',
+    host: 'visheshraghuvanshi.cv',
+    kind: 'Personal portfolio',
+    year: '2026',
+    stack: 'Static site · light and dark themes',
+    summary: 'The portfolio of Virek’s founder, with a bold mono type system, projects, a now page and a résumé.',
+    image: '/images/work/folio-home.webp',
+    imageAlt: 'Portfolio home page with a large mono headline in black and vermilion and an illustrated portrait',
+    tone: 'paper',
+  },
+];
+
+/** Default copy. The admin panel can change every field; text in *stars* shows in the accent italic. */
+export const DEFAULT_SITE_COPY = {
+  studioName: 'Virek',
+  domain: 'Virek',
+  contactEmail: 'hello@virek.in',
+  whatsappNumber: '',
+  heroEyebrow: 'Independent software studio',
+  heroHeadline: 'Websites, apps and systems your business *owns*.',
+  heroSubheadline:
+    'Virek designs and builds fast websites, Android and web apps, and the internal tools that replace your spreadsheets. You get a clear scope before we start and the full source code when we finish.',
+  heroImage: '/images/studio-desk.webp',
+  heroImageAlt: 'A calm studio desk with a laptop, a notebook and a coffee cup in daylight',
+  aboutHeadline: 'A small studio that builds software you *keep*.',
+  aboutIntro:
+    'Virek is an independent studio from Indore, India. We design and build websites, Android apps and business systems for founders and teams in India and abroad, and we hand over every line of code.',
+  footerTagline: 'Fast websites, Android and web apps, and business systems. Built in India for teams everywhere.',
+  locationNote: 'Indore, India · Working with teams worldwide',
+  responseSla: 'We reply within one business day with a first plan and the next step.',
+  heroPrimaryCta: 'Start a project',
+  heroSecondaryCta: 'See our work',
+  navCta: 'Start a project',
+  workHeadline: 'Things we have *shipped*.',
+  workIntro:
+    'Two Android apps that run with zero internet permission, the websites that launch them, and web builds for real-world workflows.',
+  footerCtaHeadline: 'Have a project in mind? Let’s make it *real*.',
+  footerPrimaryCta: 'Start a project',
+  footerSecondaryCta: 'See our work',
+};

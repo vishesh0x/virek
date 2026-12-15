@@ -8,6 +8,7 @@ import {
 } from 'react';
 import {
   CAPABILITIES,
+  DEFAULT_SITE_COPY,
   FAQ_ITEMS,
   getDefaultProjectScreenshots,
   PROCESS_STEPS,
@@ -17,34 +18,7 @@ import {
 import type { PublicStudioContent } from '../types/studio';
 
 const DEFAULT_PUBLIC_CONTENT: PublicStudioContent = {
-  siteSettings: {
-    studioName: 'Virek',
-    domain: 'Virek',
-    contactEmail: 'hello@virek.in',
-    whatsappNumber: '',
-    heroEyebrow: 'Virek Studio · Websites, Mobile Apps, and Custom Systems',
-    heroHeadline: 'We build fast websites, mobile apps, and business systems.',
-    heroSubheadline:
-      'We replace slow websites and manual spreadsheets with fast software that your team owns outright.',
-    heroImage: '/src/assets/images/virek_studio_workspace_1797225978373.jpg',
-    heroImageAlt: 'Minimalist Virek studio desk in natural daylight',
-    aboutHeadline: 'We build reliable software that teams own without recurring lock-in',
-    aboutIntro:
-      'Virek operates from India and delivers websites, Android utilities, and internal operations software for teams worldwide.',
-    footerTagline:
-      'Virek builds fast websites, Android apps, and internal business systems for teams in India and globally.',
-    locationNote: 'Built in India · Serving teams worldwide',
-    responseSla:
-      'We reply within one business day with a clear technical plan and milestone schedule.',
-    heroPrimaryCta: 'Start a Project',
-    heroSecondaryCta: 'Explore Shipped Work',
-    navCta: 'Start a Project',
-    workHeadline: 'Live Android apps, web platforms, and operational case studies',
-    workIntro: 'Explore our shipped products and compare manual workflows before and after custom software.',
-    footerCtaHeadline: 'Let’s make your next idea real.',
-    footerPrimaryCta: 'Start a project',
-    footerSecondaryCta: 'Explore our work',
-  },
+  siteSettings: { ...DEFAULT_SITE_COPY },
   projects: SHIPPED_PRODUCTS.map((p, idx) => ({
     ...p,
     screenshots: getDefaultProjectScreenshots(p.id),
