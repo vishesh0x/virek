@@ -164,7 +164,10 @@ export function createRateLimiter(windowMs: number, maxRequests: number) {
       }
     }
 
-    const clientKey = req.ip || 'unknown';
+    // On Cloudflare, CF-Connecting-IP holds the visitor's address and cannot be set by the visitor.
+    // req.ip can be empty inside a Worker, which would put every visitor in one shared bucket.
+    const cfIp = req.headers['cf-connecting-ip'];
+    const clientKey = (typeof cfIp === 'string' && cfIp.trim()) || req.ip || 'unknown';
     const current = buckets.get(clientKey);
     if (!current || current.resetAt <= now) {
       buckets.set(clientKey, { count: 1, resetAt: now + windowMs });
