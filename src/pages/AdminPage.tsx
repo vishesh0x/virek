@@ -40,6 +40,7 @@ import type {
 import { getEngagementLabel } from '../utils/businessLogic';
 import {
   buildInvoicePayPath,
+  generateInvoiceCode,
   formatCurrencyAmount,
   type PaymentCurrency,
 } from '../utils/paymentUtils';
@@ -103,7 +104,7 @@ export function AdminPage() {
     milestoneNote: string;
     status: InvoiceStatus;
   }>({
-    invoiceCode: '',
+    invoiceCode: generateInvoiceCode(),
     clientName: '',
     clientContact: '',
     amount: '',
@@ -508,7 +509,7 @@ export function AdminPage() {
           : [data.invoice!, ...prev];
       });
       setInvoiceForm({
-        invoiceCode: '',
+        invoiceCode: generateInvoiceCode(),
         clientName: '',
         clientContact: '',
         amount: '',
@@ -1898,7 +1899,7 @@ export function AdminPage() {
                       onChange={(e) =>
                         setInvoiceForm({ ...invoiceForm, invoiceCode: e.target.value })
                       }
-                      placeholder="VRK-2026-042"
+                      placeholder="VRK-2026-7KQ4MX9T"
                       className="w-full px-3 py-2 text-xs font-mono rounded-[4px] border border-[#D4D4CE] dark:border-[#2E2E33] bg-[#F7F7F5] dark:bg-[#0D0D0F] text-[#111111] dark:text-[#F5F5F2] disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-[#111111] dark:focus:ring-[#F5F5F2]"
                     />
                   </div>
@@ -2033,7 +2034,7 @@ export function AdminPage() {
                       type="button"
                       onClick={() =>
                         setInvoiceForm({
-                          invoiceCode: '',
+                          invoiceCode: generateInvoiceCode(),
                           clientName: '',
                           clientContact: '',
                           amount: '',

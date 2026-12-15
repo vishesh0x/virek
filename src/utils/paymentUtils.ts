@@ -173,3 +173,20 @@ export function formatCurrencyAmount(amount: number, currency: PaymentCurrency):
     maximumFractionDigits: 2,
   }).format(amount);
 }
+
+const INVOICE_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTVWXYZ23456789';
+
+/**
+ * Makes an invoice code that cannot be guessed, such as VRK-2026-7KQ4MX9T.
+ * The public pay page shows the client name and amount for a code,
+ * so a code in a simple sequence would let anyone read other invoices.
+ */
+export function generateInvoiceCode(now: Date = new Date()): string {
+  const bytes = new Uint8Array(8);
+  globalThis.crypto.getRandomValues(bytes);
+  let suffix = '';
+  for (const byte of bytes) {
+    suffix += INVOICE_CODE_ALPHABET[byte % INVOICE_CODE_ALPHABET.length];
+  }
+  return `VRK-${now.getFullYear()}-${suffix}`;
+}

@@ -11,6 +11,7 @@ import {
 import {
   buildInvoicePayPath,
   formatCurrencyAmount,
+  generateInvoiceCode,
   isValidInvoiceCode,
   toMinorUnits,
   toPublicInvoiceSummary,
@@ -340,4 +341,15 @@ test('adminAuth scrypt password hashing and signed bearer tokens reject tamperin
 
   const tampered = issued.token.slice(0, -1) + (issued.token.endsWith('A') ? 'B' : 'A');
   assert.equal(verifyAdminToken(tampered), null);
+});
+
+test('generateInvoiceCode makes valid codes that do not repeat', () => {
+  const codes = new Set<string>();
+  for (let i = 0; i < 200; i += 1) {
+    const code = generateInvoiceCode(new Date('2026-12-15T00:00:00Z'));
+    assert.match(code, /^VRK-2026-[A-Z2-9]{8}$/);
+    assert.equal(isValidInvoiceCode(code), true);
+    codes.add(code);
+  }
+  assert.equal(codes.size, 200);
 });
