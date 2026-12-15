@@ -1386,20 +1386,6 @@ export function AdminPage() {
                     />
                   </div>
                   <div className="space-y-1">
-                    <label htmlFor="site-domain" className="text-xs font-medium text-ink-2">
-                      Brand Display Name
-                    </label>
-                    <input
-                      id="site-domain"
-                      type="text"
-                      value={siteSettings.domain}
-                      onChange={(e) =>
-                        setSiteSettings({ ...siteSettings, domain: e.target.value })
-                      }
-                      className="w-full px-3 py-2 text-xs font-mono rounded-[4px] border border-line-strong bg-paper text-ink focus:outline-none focus:ring-2 focus:ring-accent"
-                    />
-                  </div>
-                  <div className="space-y-1">
                     <label htmlFor="site-email" className="text-xs font-medium text-ink-2">
                       Contact Email
                     </label>
@@ -1430,20 +1416,6 @@ export function AdminPage() {
                   </div>
                 </div>
 
-                <div className="space-y-1">
-                  <label htmlFor="site-hero-meta-label" className="text-xs font-medium text-ink-2">
-                    Hero Eyebrow
-                  </label>
-                  <input
-                    id="site-hero-meta-label"
-                    type="text"
-                    value={siteSettings.heroEyebrow}
-                    onChange={(e) =>
-                      setSiteSettings({ ...siteSettings, heroEyebrow: e.target.value })
-                    }
-                    className="w-full px-3 py-2 text-xs font-mono rounded-[4px] border border-line-strong bg-paper text-ink focus:outline-none focus:ring-2 focus:ring-accent"
-                  />
-                </div>
 
                 <div className="space-y-1">
                   <label htmlFor="site-hero-headline" className="text-xs font-medium text-ink-2">
@@ -1481,35 +1453,12 @@ export function AdminPage() {
                   <div className="space-y-1"><label htmlFor="site-nav-cta" className="text-xs font-medium text-ink-2">Navbar Button</label><input id="site-nav-cta" value={siteSettings.navCta} onChange={(e) => setSiteSettings({ ...siteSettings, navCta: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
                   <div className="space-y-1"><label htmlFor="site-footer-cta" className="text-xs font-medium text-ink-2">Footer Main Headline</label><input id="site-footer-cta" value={siteSettings.footerCtaHeadline} onChange={(e) => setSiteSettings({ ...siteSettings, footerCtaHeadline: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
                   <div className="space-y-1"><label htmlFor="site-footer-primary" className="text-xs font-medium text-ink-2">Footer Main Button</label><input id="site-footer-primary" value={siteSettings.footerPrimaryCta} onChange={(e) => setSiteSettings({ ...siteSettings, footerPrimaryCta: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
-                  <div className="space-y-1"><label htmlFor="site-footer-secondary" className="text-xs font-medium text-ink-2">Footer Secondary Button</label><input id="site-footer-secondary" value={siteSettings.footerSecondaryCta} onChange={(e) => setSiteSettings({ ...siteSettings, footerSecondaryCta: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
                   <div className="space-y-1"><label htmlFor="site-work-headline" className="text-xs font-medium text-ink-2">Work Page Headline</label><input id="site-work-headline" value={siteSettings.workHeadline} onChange={(e) => setSiteSettings({ ...siteSettings, workHeadline: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
                   <div className="space-y-1"><label htmlFor="site-work-intro" className="text-xs font-medium text-ink-2">Work Page Intro</label><textarea id="site-work-intro" rows={2} value={siteSettings.workIntro} onChange={(e) => setSiteSettings({ ...siteSettings, workIntro: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
                 </div>
 
-                <AdminImageField
-                  label="Hero Workspace Image"
-                  value={siteSettings.heroImage}
-                  token={token}
-                  onChange={(nextUrl) =>
-                    setSiteSettings({ ...siteSettings, heroImage: nextUrl })
-                  }
-                />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <label htmlFor="site-hero-alt" className="text-xs font-medium text-ink-2">
-                      Hero Image Alt Text
-                    </label>
-                    <input
-                      id="site-hero-alt"
-                      type="text"
-                      value={siteSettings.heroImageAlt}
-                      onChange={(e) =>
-                        setSiteSettings({ ...siteSettings, heroImageAlt: e.target.value })
-                      }
-                      className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink focus:outline-none focus:ring-2 focus:ring-accent"
-                    />
-                  </div>
                   <div className="space-y-1">
                     <label htmlFor="site-location" className="text-xs font-medium text-ink-2">
                       Footer Location Note
@@ -1568,20 +1517,6 @@ export function AdminPage() {
                       value={siteSettings.aboutIntro}
                       onChange={(e) =>
                         setSiteSettings({ ...siteSettings, aboutIntro: e.target.value })
-                      }
-                      className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink focus:outline-none focus:ring-2 focus:ring-accent"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <label htmlFor="site-footer-tagline" className="text-xs font-medium text-ink-2">
-                      Footer Studio Summary
-                    </label>
-                    <textarea
-                      id="site-footer-tagline"
-                      rows={2}
-                      value={siteSettings.footerTagline}
-                      onChange={(e) =>
-                        setSiteSettings({ ...siteSettings, footerTagline: e.target.value })
                       }
                       className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink focus:outline-none focus:ring-2 focus:ring-accent"
                     />
