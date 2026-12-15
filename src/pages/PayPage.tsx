@@ -348,58 +348,58 @@ export function PayPage() {
       />
 
       <section className="py-14 sm:py-20">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 space-y-10">
+        <div className="shell space-y-10">
           <div className="mx-auto max-w-xl text-center space-y-4">
-            <p className="font-mono text-xs text-[#666660] dark:text-[#8E8E88]">
+            <p className="font-mono text-xs text-ink-3">
               Client Billing
             </p>
-            <h1 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] font-medium leading-[1.04] tracking-[-0.035em] text-[#111111] dark:text-[#F5F5F2] balance-text">
+            <h1 className="display-lg text-ink balance-text">
               View and Pay Your Invoice
             </h1>
-            <p className="text-base leading-[1.6] text-[#555550] dark:text-[#A0A09A]">
+            <p className="text-base leading-[1.6] text-ink-2">
               Open the private invoice link shared by Virek, or enter your assigned invoice code below.
             </p>
           </div>
 
-          <div data-print-receipt={status === 'verified' && receipt ? '' : undefined} className="mx-auto max-w-xl border border-[#E2E2DC] dark:border-[#232327] bg-white dark:bg-[#141417] rounded-[4px] p-6 sm:p-8 space-y-6">
+          <div data-print-receipt={status === 'verified' && receipt ? '' : undefined} className="mx-auto max-w-xl border border-line bg-raised rounded-2xl p-6 sm:p-8 space-y-6">
             {status === 'verified' && receipt ? (
               <div className="space-y-6">
-                <div className="print-only border-b border-[#D4D4CE] pb-5">
+                <div className="print-only border-b border-line-strong pb-5">
                   <p className="font-display text-2xl font-semibold">Virek</p>
                   <h2 className="mt-2 text-lg font-medium">Payment receipt</h2>
-                  <p className="mt-1 text-xs text-[#666660]">Verified {new Date(receipt.verifiedAt).toLocaleString()}</p>
+                  <p className="mt-1 text-xs text-ink-3">Verified {new Date(receipt.verifiedAt).toLocaleString()}</p>
                 </div>
-                <div className="flex items-center gap-2.5 text-sm font-medium text-[#15803D] dark:text-[#4ADE80]">
+                <div className="flex items-center gap-2.5 text-sm font-medium text-ok">
                   <CheckCircle2 className="w-5 h-5" />
                   <span>Payment confirmed</span>
                 </div>
 
-                <dl className="divide-y divide-[#E2E2DC] dark:divide-[#232327] border-y border-[#E2E2DC] dark:border-[#232327] text-sm">
+                <dl className="divide-y divide-line border-y border-line text-sm">
                   <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-[#666660] dark:text-[#8E8E88]">Invoice Code</dt>
-                    <dd className="font-mono font-medium text-[#111111] dark:text-[#F5F5F2]">
+                    <dt className="text-ink-3">Invoice Code</dt>
+                    <dd className="font-mono font-medium text-ink">
                       {receipt.invoiceId}
                     </dd>
                   </div>
                   <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-[#666660] dark:text-[#8E8E88]">Amount Paid</dt>
-                    <dd className="font-mono font-medium text-[#111111] dark:text-[#F5F5F2] tabular-nums">
+                    <dt className="text-ink-3">Amount Paid</dt>
+                    <dd className="font-mono font-medium text-ink tabular-nums">
                       {formatCurrencyAmount(receipt.amount, receipt.currency)} ({receipt.currency})
                     </dd>
                   </div>
                   <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-[#666660] dark:text-[#8E8E88]">Client Name</dt>
-                    <dd className="text-[#111111] dark:text-[#F5F5F2]">{receipt.clientName}</dd>
+                    <dt className="text-ink-3">Client Name</dt>
+                    <dd className="text-ink">{receipt.clientName}</dd>
                   </div>
                   <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-[#666660] dark:text-[#8E8E88]">Payment Reference</dt>
-                    <dd className="font-mono text-xs text-[#111111] dark:text-[#F5F5F2]">
+                    <dt className="text-ink-3">Payment Reference</dt>
+                    <dd className="font-mono text-xs text-ink">
                       {receipt.paymentId}
                     </dd>
                   </div>
                   <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-[#666660] dark:text-[#8E8E88]">Order Reference</dt>
-                    <dd className="font-mono text-xs text-[#111111] dark:text-[#F5F5F2]">
+                    <dt className="text-ink-3">Order Reference</dt>
+                    <dd className="font-mono text-xs text-ink">
                       {receipt.orderId}
                     </dd>
                   </div>
@@ -409,7 +409,7 @@ export function PayPage() {
                   <button
                     type="button"
                     onClick={printVerifiedReceipt}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#F7F7F5] bg-[#111111] hover:bg-[#2A2A28] dark:text-[#0D0D0F] dark:bg-[#F5F5F2] rounded-[4px] cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-paper bg-ink hover:bg-accent hover:text-on-accent rounded-2xl cursor-pointer"
                   >
                     <Printer className="w-4 h-4" />
                     Print / Save as PDF
@@ -417,7 +417,7 @@ export function PayPage() {
                   <button
                     type="button"
                     onClick={resetLookup}
-                    className="px-4 py-2.5 text-xs font-medium rounded-[4px] border border-[#D4D4CE] dark:border-[#2E2E33] text-[#111111] dark:text-[#F5F5F2] cursor-pointer"
+                    className="px-4 py-2.5 text-xs font-medium rounded-2xl border border-line-strong text-ink cursor-pointer"
                   >
                     Look Up Another Invoice
                   </button>
@@ -428,7 +428,7 @@ export function PayPage() {
                 <form onSubmit={handleLookupSubmit} noValidate className="space-y-2">
                   <label
                     htmlFor="pay-invoice-lookup"
-                    className="block text-xs font-medium text-[#333330] dark:text-[#D4D4CE]"
+                    className="block text-xs font-medium text-ink-2"
                   >
                     Invoice Code
                   </label>
@@ -442,12 +442,12 @@ export function PayPage() {
                         if (lookupError) setLookupError('');
                       }}
                       placeholder="VRK-2026-041"
-                      className="flex-1 px-3.5 py-2.5 text-sm font-mono uppercase rounded-[4px] border border-[#D4D4CE] dark:border-[#2E2E33] bg-[#F7F7F5] dark:bg-[#0D0D0F] text-[#111111] dark:text-[#F5F5F2] focus:outline-none focus:ring-2 focus:ring-[#111111] dark:focus:ring-[#F5F5F2]"
+                      className="flex-1 px-3.5 py-2.5 text-sm font-mono uppercase rounded-2xl border border-line-strong bg-paper text-ink focus:outline-none focus:ring-2 focus:ring-ink"
                     />
                     <button
                       type="submit"
                       disabled={lookupLoading}
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-medium rounded-[4px] border border-[#111111] dark:border-[#F5F5F2] bg-[#F7F7F5] dark:bg-[#1C1C20] text-[#111111] dark:text-[#F5F5F2] hover:bg-[#111111] hover:text-[#F7F7F5] dark:hover:bg-[#F5F5F2] dark:hover:text-[#0D0D0F] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-medium rounded-2xl border border-ink bg-paper text-ink hover:bg-ink hover:text-paper transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
                     >
                       {lookupLoading ? (
                         <>
@@ -467,7 +467,7 @@ export function PayPage() {
                 {lookupError && (
                   <div
                     role="alert"
-                    className="p-4 rounded-[4px] border border-red-300 dark:border-red-900 bg-red-50 dark:bg-red-950/30 flex items-start gap-3 text-xs text-red-700 dark:text-red-300"
+                    className="p-4 rounded-2xl border border-danger/40 bg-danger/5 flex items-start gap-3 text-xs text-danger"
                   >
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                     <div className="space-y-1.5">
@@ -484,47 +484,47 @@ export function PayPage() {
                 )}
 
                 {invoice && (
-                  <div className="pt-4 border-t border-[#E2E2DC] dark:border-[#232327] space-y-5">
+                  <div className="pt-4 border-t border-line space-y-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <p className="text-[11px] font-mono text-[#666660] dark:text-[#8E8E88]">
+                        <p className="text-[11px] font-mono text-ink-3">
                           Issued Studio Invoice
                         </p>
-                        <p className="font-mono text-base font-medium text-[#111111] dark:text-[#F5F5F2]">
+                        <p className="font-mono text-base font-medium text-ink">
                           {invoice.invoiceCode}
                         </p>
                       </div>
                       <span
                         className={`text-xs font-mono font-medium capitalize ${
                           invoice.status === 'paid'
-                            ? 'text-[#15803D] dark:text-[#4ADE80]'
+                            ? 'text-ok'
                             : invoice.status === 'cancelled'
-                            ? 'text-red-700 dark:text-red-400'
-                            : 'text-[#555550] dark:text-[#A0A09A]'
+                            ? 'text-danger'
+                            : 'text-ink-2'
                         }`}
                       >
                         {invoice.status}
                       </span>
                     </div>
 
-                    <dl className="divide-y divide-[#E2E2DC] dark:divide-[#232327] border-y border-[#E2E2DC] dark:border-[#232327] text-sm">
+                    <dl className="divide-y divide-line border-y border-line text-sm">
                       <div className="py-3 flex justify-between gap-4">
-                        <dt className="text-[#666660] dark:text-[#8E8E88]">Client</dt>
-                        <dd className="text-[#111111] dark:text-[#F5F5F2] font-medium text-right">
+                        <dt className="text-ink-3">Client</dt>
+                        <dd className="text-ink font-medium text-right">
                           {invoice.clientName}
                         </dd>
                       </div>
                       {invoice.milestoneNote && (
                         <div className="py-3 flex justify-between gap-4">
-                          <dt className="text-[#666660] dark:text-[#8E8E88]">Milestone</dt>
-                          <dd className="text-[#333330] dark:text-[#D4D4CE] text-right">
+                          <dt className="text-ink-3">Milestone</dt>
+                          <dd className="text-ink-2 text-right">
                             {invoice.milestoneNote}
                           </dd>
                         </div>
                       )}
                       <div className="py-3 flex justify-between gap-4">
-                        <dt className="text-[#666660] dark:text-[#8E8E88]">Locked Amount</dt>
-                        <dd className="font-mono text-base font-medium text-[#111111] dark:text-[#F5F5F2] tabular-nums">
+                        <dt className="text-ink-3">Locked Amount</dt>
+                        <dd className="font-mono text-base font-medium text-ink tabular-nums">
                           {formatCurrencyAmount(invoice.amount, invoice.currency)} ({invoice.currency})
                         </dd>
                       </div>
@@ -533,7 +533,7 @@ export function PayPage() {
                     {gatewayError && (
                       <div
                         role="alert"
-                        className="p-4 rounded-[4px] border border-red-300 dark:border-red-900 bg-red-50 dark:bg-red-950/30 flex items-start gap-3 text-xs text-red-700 dark:text-red-300"
+                        className="p-4 rounded-2xl border border-danger/40 bg-danger/5 flex items-start gap-3 text-xs text-danger"
                       >
                         <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                         <div className="space-y-2">
@@ -554,7 +554,7 @@ export function PayPage() {
                         type="button"
                         onClick={() => void handlePayInvoice()}
                         disabled={status === 'creating-order' || status === 'verifying'}
-                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-[#F7F7F5] bg-[#111111] hover:bg-[#2A2A28] disabled:opacity-60 dark:text-[#0D0D0F] dark:bg-[#F5F5F2] dark:hover:bg-[#E0E0DC] rounded-[4px] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-paper bg-ink hover:bg-accent hover:text-on-accent disabled:opacity-60 rounded-2xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         {status === 'creating-order' ? (
                           <>
@@ -576,14 +576,14 @@ export function PayPage() {
                     )}
 
                     {invoice.status === 'paid' && (
-                      <div className="p-4 rounded-[4px] border border-emerald-300 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/30 flex items-center gap-2.5 text-xs font-medium text-emerald-800 dark:text-emerald-300">
+                      <div className="p-4 rounded-2xl border border-ok/40 bg-ok/5 flex items-center gap-2.5 text-xs font-medium text-ok">
                         <CheckCircle2 className="w-4 h-4 shrink-0" />
                         <span>This invoice is already marked as paid in full.</span>
                       </div>
                     )}
 
                     {invoice.status === 'cancelled' && (
-                      <div className="p-4 rounded-[4px] border border-[#E2E2DC] dark:border-[#232327] bg-[#F7F7F5] dark:bg-[#0D0D0F] text-xs text-[#555550] dark:text-[#A0A09A]">
+                      <div className="p-4 rounded-2xl border border-line bg-paper text-xs text-ink-2">
                         This invoice has been cancelled. Contact hello@virek.in if you need a revised bill.
                       </div>
                     )}
@@ -591,11 +591,11 @@ export function PayPage() {
                 )}
 
                 {!invoice && !lookupError && !lookupLoading && (
-                  <p className="text-xs leading-relaxed text-[#666660] dark:text-[#8E8E88]">
+                  <p className="text-xs leading-relaxed text-ink-3">
                     Virek issues milestone invoices with fixed amounts and currencies before payment. Looking to start a new build?{' '}
                     <Link
                       to="/contact"
-                      className="font-medium text-[#111111] dark:text-[#F5F5F2] underline underline-offset-4"
+                      className="font-medium text-ink underline underline-offset-4"
                     >
                       Send a project brief
                     </Link>
@@ -606,14 +606,14 @@ export function PayPage() {
             )}
           </div>
 
-          <div className="mx-auto max-w-xl text-center space-y-3 text-xs text-[#666660] dark:text-[#8E8E88]">
+          <div className="mx-auto max-w-xl text-center space-y-3 text-xs text-ink-3">
             <p className="inline-flex items-center gap-1.5 justify-center">
               <Lock className="w-3.5 h-3.5 shrink-0" />
               <span>
                 Need help with an invoice? Email{' '}
                 <a
                   href="mailto:hello@virek.in"
-                  className="font-mono text-[#111111] dark:text-[#F5F5F2] underline underline-offset-4"
+                  className="font-mono text-ink underline underline-offset-4"
                 >
                   hello@virek.in
                 </a>
@@ -621,13 +621,13 @@ export function PayPage() {
               </span>
             </p>
             <div className="flex flex-wrap items-center justify-center gap-5">
-              <Link to="/privacy" className="hover:text-[#111111] dark:hover:text-white underline underline-offset-4">
+              <Link to="/privacy" className="hover:text-ink underline underline-offset-4">
                 Privacy Policy
               </Link>
-              <Link to="/terms" className="hover:text-[#111111] dark:hover:text-white underline underline-offset-4">
+              <Link to="/terms" className="hover:text-ink underline underline-offset-4">
                 Terms of Service
               </Link>
-              <Link to="/refund-policy" className="hover:text-[#111111] dark:hover:text-white underline underline-offset-4">
+              <Link to="/refund-policy" className="hover:text-ink underline underline-offset-4">
                 Refund Policy
               </Link>
             </div>

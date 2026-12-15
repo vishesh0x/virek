@@ -9,7 +9,7 @@ export interface SeoHeadProps {
 }
 
 const SITE_BASE_URL = 'https://virek.in';
-const DEFAULT_OG_IMAGE = `${SITE_BASE_URL}/src/assets/images/virek_studio_workspace_1797225978373.jpg`;
+const DEFAULT_OG_IMAGE = `${SITE_BASE_URL}/og-image.jpg`;
 
 function setMetaTag(attrName: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector(`meta[${attrName}="${key}"]`) as HTMLMetaElement | null;

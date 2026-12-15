@@ -567,7 +567,7 @@ export function AdminPage() {
         url: 'https://virek.in',
         category: 'Web Platform',
         availability: 'Live',
-        image: '/src/assets/images/virek_studio_workspace_1797225978373.jpg',
+        image: '/images/studio-desk.webp',
         imageAlt: 'Studio software interface preview',
         headline: 'Short outcome headline for this project.',
         summary: 'Concise overview of what this system builds and operates.',
@@ -817,7 +817,7 @@ export function AdminPage() {
                   className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-[4px] transition-colors cursor-pointer whitespace-nowrap ${
                     active
                       ? 'bg-[#111111] text-[#F7F7F5] dark:bg-[#F5F5F2] dark:text-[#0D0D0F]'
-                      : 'border border-[#E2E2DC] dark:border-[#232327] bg-white dark:bg-[#141417] text-[#555550] dark:text-[#A0A09A] hover:text-[#111111] dark:hover:text-white'
+                      : 'border border-[#E2E2DC] dark:border-[#232327] bg-white dark:bg-[#141417] text-[#555550] dark:text-[#A0A09A] hover:text-[#111111]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />

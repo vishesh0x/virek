@@ -22,18 +22,18 @@ export function ServerErrorPage({
 
   const content = (
     <section className="mx-auto max-w-xl w-full px-5 sm:px-8 py-24 text-center space-y-8">
-      <div className="space-y-4 border-b border-[#E2E2DC] dark:border-[#232327] pb-8">
-        <p className="font-mono text-xs text-[#666660] dark:text-[#8E8E88]">
+      <div className="space-y-4 border-b border-line pb-8">
+        <p className="font-mono text-xs text-ink-3">
           Error 500
         </p>
-        <h1 className="font-display text-[clamp(2.25rem,4.4vw,4rem)] font-medium leading-[1.02] tracking-[-0.035em] balance-text">
+        <h1 className="display-lg balance-text">
           Something stopped on this page.
         </h1>
-        <p className="mx-auto text-base text-[#555550] dark:text-[#A0A09A]">
+        <p className="mx-auto text-base text-ink-2">
           Reload this view or return to the Virek home page. If this error continues, send a note to hello@virek.in.
         </p>
         {errorDetail && (
-          <p className="font-mono text-xs text-[#666660] dark:text-[#8E8E88] pt-2">
+          <p className="font-mono text-xs text-ink-3 pt-2">
             {errorDetail}
           </p>
         )}
@@ -43,20 +43,20 @@ export function ServerErrorPage({
         <button
           type="button"
           onClick={handleReload}
-          className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium text-[#F7F7F5] bg-[#111111] hover:bg-[#2A2A28] dark:text-[#0D0D0F] dark:bg-[#F5F5F2] rounded-[4px] cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium text-paper bg-ink hover:bg-accent hover:text-on-accent rounded-2xl cursor-pointer"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           Reload Page
         </button>
         <a
           href="/"
-          className="px-4 py-2.5 text-xs font-medium rounded-[4px] border border-[#D4D4CE] dark:border-[#2E2E33] text-[#111111] dark:text-[#F5F5F2]"
+          className="px-4 py-2.5 text-xs font-medium rounded-2xl border border-line-strong text-ink"
         >
           Return Home
         </a>
         <a
           href="mailto:hello@virek.in"
-          className="px-4 py-2.5 text-xs font-mono rounded-[4px] border border-[#D4D4CE] dark:border-[#2E2E33] text-[#111111] dark:text-[#F5F5F2]"
+          className="px-4 py-2.5 text-xs font-mono rounded-2xl border border-line-strong text-ink"
         >
           hello@virek.in
         </a>
@@ -66,7 +66,7 @@ export function ServerErrorPage({
 
   if (standalone) {
     return (
-      <div className="min-h-screen bg-[#F7F7F5] text-[#111111] dark:bg-[#0D0D0F] dark:text-[#F5F5F2] flex items-center">
+      <div className="min-h-screen bg-paper text-ink flex items-center">
         <SeoHead
           title="500 Application Error | Virek"
           description="The page stopped due to an unexpected error."

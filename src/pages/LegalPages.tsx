@@ -37,11 +37,11 @@ function LegalDocument({
 
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-[780px] px-5 sm:px-8 space-y-10">
-          <div className="text-center space-y-3 border-b border-[#E2E2DC] dark:border-[#232327] pb-8">
-            <p className="font-mono text-xs text-[#666660] dark:text-[#8E8E88]">
+          <div className="text-center space-y-3 border-b border-line pb-8">
+            <p className="font-mono text-xs text-ink-3">
               Legal Document · Effective {updatedDate}
             </p>
-            <h1 className="font-display text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[#111111] dark:text-[#F5F5F2]">
+            <h1 className="display-lg text-ink">
               {title}
             </h1>
           </div>
@@ -49,11 +49,11 @@ function LegalDocument({
           <div className="space-y-8">
             {sections.map((sec) => (
               <div key={sec.heading} className="space-y-2.5">
-                <h2 className="font-display text-lg font-medium text-[#111111] dark:text-[#F5F5F2]">
+                <h2 className="font-display text-lg font-medium text-ink">
                   {sec.heading}
                 </h2>
                 {sec.body.map((p) => (
-                  <p key={p} className="text-sm leading-[1.7] text-[#555550] dark:text-[#A0A09A]">
+                  <p key={p} className="text-sm leading-[1.7] text-ink-2">
                     {p}
                   </p>
                 ))}
@@ -61,17 +61,17 @@ function LegalDocument({
             ))}
           </div>
 
-          <div className="pt-8 border-t border-[#E2E2DC] dark:border-[#232327] flex flex-wrap items-center justify-center gap-5 text-xs text-[#555550] dark:text-[#A0A09A]">
-            <Link to="/privacy" className="hover:text-[#111111] dark:hover:text-white underline underline-offset-4">
+          <div className="pt-8 border-t border-line flex flex-wrap items-center justify-center gap-5 text-xs text-ink-2">
+            <Link to="/privacy" className="hover:text-ink underline underline-offset-4">
               Privacy Policy
             </Link>
-            <Link to="/terms" className="hover:text-[#111111] dark:hover:text-white underline underline-offset-4">
+            <Link to="/terms" className="hover:text-ink underline underline-offset-4">
               Terms of Service
             </Link>
-            <Link to="/refund-policy" className="hover:text-[#111111] dark:hover:text-white underline underline-offset-4">
+            <Link to="/refund-policy" className="hover:text-ink underline underline-offset-4">
               Refund Policy
             </Link>
-            <Link to="/pay" className="hover:text-[#111111] dark:hover:text-white underline underline-offset-4">
+            <Link to="/pay" className="hover:text-ink underline underline-offset-4">
               Client Billing
             </Link>
           </div>
