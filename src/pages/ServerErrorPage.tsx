@@ -23,7 +23,7 @@ export function ServerErrorPage({
   const content = (
     <section className="mx-auto max-w-xl w-full px-5 sm:px-8 py-24 text-center space-y-8">
       <div className="space-y-4 border-b border-line pb-8">
-        <p className="font-mono text-xs text-ink-3">
+        <p className="text-[0.8125rem] text-ink-3">
           Error 500
         </p>
         <h1 className="display-lg balance-text">
@@ -33,7 +33,7 @@ export function ServerErrorPage({
           Reload this view or return to the Virek home page. If this error continues, send a note to hello@virek.in.
         </p>
         {errorDetail && (
-          <p className="font-mono text-xs text-ink-3 pt-2">
+          <p className="text-[0.8125rem] text-ink-3 pt-2">
             {errorDetail}
           </p>
         )}
@@ -56,7 +56,7 @@ export function ServerErrorPage({
         </a>
         <a
           href="mailto:hello@virek.in"
-          className="px-4 py-2.5 text-xs font-mono rounded-2xl border border-line-strong text-ink"
+          className="px-4 py-2.5 text-sm rounded-2xl border border-line-strong text-ink"
         >
           hello@virek.in
         </a>

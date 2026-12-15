@@ -46,17 +46,16 @@ export function CapabilitiesSection({
               key={cap.id || cap.index}
               className="grid grid-cols-12 gap-x-6 gap-y-5 border-t border-line py-9 sm:py-11"
             >
-              <span className="col-span-2 font-mono text-xs tabular-nums text-ink-3 sm:col-span-1">{cap.index}</span>
-              <div className="col-span-10 space-y-3 sm:col-span-11 lg:col-span-4">
+              <div className="col-span-12 space-y-3 lg:col-span-5">
                 <h3 className="font-display text-[1.75rem] font-medium leading-[1.1] tracking-[-0.03em] text-ink">
                   {cap.title}
                 </h3>
                 <p className="pretty-text text-base leading-snug text-ink">{cap.outcome}</p>
               </div>
-              <p className="pretty-text col-span-12 text-[0.9375rem] leading-relaxed text-ink-2 sm:col-span-11 sm:col-start-2 lg:col-span-4 lg:col-start-auto">
+              <p className="pretty-text col-span-12 text-[0.9375rem] leading-relaxed text-ink-2 lg:col-span-4">
                 {cap.description}
               </p>
-              <ul className="col-span-12 space-y-2 sm:col-span-11 sm:col-start-2 lg:col-span-3 lg:col-start-auto">
+              <ul className="col-span-12 space-y-2 lg:col-span-3">
                 {cap.deliverables.map((item) => (
                   <li key={item} className="flex gap-3 text-sm leading-snug text-ink-2">
                     <span className="mt-[0.55em] h-px w-3 shrink-0 bg-ink-3" aria-hidden="true" />

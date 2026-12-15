@@ -19,7 +19,7 @@ export function VerseDemo() {
   return (
     <div className="overflow-hidden rounded-[1.75rem] border border-line bg-raised">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-6 py-4 sm:px-8">
-        <p className="font-mono text-xs text-ink-3">{verse.reference}</p>
+        <p className="text-[0.8125rem] text-ink-3">{verse.reference}</p>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Reading layers">
           {LAYERS.map((layer) => (
             <button

@@ -29,7 +29,7 @@ export function ProcessSection({
         <ol className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step) => (
             <li key={step.id || step.step} className="flex flex-col gap-4 border-t border-ink pt-5">
-              <div className="flex items-baseline justify-between gap-4 font-mono text-xs text-ink-3">
+              <div className="flex items-baseline justify-between gap-4 text-[0.8125rem] text-ink-3">
                 <span className="tabular-nums text-ink">{step.step}</span>
                 <span>{step.duration}</span>
               </div>

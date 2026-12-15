@@ -245,7 +245,7 @@ export function PayPage() {
         currency: orderData.order.currency,
         name: 'Virek Studio',
         description: `Invoice ${invoice.invoiceCode}${
-          invoice.milestoneNote ? ` · ${invoice.milestoneNote}` : ''
+          invoice.milestoneNote ? `, ${invoice.milestoneNote}` : ''
         }`,
         order_id: orderData.order.id,
         prefill: {
@@ -351,7 +351,7 @@ export function PayPage() {
       <section className="py-14 sm:py-20">
         <div className="shell space-y-10">
           <div className="mx-auto max-w-xl text-center space-y-4">
-            <p className="font-mono text-xs text-ink-3">
+            <p className="text-[0.8125rem] text-ink-3">
               Client billing
             </p>
             <h1 className="display-lg text-ink balance-text">
@@ -488,7 +488,7 @@ export function PayPage() {
                   <div className="pt-4 border-t border-line space-y-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <p className="text-[11px] font-mono text-ink-3">
+                        <p className="text-[0.8125rem] text-ink-3">
                           Invoice
                         </p>
                         <p className="font-mono text-base font-medium text-ink">
@@ -496,7 +496,7 @@ export function PayPage() {
                         </p>
                       </div>
                       <span
-                        className={`text-xs font-mono font-medium capitalize ${
+                        className={`text-xs font-medium capitalize ${
                           invoice.status === 'paid'
                             ? 'text-ok'
                             : invoice.status === 'cancelled'
@@ -614,7 +614,7 @@ export function PayPage() {
                 Need help with an invoice? Email{' '}
                 <a
                   href="mailto:hello@virek.in"
-                  className="font-mono text-ink underline underline-offset-4"
+                  className="text-ink underline underline-offset-4"
                 >
                   hello@virek.in
                 </a>

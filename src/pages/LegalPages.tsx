@@ -39,8 +39,8 @@ function LegalDocument({
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-[780px] px-5 sm:px-8 space-y-10">
           <div className="text-center space-y-3 border-b border-line pb-8">
-            <p className="font-mono text-xs text-ink-3">
-              Legal Document · Effective {updatedDate}
+            <p className="text-[0.8125rem] text-ink-3">
+              Effective {updatedDate}
             </p>
             <h1 className="display-lg text-ink">
               {title}

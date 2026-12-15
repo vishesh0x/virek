@@ -439,7 +439,7 @@ function Field({
     <div className={`space-y-1 ${className}`}>
       <label htmlFor={id} className="flex items-baseline justify-between gap-3 text-sm text-ink-2">
         <span>{label}</span>
-        {hint && <span className="font-mono text-[0.6875rem] text-ink-3">{hint}</span>}
+        {hint && <span className="text-[0.8125rem] text-ink-3">{hint}</span>}
       </label>
       {children}
       {error && (

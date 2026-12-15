@@ -42,10 +42,7 @@ export function AboutPage() {
                 key={item.id || item.index}
                 className="grid grid-cols-12 gap-x-6 gap-y-3 border-b border-line py-8 sm:py-10"
               >
-                <span className="col-span-2 font-mono text-xs tabular-nums text-ink-3 sm:col-span-1">
-                  {item.index}
-                </span>
-                <h3 className="col-span-10 font-display text-[1.625rem] font-medium leading-[1.1] tracking-[-0.03em] text-ink sm:col-span-5">
+                <h3 className="col-span-12 font-display text-[1.625rem] font-medium leading-[1.1] tracking-[-0.03em] text-ink sm:col-span-6">
                   {item.title}
                 </h3>
                 <p className="pretty-text col-span-12 text-base leading-relaxed text-ink-2 sm:col-span-6">{item.summary}</p>

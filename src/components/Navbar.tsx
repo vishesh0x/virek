@@ -122,9 +122,6 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                     <li key={item.to} className="group/menu relative">
                       <NavLink to={item.to} className={desktopLink}>
                         {item.label}
-                        <span className="font-mono text-[0.6875rem] tabular-nums text-ink-3">
-                          {String(projects.length).padStart(2, '0')}
-                        </span>
                       </NavLink>
                       {/* Dropdown: shipped products with thumbnails */}
                       <div className="invisible absolute left-1/2 top-full w-[34rem] -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition-[opacity,visibility,transform] duration-300 ease-[var(--ease-out-quint)] group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100">
@@ -229,7 +226,6 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                     style={{ transitionDelay: menuOpen ? `${80 + i * 45}ms` : '0ms' }}
                   >
                     <span className="font-display text-[2.5rem] leading-none tracking-[-0.03em]">{item.label}</span>
-                    <span className="font-mono text-xs tabular-nums text-ink-3">{String(i + 1).padStart(2, '0')}</span>
                   </NavLink>
                 </li>
               ))}

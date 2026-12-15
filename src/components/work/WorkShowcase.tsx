@@ -11,7 +11,7 @@ export function isAppProject(project: Pick<StudioProject, 'category'>) {
   return /android|ios|mobile|app\b/i.test(project.category) && !/web app/i.test(project.category);
 }
 
-export function ProjectFeature({ project, index }: { project: StudioProject; index: number }) {
+export function ProjectFeature({ project }: { project: StudioProject }) {
   const isApp = isAppProject(project);
   const url = toSafeExternalHttpUrl(project.url);
   const webShot = isApp ? '' : toSafeDisplayImageUrl(resolveWorkImage(project.image));
@@ -24,8 +24,8 @@ export function ProjectFeature({ project, index }: { project: StudioProject; ind
       <div className="shell">
         <div className="grid grid-cols-12 gap-x-6 gap-y-8 border-t border-line pt-6">
           <div className="col-span-12 space-y-5 lg:col-span-5">
-            <p className="font-mono text-xs text-ink-3">
-              {String(index + 1).padStart(2, '0')} · {project.category}
+            <p className="text-[0.8125rem] text-ink-3">
+              {project.category}
             </p>
             <h3 id={`project-${project.id}`} className="display-md text-ink">
               {project.name}
@@ -52,7 +52,7 @@ export function ProjectFeature({ project, index }: { project: StudioProject; ind
                 </a>
               )}
             </div>
-            <p className="font-mono text-xs text-ink-3">{project.availability}</p>
+            <p className="text-[0.8125rem] text-ink-3">{project.availability}</p>
           </div>
 
           {!isApp && (
@@ -83,8 +83,8 @@ export function ProjectFeatureList({ limit }: { limit?: number }) {
   const projects = limit ? content.projects.slice(0, limit) : content.projects;
   return (
     <div className="space-y-20 sm:space-y-28">
-      {projects.map((project, i) => (
-        <ProjectFeature key={project.id} project={project} index={i} />
+      {projects.map((project) => (
+        <ProjectFeature key={project.id} project={project} />
       ))}
     </div>
   );

@@ -35,9 +35,6 @@ export function Hero() {
               </ButtonLink>
             </div>
           </div>
-          <p className="col-span-12 self-end font-mono text-xs leading-relaxed text-ink-3 lg:col-span-4 lg:col-start-9 lg:text-right">
-            {s.locationNote}
-          </p>
         </div>
 
         {/* Real work: one web build and the Play Store pages of two Android apps */}

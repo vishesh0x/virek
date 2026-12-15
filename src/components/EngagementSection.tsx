@@ -28,8 +28,8 @@ export function EngagementSection({
                 className={`flex flex-col gap-8 border-t pt-6 ${selected ? 'border-accent' : 'border-ink'}`}
               >
                 <div className="space-y-4">
-                  <p className="font-mono text-xs text-ink-3">
-                    {track.timeline} · {track.quoteModel}
+                  <p className="text-[0.8125rem] text-ink-3">
+                    {track.timeline}, {track.quoteModel}
                   </p>
                   <h3 className="display-md max-w-[18ch] text-ink">{track.name}</h3>
                   <p className="pretty-text text-base leading-relaxed text-ink-2">{track.idealFor}</p>

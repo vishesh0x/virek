@@ -85,7 +85,7 @@ export function ProjectPage() {
                       Visit {hostOf(project.url)}
                     </ButtonLink>
                   )}
-                  <span className="font-mono text-xs text-ink-3">{project.availability}</span>
+                  <span className="text-[0.8125rem] text-ink-3">{project.availability}</span>
                 </div>
               </div>
             </div>
@@ -115,14 +115,13 @@ export function ProjectPage() {
         <section className="py-24 sm:py-32">
           <div className="shell space-y-14">
             <SectionHeading title="What it does." />
-            <ol className="grid gap-x-6 gap-y-8 md:grid-cols-2">
-              {project.highlights.map((item, i) => (
-                <li key={item} className="flex gap-5 border-t border-line pt-5">
-                  <span className="font-mono text-xs tabular-nums text-ink-3">{String(i + 1).padStart(2, '0')}</span>
+            <ul className="grid gap-x-6 gap-y-8 md:grid-cols-2">
+              {project.highlights.map((item) => (
+                <li key={item} className="border-t border-line pt-5">
                   <p className="pretty-text text-base leading-relaxed text-ink">{item}</p>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </section>
 
@@ -155,7 +154,7 @@ export function ProjectPage() {
               to={`/contact?similar=${encodeURIComponent(project.name)}`}
               className="group flex flex-col justify-between gap-12 bg-ink p-7 text-paper sm:p-9"
             >
-              <span className="font-mono text-xs text-paper/60">Have a similar project?</span>
+              <span className="text-[0.8125rem] text-paper/60">Have a similar project?</span>
               <span className="flex items-end justify-between gap-6">
                 <span className="display-md">Tell us about it.</span>
                 <ArrowUpRight className="h-7 w-7 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
