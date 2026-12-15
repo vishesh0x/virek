@@ -344,7 +344,7 @@ export function PayPage() {
         noindex
         schema={buildBreadcrumbSchema([
           { name: 'Home', path: '/' },
-          { name: 'Client Billing', path: '/pay' },
+          { name: 'Pay an invoice', path: '/pay' },
         ])}
       />
 
@@ -352,13 +352,13 @@ export function PayPage() {
         <div className="shell space-y-10">
           <div className="mx-auto max-w-xl text-center space-y-4">
             <p className="font-mono text-xs text-ink-3">
-              Client Billing
+              Client billing
             </p>
             <h1 className="display-lg text-ink balance-text">
-              View and Pay Your Invoice
+              Pay an invoice
             </h1>
             <p className="text-base leading-[1.6] text-ink-2">
-              Open the private invoice link shared by Virek, or enter your assigned invoice code below.
+              Open the invoice link we sent you, or type your invoice code below.
             </p>
           </div>
 
@@ -377,29 +377,29 @@ export function PayPage() {
 
                 <dl className="divide-y divide-line border-y border-line text-sm">
                   <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-ink-3">Invoice Code</dt>
+                    <dt className="text-ink-3">Invoice code</dt>
                     <dd className="font-mono font-medium text-ink">
                       {receipt.invoiceId}
                     </dd>
                   </div>
                   <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-ink-3">Amount Paid</dt>
+                    <dt className="text-ink-3">Amount paid</dt>
                     <dd className="font-mono font-medium text-ink tabular-nums">
                       {formatCurrencyAmount(receipt.amount, receipt.currency)} ({receipt.currency})
                     </dd>
                   </div>
                   <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-ink-3">Client Name</dt>
+                    <dt className="text-ink-3">Client name</dt>
                     <dd className="text-ink">{receipt.clientName}</dd>
                   </div>
                   <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-ink-3">Payment Reference</dt>
+                    <dt className="text-ink-3">Payment reference</dt>
                     <dd className="font-mono text-xs text-ink">
                       {receipt.paymentId}
                     </dd>
                   </div>
                   <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-ink-3">Order Reference</dt>
+                    <dt className="text-ink-3">Order reference</dt>
                     <dd className="font-mono text-xs text-ink">
                       {receipt.orderId}
                     </dd>
@@ -420,7 +420,7 @@ export function PayPage() {
                     onClick={resetLookup}
                     className="px-4 py-2.5 text-xs font-medium rounded-2xl border border-line-strong text-ink cursor-pointer"
                   >
-                    Look Up Another Invoice
+                    Look up another invoice
                   </button>
                 </div>
               </div>
@@ -431,7 +431,7 @@ export function PayPage() {
                     htmlFor="pay-invoice-lookup"
                     className="block text-xs font-medium text-ink-2"
                   >
-                    Invoice Code
+                    Invoice code
                   </label>
                   <div className="flex flex-col sm:flex-row gap-2.5">
                     <input
@@ -458,7 +458,7 @@ export function PayPage() {
                       ) : (
                         <>
                           <Search className="w-3.5 h-3.5" />
-                          Load Invoice
+                          Load invoice
                         </>
                       )}
                     </button>
@@ -489,7 +489,7 @@ export function PayPage() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <p className="text-[11px] font-mono text-ink-3">
-                          Issued Studio Invoice
+                          Invoice
                         </p>
                         <p className="font-mono text-base font-medium text-ink">
                           {invoice.invoiceCode}
@@ -524,7 +524,7 @@ export function PayPage() {
                         </div>
                       )}
                       <div className="py-3 flex justify-between gap-4">
-                        <dt className="text-ink-3">Locked Amount</dt>
+                        <dt className="text-ink-3">Amount due</dt>
                         <dd className="font-mono text-base font-medium text-ink tabular-nums">
                           {formatCurrencyAmount(invoice.amount, invoice.currency)} ({invoice.currency})
                         </dd>
@@ -560,12 +560,12 @@ export function PayPage() {
                         {status === 'creating-order' ? (
                           <>
                             <RefreshCw className="w-4 h-4 animate-spin" />
-                            Preparing Checkout...
+                            Opening checkout…
                           </>
                         ) : status === 'verifying' ? (
                           <>
                             <RefreshCw className="w-4 h-4 animate-spin" />
-                            Confirming Payment...
+                            Confirming payment…
                           </>
                         ) : (
                           <>
@@ -593,7 +593,7 @@ export function PayPage() {
 
                 {!invoice && !lookupError && !lookupLoading && (
                   <p className="text-xs leading-relaxed text-ink-3">
-                    Virek issues milestone invoices with fixed amounts and currencies before payment. Looking to start a new build?{' '}
+                    Each invoice has a fixed amount and currency for one milestone. Want to start a new project?{' '}
                     <Link
                       to="/contact"
                       className="font-medium text-ink underline underline-offset-4"
@@ -623,13 +623,13 @@ export function PayPage() {
             </p>
             <div className="flex flex-wrap items-center justify-center gap-5">
               <Link to="/privacy" className="hover:text-ink underline underline-offset-4">
-                Privacy Policy
+                Privacy
               </Link>
               <Link to="/terms" className="hover:text-ink underline underline-offset-4">
-                Terms of Service
+                Terms
               </Link>
               <Link to="/refund-policy" className="hover:text-ink underline underline-offset-4">
-                Refund Policy
+                Refund policy
               </Link>
             </div>
           </div>

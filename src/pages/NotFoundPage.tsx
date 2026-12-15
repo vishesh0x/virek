@@ -32,7 +32,7 @@ export function NotFoundPage() {
               className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium text-paper bg-ink hover:bg-accent hover:text-on-accent rounded-2xl"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              Return Home
+              Go to the home page
             </Link>
             <Link
               to="/services"
@@ -44,7 +44,7 @@ export function NotFoundPage() {
               to="/work"
               className="px-4 py-2.5 text-xs font-medium rounded-2xl border border-line-strong text-ink"
             >
-              Shipped Work
+              See our work
             </Link>
             <Link
               to="/contact"

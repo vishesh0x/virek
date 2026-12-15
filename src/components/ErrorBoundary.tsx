@@ -20,7 +20,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     return {
       hasError: true,
       errorMessage: import.meta.env.PROD
-        ? 'An unexpected display error occurred. Please reload or return home.'
+        ? 'The page could not be shown. Reload it or go to the home page.'
         : error.message || 'An unexpected rendering error occurred.',
     };
   }

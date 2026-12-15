@@ -46,13 +46,13 @@ export function ServerErrorPage({
           className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium text-paper bg-ink hover:bg-accent hover:text-on-accent rounded-2xl cursor-pointer"
         >
           <RefreshCw className="w-3.5 h-3.5" />
-          Reload Page
+          Reload page
         </button>
         <a
           href="/"
           className="px-4 py-2.5 text-xs font-medium rounded-2xl border border-line-strong text-ink"
         >
-          Return Home
+          Go to the home page
         </a>
         <a
           href="mailto:hello@virek.in"
