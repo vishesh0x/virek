@@ -420,7 +420,7 @@ export function AdminPage() {
       }
       setSiteSettings(data.siteSettings);
       await refreshContent();
-      showToast('Site copy and settings saved.');
+      showToast('Site text saved.');
     } catch {
       setDashboardError('Failed to save site settings.');
     } finally {
@@ -462,7 +462,7 @@ export function AdminPage() {
       if (data.faqs) setFaqs(data.faqs);
       if (data.studioPrinciples) setStudioPrinciples(data.studioPrinciples);
       await refreshContent();
-      showToast('Services, process steps, and FAQs saved.');
+      showToast('Services, steps and questions saved.');
     } catch {
       setDashboardError('Failed to save content.');
     } finally {
@@ -517,7 +517,7 @@ export function AdminPage() {
         milestoneNote: '',
         status: 'pending',
       });
-      showToast('Invoice record saved.');
+      showToast('Invoice saved.');
     } catch {
       setDashboardError('Failed to save invoice.');
     } finally {
@@ -566,7 +566,7 @@ export function AdminPage() {
         name: `New Project ${num}`,
         subdomain: `app${num}`,
         url: 'https://virek.in',
-        category: 'Web Platform',
+        category: 'Website',
         availability: 'Live',
         image: '/images/studio-desk.webp',
         imageAlt: 'Studio software interface preview',
@@ -597,7 +597,7 @@ export function AdminPage() {
                   <Lock className="w-4 h-4 text-ink" />
                 </div>
                 <h1 className="font-display text-2xl font-medium tracking-[-0.02em] text-ink">
-                  {authStatus?.needsSetup ? 'Set Studio Admin Password' : 'Studio Admin Sign-In'}
+                  {authStatus?.needsSetup ? 'Set the admin password' : 'Admin sign-in'}
                 </h1>
                 <p className="text-xs leading-relaxed text-ink-2">
                   {authStatus?.needsSetup
@@ -627,7 +627,7 @@ export function AdminPage() {
                       htmlFor="admin-password"
                       className="block text-xs font-medium text-ink-2"
                     >
-                      {authStatus?.needsSetup ? 'Create Password *' : 'Admin Password *'}
+                      {authStatus?.needsSetup ? 'Create a password *' : 'Admin password *'}
                     </label>
                     <input
                       id="admin-password"
@@ -646,7 +646,7 @@ export function AdminPage() {
                         htmlFor="admin-password-confirm"
                         className="block text-xs font-medium text-ink-2"
                       >
-                        Confirm Password *
+                        Confirm the password *
                       </label>
                       <input
                         id="admin-password-confirm"
@@ -666,18 +666,13 @@ export function AdminPage() {
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-paper bg-ink hover:bg-ink/85 rounded-[4px] cursor-pointer disabled:opacity-60"
                   >
                     {authSubmitting
-                      ? 'Verifying...'
+                      ? 'Checking…'
                       : authStatus?.needsSetup
-                      ? 'Save Password and Open Dashboard'
-                      : 'Sign In to Dashboard'}
+                      ? 'Save password and open the admin'
+                      : 'Sign in'}
                   </button>
                 </form>
               )}
-
-              <div className="pt-4 border-t border-line flex items-center justify-between text-[11px] font-mono text-ink-3">
-                <span>DB: {storageBackend === 'cloudflare-d1' ? 'Cloudflare D1' : 'Server Store (D1 Ready)'}</span>
-                <span>Media: {mediaBackend === 'cloudflare-r2' ? 'Cloudflare R2' : 'Server Uploads'}</span>
-              </div>
             </div>
           </div>
         </section>
@@ -699,12 +694,12 @@ export function AdminPage() {
           {/* Header Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
             <div className="space-y-1">
-              <p className="font-mono text-xs text-ink-3">
-                Studio Control · {storageBackend === 'cloudflare-d1' ? 'Cloudflare D1' : 'Server Store'} ·{' '}
-                {mediaBackend === 'cloudflare-r2' ? 'Cloudflare R2' : 'Local Uploads'}
+              <p className="text-[0.8125rem] text-ink-3">
+                Data in {storageBackend === 'cloudflare-d1' ? 'Cloudflare D1' : 'the server store'}, images in{' '}
+                {mediaBackend === 'cloudflare-r2' ? 'Cloudflare R2' : 'local uploads'}.
               </p>
               <h1 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-ink">
-                Virek Studio Dashboard
+                Virek admin
               </h1>
             </div>
 
@@ -723,7 +718,7 @@ export function AdminPage() {
                 to="/"
                 className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-[4px] border border-line-strong text-ink hover:border-ink"
               >
-                View Live Site
+                Open the site
                 <ExternalLink className="w-3.5 h-3.5" />
               </Link>
 
@@ -733,7 +728,7 @@ export function AdminPage() {
                 className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-[4px] bg-ink text-paper cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
-                Sign Out
+                Sign out
               </button>
             </div>
           </div>
@@ -741,7 +736,7 @@ export function AdminPage() {
           {/* KPI Strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="border border-line bg-raised rounded-[4px] p-4 space-y-1">
-              <p className="text-xs text-ink-3">Contact Briefs</p>
+              <p className="text-xs text-ink-3">Contact briefs</p>
               <p className="font-display text-2xl font-medium tabular-nums text-ink">
                 {submissions.length}{' '}
                 <span className="text-xs font-mono text-ok">
@@ -751,14 +746,14 @@ export function AdminPage() {
             </div>
 
             <div className="border border-line bg-raised rounded-[4px] p-4 space-y-1">
-              <p className="text-xs text-ink-3">Studio Projects</p>
+              <p className="text-xs text-ink-3">Projects</p>
               <p className="font-display text-2xl font-medium tabular-nums text-ink">
                 {projects.length}
               </p>
             </div>
 
             <div className="border border-line bg-raised rounded-[4px] p-4 space-y-1">
-              <p className="text-xs text-ink-3">Invoices Tracked</p>
+              <p className="text-xs text-ink-3">Invoices</p>
               <p className="font-display text-2xl font-medium tabular-nums text-ink">
                 {invoices.length}{' '}
                 <span className="text-xs font-mono text-ink-3">
@@ -800,9 +795,9 @@ export function AdminPage() {
             {(
               [
                 { id: 'inbox', label: `Inbox (${submissions.length})`, icon: Inbox },
-                { id: 'projects', label: `Projects & Images (${projects.length})`, icon: FolderKanban },
-                { id: 'site', label: 'Site & Copy', icon: LayoutTemplate },
-                { id: 'services', label: 'Services & FAQs', icon: Settings2 },
+                { id: 'projects', label: `Projects (${projects.length})`, icon: FolderKanban },
+                { id: 'site', label: 'Site text', icon: LayoutTemplate },
+                { id: 'services', label: 'Services and questions', icon: Settings2 },
                 { id: 'invoices', label: `Invoices (${invoices.length})`, icon: ReceiptText },
               ] as const
             ).map((tab) => {
@@ -868,7 +863,7 @@ export function AdminPage() {
                     className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-[4px] border border-line-strong bg-raised text-ink disabled:opacity-50 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
-                    Export CSV
+                    Export as CSV
                   </button>
                 </div>
               </div>
@@ -957,7 +952,7 @@ export function AdminPage() {
                             htmlFor={`sub-note-${sub.id}`}
                             className="text-[11px] font-medium text-ink-3"
                           >
-                            Internal Studio Note
+                            Private note
                           </label>
                           <input
                             id={`sub-note-${sub.id}`}
@@ -981,7 +976,7 @@ export function AdminPage() {
                           className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-[4px] border border-ink text-ink hover:bg-ink hover:text-paper cursor-pointer"
                         >
                           <Save className="w-3.5 h-3.5" />
-                          Save Note
+                          Save note
                         </button>
                       </div>
                     </article>
@@ -1005,7 +1000,7 @@ export function AdminPage() {
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-[4px] border border-line-strong bg-raised text-ink cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
-                    Add Project
+                    Add project
                   </button>
                   <button
                     type="button"
@@ -1014,7 +1009,7 @@ export function AdminPage() {
                     className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-[4px] bg-ink text-paper cursor-pointer disabled:opacity-60"
                   >
                     <Save className="w-3.5 h-3.5" />
-                    {savingAction === 'projects' ? 'Saving...' : 'Save All Projects'}
+                    {savingAction === 'projects' ? 'Saving…' : 'Save all projects'}
                   </button>
                 </div>
               </div>
@@ -1080,7 +1075,7 @@ export function AdminPage() {
                           htmlFor={`proj-name-${proj.id}`}
                           className="text-xs font-medium text-ink-2"
                         >
-                          Project Name
+                          Project name
                         </label>
                         <input
                           id={`proj-name-${proj.id}`}
@@ -1102,7 +1097,7 @@ export function AdminPage() {
                           htmlFor={`proj-subdomain-${proj.id}`}
                           className="text-xs font-medium text-ink-2"
                         >
-                          Subdomain Label
+                          Subdomain label
                         </label>
                         <input
                           id={`proj-subdomain-${proj.id}`}
@@ -1170,7 +1165,7 @@ export function AdminPage() {
                           htmlFor={`proj-avail-${proj.id}`}
                           className="text-xs font-medium text-ink-2"
                         >
-                          Availability Label
+                          Availability
                         </label>
                         <input
                           id={`proj-avail-${proj.id}`}
@@ -1189,7 +1184,7 @@ export function AdminPage() {
                     </div>
 
                     <AdminImageField
-                      label="Showcase Image"
+                      label="Showcase image"
                       value={proj.image}
                       token={token}
                       onChange={(nextUrl) =>
@@ -1207,7 +1202,7 @@ export function AdminPage() {
                           htmlFor={`proj-alt-${proj.id}`}
                           className="text-xs font-medium text-ink-2"
                         >
-                          Image Alt Text
+                          Image description
                         </label>
                         <input
                           id={`proj-alt-${proj.id}`}
@@ -1229,7 +1224,7 @@ export function AdminPage() {
                           htmlFor={`proj-headline-${proj.id}`}
                           className="text-xs font-medium text-ink-2"
                         >
-                          Card Headline
+                          Card headline
                         </label>
                         <input
                           id={`proj-headline-${proj.id}`}
@@ -1365,7 +1360,7 @@ export function AdminPage() {
                   className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-[4px] bg-ink text-paper cursor-pointer disabled:opacity-60"
                 >
                   <Save className="w-3.5 h-3.5" />
-                  {savingAction === 'site-settings' ? 'Saving...' : 'Save Site & Copy'}
+                  {savingAction === 'site-settings' ? 'Saving…' : 'Save site text'}
                 </button>
               </div>
 
@@ -1373,7 +1368,7 @@ export function AdminPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="space-y-1">
                     <label htmlFor="site-studio-name" className="text-xs font-medium text-ink-2">
-                      Studio Name
+                      Studio name
                     </label>
                     <input
                       id="site-studio-name"
@@ -1387,7 +1382,7 @@ export function AdminPage() {
                   </div>
                   <div className="space-y-1">
                     <label htmlFor="site-email" className="text-xs font-medium text-ink-2">
-                      Contact Email
+                      Contact email
                     </label>
                     <input
                       id="site-email"
@@ -1401,7 +1396,7 @@ export function AdminPage() {
                   </div>
                   <div className="space-y-1">
                     <label htmlFor="site-whatsapp" className="text-xs font-medium text-ink-2">
-                      WhatsApp Number (Optional)
+                      WhatsApp number (optional)
                     </label>
                     <input
                       id="site-whatsapp"
@@ -1419,7 +1414,7 @@ export function AdminPage() {
 
                 <div className="space-y-1">
                   <label htmlFor="site-hero-headline" className="text-xs font-medium text-ink-2">
-                    Hero Headline
+                    Hero headline
                   </label>
                   <input
                     id="site-hero-headline"
@@ -1434,7 +1429,7 @@ export function AdminPage() {
 
                 <div className="space-y-1">
                   <label htmlFor="site-hero-sub" className="text-xs font-medium text-ink-2">
-                    Hero Subheadline
+                    Hero text
                   </label>
                   <textarea
                     id="site-hero-sub"
@@ -1448,20 +1443,20 @@ export function AdminPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-1"><label htmlFor="site-hero-cta" className="text-xs font-medium text-ink-2">Hero Main Button</label><input id="site-hero-cta" value={siteSettings.heroPrimaryCta} onChange={(e) => setSiteSettings({ ...siteSettings, heroPrimaryCta: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
-                  <div className="space-y-1"><label htmlFor="site-hero-secondary-cta" className="text-xs font-medium text-ink-2">Hero Secondary Button</label><input id="site-hero-secondary-cta" value={siteSettings.heroSecondaryCta} onChange={(e) => setSiteSettings({ ...siteSettings, heroSecondaryCta: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
-                  <div className="space-y-1"><label htmlFor="site-nav-cta" className="text-xs font-medium text-ink-2">Navbar Button</label><input id="site-nav-cta" value={siteSettings.navCta} onChange={(e) => setSiteSettings({ ...siteSettings, navCta: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
-                  <div className="space-y-1"><label htmlFor="site-footer-cta" className="text-xs font-medium text-ink-2">Footer Main Headline</label><input id="site-footer-cta" value={siteSettings.footerCtaHeadline} onChange={(e) => setSiteSettings({ ...siteSettings, footerCtaHeadline: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
-                  <div className="space-y-1"><label htmlFor="site-footer-primary" className="text-xs font-medium text-ink-2">Footer Main Button</label><input id="site-footer-primary" value={siteSettings.footerPrimaryCta} onChange={(e) => setSiteSettings({ ...siteSettings, footerPrimaryCta: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
-                  <div className="space-y-1"><label htmlFor="site-work-headline" className="text-xs font-medium text-ink-2">Work Page Headline</label><input id="site-work-headline" value={siteSettings.workHeadline} onChange={(e) => setSiteSettings({ ...siteSettings, workHeadline: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
-                  <div className="space-y-1"><label htmlFor="site-work-intro" className="text-xs font-medium text-ink-2">Work Page Intro</label><textarea id="site-work-intro" rows={2} value={siteSettings.workIntro} onChange={(e) => setSiteSettings({ ...siteSettings, workIntro: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
+                  <div className="space-y-1"><label htmlFor="site-hero-cta" className="text-xs font-medium text-ink-2">Hero main button</label><input id="site-hero-cta" value={siteSettings.heroPrimaryCta} onChange={(e) => setSiteSettings({ ...siteSettings, heroPrimaryCta: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
+                  <div className="space-y-1"><label htmlFor="site-hero-secondary-cta" className="text-xs font-medium text-ink-2">Hero second button</label><input id="site-hero-secondary-cta" value={siteSettings.heroSecondaryCta} onChange={(e) => setSiteSettings({ ...siteSettings, heroSecondaryCta: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
+                  <div className="space-y-1"><label htmlFor="site-nav-cta" className="text-xs font-medium text-ink-2">Navigation bar button</label><input id="site-nav-cta" value={siteSettings.navCta} onChange={(e) => setSiteSettings({ ...siteSettings, navCta: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
+                  <div className="space-y-1"><label htmlFor="site-footer-cta" className="text-xs font-medium text-ink-2">Footer headline</label><input id="site-footer-cta" value={siteSettings.footerCtaHeadline} onChange={(e) => setSiteSettings({ ...siteSettings, footerCtaHeadline: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
+                  <div className="space-y-1"><label htmlFor="site-footer-primary" className="text-xs font-medium text-ink-2">Footer button</label><input id="site-footer-primary" value={siteSettings.footerPrimaryCta} onChange={(e) => setSiteSettings({ ...siteSettings, footerPrimaryCta: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
+                  <div className="space-y-1"><label htmlFor="site-work-headline" className="text-xs font-medium text-ink-2">Work page headline</label><input id="site-work-headline" value={siteSettings.workHeadline} onChange={(e) => setSiteSettings({ ...siteSettings, workHeadline: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
+                  <div className="space-y-1"><label htmlFor="site-work-intro" className="text-xs font-medium text-ink-2">Work page introduction</label><textarea id="site-work-intro" rows={2} value={siteSettings.workIntro} onChange={(e) => setSiteSettings({ ...siteSettings, workIntro: e.target.value })} className="w-full px-3 py-2 text-xs rounded-[4px] border border-line-strong bg-paper text-ink" /></div>
                 </div>
 
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <label htmlFor="site-location" className="text-xs font-medium text-ink-2">
-                      Footer Location Note
+                      Location
                     </label>
                     <input
                       id="site-location"
@@ -1478,7 +1473,7 @@ export function AdminPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <label htmlFor="site-about-headline" className="text-xs font-medium text-ink-2">
-                      About Page Headline
+                      About page headline
                     </label>
                     <input
                       id="site-about-headline"
@@ -1492,7 +1487,7 @@ export function AdminPage() {
                   </div>
                   <div className="space-y-1">
                     <label htmlFor="site-response-sla" className="text-xs font-medium text-ink-2">
-                      Response Time Note
+                      Reply time
                     </label>
                     <input
                       id="site-response-sla"
@@ -1509,7 +1504,7 @@ export function AdminPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <label htmlFor="site-about-intro" className="text-xs font-medium text-ink-2">
-                      About Page Intro
+                      About page introduction
                     </label>
                     <textarea
                       id="site-about-intro"
@@ -1540,14 +1535,14 @@ export function AdminPage() {
                   className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-[4px] bg-ink text-paper cursor-pointer disabled:opacity-60"
                 >
                   <Save className="w-3.5 h-3.5" />
-                  {savingAction === 'services-content' ? 'Saving...' : 'Save Content Changes'}
+                  {savingAction === 'services-content' ? 'Saving…' : 'Save content changes'}
                 </button>
               </div>
 
               {/* Capabilities */}
               <div className="space-y-4">
                 <h2 className="font-display text-lg font-medium text-ink">
-                  Core Services
+                  Services
                 </h2>
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                   {capabilities.map((cap) => (
@@ -1620,7 +1615,7 @@ export function AdminPage() {
               {/* Process Steps */}
               <div className="space-y-4">
                 <h2 className="font-display text-lg font-medium text-ink">
-                  Delivery Process Steps
+                  Process steps
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {processSteps.map((step) => (
@@ -1690,7 +1685,7 @@ export function AdminPage() {
               {/* Studio Principles */}
               <div className="space-y-4">
                 <h2 className="font-display text-lg font-medium text-ink">
-                  Studio Principles
+                  Principles
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {studioPrinciples.map((item) => (
@@ -1736,7 +1731,7 @@ export function AdminPage() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-3">
                   <h2 className="font-display text-lg font-medium text-ink">
-                    FAQ Entries
+                    Questions and answers
                   </h2>
                   <button
                     type="button"
@@ -1753,7 +1748,7 @@ export function AdminPage() {
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-[4px] border border-line-strong bg-raised text-ink cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
-                    Add FAQ
+                    Add a question
                   </button>
                 </div>
 
@@ -1818,13 +1813,13 @@ export function AdminPage() {
                 className="lg:col-span-5 border border-line bg-raised rounded-[4px] p-5 sm:p-6 space-y-4"
               >
                 <h2 className="font-display text-lg font-medium text-ink">
-                  {invoiceForm.id ? 'Update Invoice' : 'Log Client Invoice'}
+                  {invoiceForm.id ? 'Update invoice' : 'New invoice'}
                 </h2>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
                     <label htmlFor="inv-code" className="text-xs font-medium text-ink-2">
-                      Invoice Code *
+                      Invoice code *
                     </label>
                     <input
                       id="inv-code"
@@ -1909,7 +1904,7 @@ export function AdminPage() {
 
                 <div className="space-y-1">
                   <label htmlFor="inv-client-name" className="text-xs font-medium text-ink-2">
-                    Client Name *
+                    Client name *
                   </label>
                   <input
                     id="inv-client-name"
@@ -1941,7 +1936,7 @@ export function AdminPage() {
 
                 <div className="space-y-1">
                   <label htmlFor="inv-milestone" className="text-xs font-medium text-ink-2">
-                    Milestone Note
+                    Milestone note
                   </label>
                   <input
                     id="inv-milestone"
@@ -1962,7 +1957,7 @@ export function AdminPage() {
                     className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-medium rounded-[4px] bg-ink text-paper cursor-pointer"
                   >
                     <Save className="w-3.5 h-3.5" />
-                    Save Invoice
+                    Save invoice
                   </button>
                   {invoiceForm.id && (
                     <button
@@ -2054,7 +2049,7 @@ export function AdminPage() {
                             ) : (
                               <>
                                 <Copy className="w-3 h-3" />
-                                Copy Pay Link
+                                Copy pay link
                               </>
                             )}
                           </button>
