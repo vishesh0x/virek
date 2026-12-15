@@ -43,10 +43,27 @@ const WorkPage = lazyPage(() => import('./pages/WorkPage').then((module) => ({ d
 const ProjectPage = lazyPage(() => import('./pages/ProjectPage').then((module) => ({ default: module.ProjectPage })));
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const id = hash ? decodeURIComponent(hash.slice(1)) : '';
+    if (!id) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    // Pages load on demand, so wait a moment for the section to exist, then go to it.
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      const el = document.getElementById(id);
+      tries += 1;
+      if (el) {
+        window.clearInterval(timer);
+        el.scrollIntoView();
+      } else if (tries > 30) {
+        window.clearInterval(timer);
+      }
+    }, 50);
+    return () => window.clearInterval(timer);
+  }, [pathname, hash]);
   return null;
 }
 
