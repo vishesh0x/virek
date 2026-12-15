@@ -130,7 +130,7 @@ export function ScreenshotSlider({
     <div className={className} role="region" aria-roledescription="carousel" aria-label={label}>
       <div className={bleed ? 'shell' : ''}>
         <div className="flex items-center justify-between gap-4">
-          <p className="font-mono text-xs tabular-nums text-ink-3" aria-live="polite">
+          <p className="font-mono text-xs tabular-nums text-ink-2" aria-live="polite">
             <span className="text-ink">{String(active + 1).padStart(pad, '0')}</span>
             <span aria-hidden="true"> / </span>
             <span className="sr-only"> of </span>
