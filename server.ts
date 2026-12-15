@@ -98,9 +98,9 @@ export async function createExpressApp(options: { serveAssets?: boolean; useLoca
   });
 
   app.get('/favicon.ico', (_req: Request, res: Response) => {
-    const faviconPath = path.resolve(__dirname, IS_PRODUCTION ? 'dist/favicon.svg' : 'public/favicon.svg');
+    const faviconPath = path.resolve(__dirname, IS_PRODUCTION ? 'dist/favicon.ico' : 'public/favicon.ico');
     if (fs.existsSync(faviconPath)) {
-      res.setHeader('Content-Type', 'image/svg+xml');
+      res.setHeader('Content-Type', 'image/x-icon');
       res.setHeader('Cache-Control', 'public, max-age=86400');
       return res.sendFile(faviconPath);
     }
