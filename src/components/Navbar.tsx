@@ -103,18 +103,14 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
       </a>
 
       <header
-        className={`fixed inset-x-0 top-0 z-50 pt-3 transition-[transform,opacity] duration-500 ease-[var(--ease-out-quint)] ${
-          hidden && !menuOpen ? '-translate-y-full opacity-0' : 'translate-y-0 opacity-100'
+        className={`fixed inset-x-0 top-0 z-50 border-b bg-paper transition-[transform,border-color] duration-500 ease-[var(--ease-out-quint)] ${
+          scrolled || menuOpen ? 'border-line' : 'border-transparent'
+        } ${
+          hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0'
         }`}
       >
         <div className="shell">
-          <div
-            className={`relative flex h-14 items-center justify-between gap-4 rounded-full border pl-4 pr-2 transition-[background-color,border-color,box-shadow] duration-300 ${
-              scrolled || menuOpen
-                ? 'border-line bg-paper/80 shadow-[0_8px_30px_-12px_rgb(var(--shadow-color)/0.18)] backdrop-blur-xl'
-                : 'border-transparent'
-            }`}
-          >
+          <div className="relative flex h-16 items-center justify-between gap-4">
             <Link to="/" aria-label="Virek home" className="relative z-10 rounded-full">
               <VirekLogo size={26} wordmark={siteSettings.studioName || 'Virek'} />
             </Link>
@@ -265,7 +261,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </div>
       </div>
 
-      <div aria-hidden="true" className="h-20" />
+      <div aria-hidden="true" className="h-16" />
     </>
   );
 }
