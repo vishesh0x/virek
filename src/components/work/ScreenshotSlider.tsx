@@ -188,8 +188,8 @@ export function ScreenshotSlider({
       <div className={bleed ? 'shell' : ''}>
         <div className="mt-4 h-px w-full bg-line" aria-hidden="true">
           <div
-            className="h-px bg-ink transition-[width] duration-200"
-            style={{ width: `${Math.max(8, progress * 100)}%` }}
+            className="h-px w-full origin-left bg-ink transition-transform duration-200"
+            style={{ transform: `scaleX(${Math.max(0.08, progress)})` }}
           />
         </div>
       </div>
@@ -266,17 +266,20 @@ function Lightbox({
         if (e.key === 'ArrowRight') move(1);
         if (e.key === 'ArrowLeft') move(-1);
       }}
-      className="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-[rgb(10_10_8/0.82)] backdrop:backdrop-blur-sm"
+      className="fixed inset-0 m-0 h-[100dvh] max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-[rgb(var(--scrim)/0.86)] backdrop:backdrop-blur-sm"
     >
-      <div className="flex h-[100dvh] w-[100vw] flex-col items-center justify-center gap-4 p-4 sm:p-8">
-        <div className="flex w-full max-w-[min(28rem,90vw)] items-center justify-between text-white">
-          <p className="font-mono text-xs tabular-nums text-white/70">
-            {index + 1} / {slides.length} · {slide.title}
+      <div className="flex h-full w-full flex-col items-center justify-center gap-4 p-4 sm:p-8">
+        <div className="flex w-full max-w-[min(28rem,90vw)] items-center justify-between gap-4 text-on-scrim">
+          <p className="min-w-0 text-sm text-on-scrim/80">
+            <span className="font-mono text-xs tabular-nums">
+              {index + 1} / {slides.length}
+            </span>
+            <span className="ml-3">{slide.title}</span>
           </p>
           <button
             type="button"
             onClick={() => ref.current?.close()}
-            className="grid h-10 w-10 place-items-center rounded-full bg-white/10 hover:bg-white/20"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-on-scrim/10 transition-colors hover:bg-on-scrim/20"
             aria-label="Close"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -291,7 +294,7 @@ function Lightbox({
           <button
             type="button"
             onClick={() => move(-1)}
-            className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
+            className="grid h-11 w-11 place-items-center rounded-full bg-on-scrim/10 text-on-scrim transition-colors hover:bg-on-scrim/20"
             aria-label="Previous screenshot"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -299,7 +302,7 @@ function Lightbox({
           <button
             type="button"
             onClick={() => move(1)}
-            className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
+            className="grid h-11 w-11 place-items-center rounded-full bg-on-scrim/10 text-on-scrim transition-colors hover:bg-on-scrim/20"
             aria-label="Next screenshot"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

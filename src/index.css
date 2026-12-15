@@ -46,6 +46,9 @@
    Dark: ink 16.2:1 · ink-2 7.8:1 · ink-3 5.4:1 · accent 8.3:1
 ---------------------------------------------------------------- */
 :root {
+  /* The photo viewer is dark in both themes. */
+  --scrim: 10 10 8;
+  --on-scrim: #f6f4ee;
   --paper: #f2f0ea;
   --raised: #fbfaf6;
   --sunken: #e8e5dd;
@@ -88,6 +91,7 @@ html.dark {
   --font-sans: "Funnel Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  --color-on-scrim: var(--on-scrim);
   --color-paper: var(--paper);
   --color-raised: var(--raised);
   --color-sunken: var(--sunken);
