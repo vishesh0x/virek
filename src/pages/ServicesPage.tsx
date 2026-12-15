@@ -22,7 +22,7 @@ export function ServicesPage() {
           ]),
           {
             '@type': 'ItemList',
-            name: 'Virek Engineering Services',
+            name: 'Virek Studio services',
             itemListElement: content.capabilities.map((cap, idx) => ({
               '@type': 'Service',
               position: idx + 1,
