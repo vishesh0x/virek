@@ -4,13 +4,7 @@ import { resolveWorkImage } from '../../data/virekData';
 import { toSafeDisplayImageUrl } from '../../utils/securityValidation';
 import { ButtonLink } from '../ui/Button';
 import { Emphasis } from '../ui/SectionHeading';
-import { BrowserFrame, PhoneFrame, hostOf } from '../work/DeviceFrames';
-
-const FACTS = [
-  { value: '2', label: 'Android apps live' },
-  { value: '0', label: 'Internet permissions in them' },
-  { value: '100%', label: 'Of the code handed to you' },
-];
+import { BrowserFrame, hostOf } from '../work/DeviceFrames';
 
 export function Hero() {
   const { content } = useStudioData();
@@ -21,136 +15,87 @@ export function Hero() {
   const wanderhost = byId('wanderhost');
   const webShot = toSafeDisplayImageUrl(resolveWorkImage(wanderhost?.image));
 
+  const apps = [voffice, gitaverse].filter(Boolean) as NonNullable<typeof voffice>[];
+
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden pb-20 pt-10 sm:pt-16 lg:pb-28">
+    <section aria-labelledby="hero-title" className="pb-20 pt-12 sm:pt-20 lg:pb-28">
       <div className="shell">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2" data-reveal data-revealed="true">
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-raised px-3 py-1">
-            <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-            <span className="eyebrow text-ink-2">{s.heroEyebrow}</span>
-          </span>
-          <span className="eyebrow hidden sm:inline">{s.locationNote}</span>
+        <div className="grid grid-cols-12 gap-x-6 gap-y-8">
+          <h1 id="hero-title" className="display-xl balance-text col-span-12 max-w-[15ch] text-ink lg:col-span-9">
+            <Emphasis text={s.heroHeadline} />
+          </h1>
+          <div className="col-span-12 flex flex-col gap-8 lg:col-span-6">
+            <p className="lede pretty-text max-w-[36rem]">{s.heroSubheadline}</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <ButtonLink to="/contact" size="lg">
+                {s.heroPrimaryCta || 'Start a project'}
+              </ButtonLink>
+              <ButtonLink to="/work" size="lg" variant="ghost" arrow={false}>
+                {s.heroSecondaryCta || 'See our work'}
+              </ButtonLink>
+            </div>
+          </div>
+          <p className="col-span-12 self-end font-mono text-xs leading-relaxed text-ink-3 lg:col-span-4 lg:col-start-9 lg:text-right">
+            {s.locationNote}
+          </p>
         </div>
 
-        <h1
-          id="hero-title"
-          className="display-xl balance-text mt-8 max-w-[16ch] text-ink sm:mt-10"
-        >
-          <Emphasis text={s.heroHeadline} />
-        </h1>
-
-        <div className="mt-12 grid grid-cols-12 gap-x-6 gap-y-14 lg:mt-16">
-          <div className="col-span-12 flex flex-col justify-between gap-10 lg:col-span-5">
-            <div className="space-y-8">
-              <p className="lede pretty-text max-w-[34rem]">{s.heroSubheadline}</p>
-              <div className="flex flex-wrap gap-3">
-                <ButtonLink to="/contact" size="lg">
-                  {s.heroPrimaryCta || 'Start a project'}
-                </ButtonLink>
-                <ButtonLink to="/work" size="lg" variant="ghost" arrow={false}>
-                  {s.heroSecondaryCta || 'See our work'}
-                </ButtonLink>
+        {/* Real work: one web build and the Play Store pages of two Android apps */}
+        <div className="mt-14 grid grid-cols-12 items-end gap-3 sm:mt-20 sm:gap-4">
+          <Link
+            to={wanderhost ? `/work/${wanderhost.id}` : '/work'}
+            className="group col-span-12 block md:col-span-8"
+            aria-label={wanderhost ? `${wanderhost.name} case study` : 'Our work'}
+          >
+            <BrowserFrame host={wanderhost ? hostOf(wanderhost.url) : 'virek.in'}>
+              <div className="aspect-[16/10] bg-sunken">
+                {webShot && (
+                  <img
+                    src={webShot}
+                    alt={wanderhost?.imageAlt ?? ''}
+                    width={1366}
+                    height={854}
+                    fetchPriority="high"
+                    className="h-full w-full object-cover object-top"
+                  />
+                )}
               </div>
-            </div>
+            </BrowserFrame>
+            {wanderhost && (
+              <span className="mt-3 flex justify-between gap-4 text-sm">
+                <span className="text-ink group-hover:text-accent">{wanderhost.name}</span>
+                <span className="text-ink-3">{wanderhost.category}</span>
+              </span>
+            )}
+          </Link>
 
-            <dl className="grid grid-cols-3 border-t border-line">
-              {FACTS.map((fact, i) => (
-                <div key={fact.label} className={`pt-4 ${i > 0 ? 'border-l border-line pl-4' : 'pr-4'}`}>
-                  <dt className="sr-only">{fact.label}</dt>
-                  <dd className="font-display text-[2.25rem] leading-none tracking-[-0.03em] text-ink">
-                    {fact.value}
-                  </dd>
-                  <dd className="mt-2 text-[0.8125rem] leading-snug text-ink-3">{fact.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          {/* Real product preview: one web build and two Android apps */}
-          <div className="relative col-span-12 lg:col-span-7">
-            <div className="blueprint absolute -inset-x-6 -inset-y-8 rounded-[2rem] opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_78%)]" aria-hidden="true" />
-            <div className="relative pb-10 pr-[18%] sm:pr-[22%]">
-              <Link
-                to={wanderhost ? `/work/${wanderhost.id}` : '/work'}
-                className="block transition-transform duration-700 ease-[var(--ease-out-quint)] hover:-translate-y-1"
-                aria-label={wanderhost ? `${wanderhost.name} case study` : 'Our work'}
-              >
-                <BrowserFrame host={wanderhost ? hostOf(wanderhost.url) : 'virek.in'}>
-                  <div className="aspect-[16/10] bg-sunken">
-                    {webShot && (
+          <div className="col-span-12 grid grid-cols-2 gap-3 sm:gap-4 md:col-span-4">
+            {apps.map((app, i) => {
+              const shot = toSafeDisplayImageUrl(resolveWorkImage(app.image));
+              return (
+                <Link key={app.id} to={`/work/${app.id}`} className="group block" aria-label={`${app.name} case study`}>
+                  <span className="block aspect-[9/16] overflow-hidden rounded-[1.1rem] border border-line bg-sunken">
+                    {shot && (
                       <img
-                        src={webShot}
-                        alt={wanderhost?.imageAlt ?? ''}
-                        width={1366}
-                        height={768}
-                        fetchPriority="high"
-                        className="h-full w-full object-cover object-top"
+                        src={shot}
+                        alt={app.imageAlt}
+                        width={720}
+                        height={1280}
+                        fetchPriority={i === 0 ? 'high' : undefined}
+                        className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:scale-[1.02]"
                       />
                     )}
-                  </div>
-                </BrowserFrame>
-              </Link>
-
-              {voffice && (
-                <Link
-                  to={`/work/${voffice.id}`}
-                  aria-label={`${voffice.name} case study`}
-                  className="absolute bottom-0 right-[9%] w-[24%] min-w-[96px] rotate-[3deg] transition-transform duration-700 ease-[var(--ease-out-quint)] hover:rotate-0 hover:-translate-y-2"
-                >
-                  <PhoneFrame src={voffice.image} alt={voffice.imageAlt} priority />
+                  </span>
+                  <span className="mt-3 flex justify-between gap-2 text-sm">
+                    <span className="text-ink group-hover:text-accent">{app.name}</span>
+                    <span className="text-ink-3">Android</span>
+                  </span>
                 </Link>
-              )}
-              {gitaverse && (
-                <Link
-                  to={`/work/${gitaverse.id}`}
-                  aria-label={`${gitaverse.name} case study`}
-                  className="absolute -bottom-6 right-0 w-[21%] min-w-[84px] translate-x-[8%] -rotate-[4deg] transition-transform duration-700 ease-[var(--ease-out-quint)] hover:rotate-0 hover:-translate-y-2"
-                >
-                  <PhoneFrame src={gitaverse.image} alt={gitaverse.imageAlt} />
-                </Link>
-              )}
-
-              <span className="absolute -left-2 top-[62%] hidden items-center gap-2 rounded-full border border-line bg-raised/90 px-3 py-1.5 shadow-sm backdrop-blur sm:inline-flex">
-                <span className="h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true" />
-                <span className="font-mono text-[0.6875rem] text-ink-2">Shipped and running today</span>
-              </span>
-            </div>
+              );
+            })}
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-const MARQUEE_ITEMS = [
-  'Company websites',
-  'Android apps',
-  'Booking portals',
-  'GST billing',
-  'Stock dashboards',
-  'WhatsApp alerts',
-  'Payment links',
-  'Admin panels',
-  'Product launch sites',
-  'Internal tools',
-];
-
-export function CapabilityMarquee() {
-  const items = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
-  return (
-    <div className="marquee overflow-hidden border-y border-line py-5" aria-label="What we build">
-      <ul className="marquee-track flex w-max items-center gap-10 [--marquee-duration:55s]">
-        {items.map((item, i) => (
-          <li
-            key={`${item}-${i}`}
-            aria-hidden={i >= MARQUEE_ITEMS.length}
-            className="flex items-center gap-10 font-display text-[1.75rem] italic leading-none tracking-[-0.02em] text-ink-2"
-          >
-            {item}
-            <span className="h-1.5 w-1.5 rotate-45 bg-accent" aria-hidden="true" />
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }
