@@ -20,7 +20,7 @@ export function PageIntro({
       <div className="shell">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2">
           <Link to="/" className="meta-label hover:text-ink">
-            Virek
+            Home
           </Link>
           <span className="meta-label" aria-hidden="true">
             /
@@ -30,11 +30,11 @@ export function PageIntro({
           </span>
         </nav>
         <div className="mt-8 grid grid-cols-12 gap-x-6 gap-y-8 sm:mt-10">
-          <h1 className="display-lg balance-text col-span-12 max-w-[20ch] text-ink lg:col-span-9">
+          <h1 className="display-lg balance-text col-span-12 max-w-[20ch] text-ink lg:col-span-8">
             <Emphasis text={title} />
           </h1>
           {(intro || children) && (
-            <div className="col-span-12 flex flex-col gap-6 lg:col-span-5 lg:col-start-8">
+            <div className="col-span-12 flex flex-col justify-end gap-6 lg:col-span-4 lg:col-start-9">
               {intro && <p className="lede pretty-text">{intro}</p>}
               {children}
             </div>
