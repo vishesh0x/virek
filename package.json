@@ -10,6 +10,7 @@
     "start": "tsx server-node.ts",
     "preview": "cf dev",
     "deploy": "cf deploy",
+    "deploy:sync": "cf deploy --force",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
   },
