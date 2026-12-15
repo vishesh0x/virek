@@ -1,4 +1,5 @@
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
+import { ROUTE_META } from '../data/routeMeta';
 import { PageIntro, PageNext } from '../components/ui/PageIntro';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { ProjectFeatureList, WebsiteGrid } from '../components/work/WorkShowcase';
@@ -12,8 +13,8 @@ export function WorkPage() {
   return (
     <>
       <SeoHead
-        title="Work: Android apps, websites and web builds | Virek"
-        description="Voffice, an offline office suite for Android; GitaVerse, an offline Bhagavad Gita reader; the websites that launch them; and the WanderHost stays demo."
+        title={ROUTE_META['/work'].title}
+        description={ROUTE_META['/work'].description}
         canonicalPath="/work"
         schema={[
           buildBreadcrumbSchema([

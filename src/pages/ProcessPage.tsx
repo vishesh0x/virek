@@ -1,5 +1,6 @@
 import { ProcessSection } from '../components/ProcessSection';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
+import { ROUTE_META } from '../data/routeMeta';
 import { useStudioData } from '../context/StudioDataContext';
 import { EngagementSection } from '../components/EngagementSection';
 import { PageIntro, PageNext } from '../components/ui/PageIntro';
@@ -10,8 +11,8 @@ export function ProcessPage() {
   return (
     <>
       <SeoHead
-        title="Build Process: Scope to Code Handover | Virek"
-        description="See how Virek takes websites, Android apps, and internal business systems from initial technical scope to full source code handover."
+        title={ROUTE_META['/process'].title}
+        description={ROUTE_META['/process'].description}
         canonicalPath="/process"
         schema={[
           buildBreadcrumbSchema([

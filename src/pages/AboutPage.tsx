@@ -1,4 +1,5 @@
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
+import { ROUTE_META } from '../data/routeMeta';
 import { PageIntro, PageNext } from '../components/ui/PageIntro';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { useStudioData } from '../context/StudioDataContext';
@@ -17,8 +18,8 @@ export function AboutPage() {
   return (
     <>
       <SeoHead
-        title="About Virek: an independent software studio from India"
-        description="Virek is an independent studio from Indore, India that builds fast websites, offline-first Android apps and business systems, and hands over the full source code."
+        title={ROUTE_META['/about'].title}
+        description={ROUTE_META['/about'].description}
         canonicalPath="/about"
         schema={buildBreadcrumbSchema([
           { name: 'Home', path: '/' },

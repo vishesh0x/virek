@@ -5,6 +5,7 @@ import { EngagementSection } from '../components/EngagementSection';
 import { FaqSection } from '../components/FaqSection';
 import { ProcessSection } from '../components/ProcessSection';
 import { SeoHead } from '../components/SeoHead';
+import { ROUTE_META } from '../data/routeMeta';
 import { Hero } from '../components/home/Hero';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { ProjectFeatureList, WebsiteGrid } from '../components/work/WorkShowcase';
@@ -16,8 +17,8 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="Virek | Websites, Android apps and business systems you own"
-        description="Virek is an independent studio from India. We design and build fast websites, Android and web apps, and internal business systems, and hand over the full source code."
+        title={ROUTE_META['/'].title}
+        description={ROUTE_META['/'].description}
         canonicalPath="/"
         schema={[
           {

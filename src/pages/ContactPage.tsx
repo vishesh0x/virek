@@ -3,6 +3,7 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { AlertCircle, ArrowUpRight, Check, CheckCircle2, Copy, RefreshCw } from 'lucide-react';
 import { Emphasis } from '../components/ui/SectionHeading';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
+import { ROUTE_META } from '../data/routeMeta';
 import { useStudioData } from '../context/StudioDataContext';
 import {
   buildMailtoInquiryUrl,
@@ -132,8 +133,8 @@ export function ContactPage() {
   return (
     <>
       <SeoHead
-        title="Start a project | Virek"
-        description="Send a project brief to Virek for fast websites, Android apps, or custom business systems. Email hello@virek.in or connect on WhatsApp."
+        title={ROUTE_META['/contact'].title}
+        description={ROUTE_META['/contact'].description}
         canonicalPath="/contact"
         schema={[
           buildBreadcrumbSchema([

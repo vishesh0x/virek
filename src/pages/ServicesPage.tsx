@@ -2,6 +2,7 @@ import { CapabilitiesSection } from '../components/CapabilitiesSection';
 import { EngagementSection } from '../components/EngagementSection';
 import { FaqSection } from '../components/FaqSection';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
+import { ROUTE_META } from '../data/routeMeta';
 import { useStudioData } from '../context/StudioDataContext';
 import { PageIntro, PageNext } from '../components/ui/PageIntro';
 
@@ -11,8 +12,8 @@ export function ServicesPage() {
   return (
     <>
       <SeoHead
-        title="Services: websites, Android apps and business systems | Virek"
-        description="Virek engineers fast websites, native Android utilities, and custom internal business systems on a milestone quote model."
+        title={ROUTE_META['/services'].title}
+        description={ROUTE_META['/services'].description}
         canonicalPath="/services"
         schema={[
           buildBreadcrumbSchema([

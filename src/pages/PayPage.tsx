@@ -11,6 +11,7 @@ import {
   Search,
 } from 'lucide-react';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
+import { ROUTE_META } from '../data/routeMeta';
 import type { PublicInvoiceSummary } from '../types/studio';
 import {
   formatCurrencyAmount,
@@ -337,8 +338,8 @@ export function PayPage() {
   return (
     <>
       <SeoHead
-        title="Client Billing & Invoice Lookup | Virek"
-        description="Look up an agreed Virek project invoice link to review milestone details and complete payment."
+        title={ROUTE_META['/pay'].title}
+        description={ROUTE_META['/pay'].description}
         canonicalPath="/pay"
         noindex
         schema={buildBreadcrumbSchema([

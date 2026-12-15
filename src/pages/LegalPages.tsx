@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
+import { ROUTE_META } from '../data/routeMeta';
 
 interface LegalSection {
   heading: string;
@@ -85,8 +86,8 @@ export function PrivacyPage() {
   return (
     <LegalDocument
       title="Privacy Policy"
-      seoTitle="Privacy Policy | Virek"
-      seoDescription="How Virek handles project inquiry inputs, browser preferences, and online invoice payments."
+      seoTitle={ROUTE_META['/privacy'].title}
+      seoDescription={ROUTE_META['/privacy'].description}
       canonicalPath="/privacy"
       breadcrumbLabel="Privacy Policy"
       updatedDate="December 14, 2026"
@@ -126,8 +127,8 @@ export function TermsPage() {
   return (
     <LegalDocument
       title="Terms of Service"
-      seoTitle="Terms of Service | Virek"
-      seoDescription="Project scope, custom milestone quotes, code ownership, and billing terms for Virek software engineering services."
+      seoTitle={ROUTE_META['/terms'].title}
+      seoDescription={ROUTE_META['/terms'].description}
       canonicalPath="/terms"
       breadcrumbLabel="Terms of Service"
       updatedDate="December 14, 2026"
@@ -166,8 +167,8 @@ export function RefundPolicyPage() {
   return (
     <LegalDocument
       title="Cancellation and Refund Policy"
-      seoTitle="Cancellation and Refund Policy | Virek"
-      seoDescription="Cancellation, milestone dispute resolution, and duplicate payment refund rules for Virek."
+      seoTitle={ROUTE_META['/refund-policy'].title}
+      seoDescription={ROUTE_META['/refund-policy'].description}
       canonicalPath="/refund-policy"
       breadcrumbLabel="Refund Policy"
       updatedDate="December 14, 2026"
