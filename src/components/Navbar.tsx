@@ -5,6 +5,8 @@ import { VirekLogo } from './VirekLogo';
 import { ButtonLink } from './ui/Button';
 import { useStudioData } from '../context/StudioDataContext';
 import { buildWhatsAppInquiryUrl } from '../utils/businessLogic';
+import { resolveWorkImage } from '../data/virekData';
+import { toSafeDisplayImageUrl } from '../utils/securityValidation';
 
 const NAV_LINKS = [
   { label: 'Work', to: '/work' },
@@ -138,9 +140,9 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                               className="group/card flex flex-col gap-2 rounded-[1.25rem] p-2 transition-colors hover:bg-sunken"
                             >
                               <span className="block aspect-[4/3] overflow-hidden rounded-xl bg-sunken">
-                                {p.image && (
+                                {toSafeDisplayImageUrl(resolveWorkImage(p.image)) && (
                                   <img
-                                    src={p.image}
+                                    src={toSafeDisplayImageUrl(resolveWorkImage(p.image))}
                                     alt=""
                                     loading="lazy"
                                     className="h-full w-full object-cover object-top transition-transform duration-700 ease-[var(--ease-out-quint)] group-hover/card:scale-[1.04]"
