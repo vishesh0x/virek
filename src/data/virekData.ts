@@ -94,41 +94,41 @@ export const CLINIC_SLOTS = [
 export const CAPABILITIES: CapabilityItem[] = [
   {
     index: '01',
-    title: 'Fast Websites',
-    outcome: 'Pages load in under one second and convert visitors into leads.',
+    title: 'Websites',
+    outcome: 'A site that loads fast on a phone and says clearly what you do.',
     description:
-      'We build custom websites and product pages with clean HTML, structured data, and technical SEO. Pages rank well in search and answer engines on mobile networks.',
+      'Company sites, product pages and landing pages. We write clean HTML with structured data, so search engines can read every page.',
     deliverables: [
-      'Custom responsive pages with clear, direct copy',
-      'Fast page load and technical search optimization',
-      'Validated inquiry forms and direct WhatsApp links',
-      'Global edge hosting and clean URL structure',
+      'A design made for your content, not a template',
+      'Fast loading on mobile networks',
+      'Contact forms that reach your inbox',
+      'Hosting on Cloudflare with clean URLs',
     ],
   },
   {
     index: '02',
-    title: 'Web and Mobile Apps',
-    outcome: 'Android apps and web platforms that run reliably every day.',
+    title: 'Android and web apps',
+    outcome: 'Apps that people can use every day without trouble.',
     description:
-      'We build focused Android utilities like Voffice and GitaVerse. We also build full-stack web applications like our WanderHost demo with clean databases and server APIs.',
+      'Android apps like Voffice and GitaVerse, and web apps like the WanderHost demo, with a database and an API behind them.',
     deliverables: [
-      'Native Android apps ready for Google Play',
-      'Booking portals and customer accounts',
-      'Local phone storage and offline-ready tools',
-      'Clean interfaces for phones and desktops',
+      'Android apps ready for Google Play',
+      'Customer accounts and booking flows',
+      'Offline storage on the phone',
+      'Layouts for phones and desktops',
     ],
   },
   {
     index: '03',
-    title: 'Business Systems and Automation',
-    outcome: 'Replace manual spreadsheets with one reliable operations tool.',
+    title: 'Business systems',
+    outcome: 'One tool in place of the spreadsheets your team sends around.',
     description:
-      'We build custom CRMs, GST billing panels, stock trackers, payment portals, and WhatsApp alerts. Your team runs daily work from one owned system.',
+      'CRMs, GST billing, stock tracking, payment links and WhatsApp alerts, built around how your team works now.',
     deliverables: [
-      'Custom stock, GST billing, and CRM panels',
-      'Online invoice links and milestone payment workflows',
-      'Automated WhatsApp alerts and staff roles',
-      'Full source code ownership with zero seat fees',
+      'Stock, GST billing and CRM screens',
+      'Invoice links and milestone payments',
+      'WhatsApp alerts and staff roles',
+      'The full source code, with no fee per user',
     ],
   },
 ];
@@ -139,18 +139,18 @@ export const SHIPPED_PRODUCTS: ShippedProduct[] = [
     name: 'Voffice',
     subdomain: 'voffice.virek.in',
     url: 'https://voffice.virek.in',
-    category: 'Android App · Offline Office Suite',
+    category: 'Android app · Offline office suite',
     availability: 'Android 10+ · v2.3.0 · Google Play',
     image: '/images/work/voffice-01.webp',
-    imageAlt: 'Voffice home screen on Android showing search, scanner, PDF tools, and local files',
-    headline: 'Your whole office works offline with zero internet permission.',
+    imageAlt: 'Voffice home screen on Android with search, scanner, PDF tools and local files',
+    headline: 'Word, Excel, PowerPoint and PDF files on Android, fully offline.',
     summary:
-      'Open, edit, and create Word, Excel, PowerPoint, and PDF files on Android using Kotlin, Jetpack Compose, and a Rust core. Scan paper into searchable PDFs, run mail merge, and work with no ads, no account, and no internet permission.',
+      'Open, edit and create documents, spreadsheets, slides and PDFs on an Android phone. Scan paper into searchable PDFs and run mail merge. The app has no ads, needs no account and does not ask for internet permission.',
     highlights: [
-      'Four editors: Documents (.docx/.odt + mail merge), Sheets (Rust engine, 80+ functions), Slides, and PDF',
-      'Full PDF tools: merge, split, redact, sign, watermark, reflow reading view, compare, and convert',
-      'On-device scanner: book spine split, A4 ID copies, whiteboard filter, and 5-script ML Kit OCR',
-      'Apache-2.0 stack on phones, tablets, foldables, and Chromebooks with zero internet permission',
+      'Four editors: documents with mail merge, spreadsheets with 80+ functions, slides and PDF',
+      'PDF tools: merge, split, redact, sign, watermark, compare and convert',
+      'A scanner with page splitting, ID copies, a whiteboard filter and text recognition in 5 scripts',
+      'Runs on phones, tablets, foldables and Chromebooks, under the Apache-2.0 licence',
     ],
   },
   {
@@ -158,18 +158,18 @@ export const SHIPPED_PRODUCTS: ShippedProduct[] = [
     name: 'GitaVerse',
     subdomain: 'gitaverse.virek.in',
     url: 'https://gitaverse.virek.in',
-    category: 'Android App · Offline Bhagavad Gita Reader',
+    category: 'Android app · Bhagavad Gita reader',
     availability: 'Free · Android 8.0+ · v2.0.1',
     image: '/images/work/gitaverse-01.webp',
-    imageAlt: 'GitaVerse light and dark reader screens on Android showing Bhagavad Gita 2.47',
-    headline: 'The Bhagavad Gita, offline with word-by-word meanings.',
+    imageAlt: 'GitaVerse reader screens in light and dark themes, showing Bhagavad Gita 2.47',
+    headline: 'The Bhagavad Gita, offline, with the meaning of every word.',
     summary:
-      'Read all 18 chapters and 700 verses in Sanskrit, transliteration, Hindi, and English. Tap any word for its meaning, keep private notes on your device, and study with no ads and no internet permission.',
+      'Read all 18 chapters and 700 verses in Sanskrit, transliteration, Hindi and English. Tap a word to see its meaning and keep private notes on your phone. No ads and no internet permission.',
     highlights: [
-      'Four layers (Sanskrit, transliteration, Hindi, English) plus tap-any-word meanings',
-      '18 chapters, 700 verses, chapter summaries, glossary, private notes, and streak widget',
-      'Zero internet permission, zero ads, and Material 3 light, dark, and AMOLED themes',
-      'Open source in Kotlin and Jetpack Compose (GPL v3+) for phones, tablets, and foldables',
+      'Sanskrit, transliteration, Hindi and English, with a meaning for every word',
+      'All 18 chapters and 700 verses, with summaries, a glossary, notes and a reading streak widget',
+      'No ads, no internet permission, and light, dark and AMOLED themes',
+      'Open source under GPL v3+, built with Kotlin and Jetpack Compose',
     ],
   },
   {
@@ -177,17 +177,17 @@ export const SHIPPED_PRODUCTS: ShippedProduct[] = [
     name: 'WanderHost',
     subdomain: 'wanderhost.virek.in',
     url: 'https://wanderhost.virek.in',
-    category: 'Web App Demo · Stays & Booking UI',
-    availability: 'Demo Build · Sample Data',
+    category: 'Web app demo · Stays and bookings',
+    availability: 'Demo · Sample data',
     image: '/images/work/wanderhost-home.webp',
-    imageAlt: 'WanderHost web demo interface showing transparent all-in stay pricing and search filters',
-    headline: 'Transparent stays search and all-in pricing demo build.',
+    imageAlt: 'WanderHost demo home page with a stays search and a price that includes all fees',
+    headline: 'A stays search where the price you see includes every fee.',
     summary:
-      'A full-stack demonstration platform built with sample property listings to test transparent GST-inclusive pricing, date availability filters, and host listing flows with public source code.',
+      'A demo web app with sample listings. Every nightly price includes the cleaning fee, the service fee and GST. You can filter by place, dates and guests, and the source code is public.',
     highlights: [
-      'All-in nightly pricing showing cleaning fees, service fees, and GST upfront',
-      'Filter sample listings by destination, dates, and guest count',
-      'Host workflow prototype for listing rates and calendar blocks',
+      'Nightly prices that show the cleaning fee, service fee and GST up front',
+      'Filters for place, dates and number of guests',
+      'A first version of the host flow for prices and blocked dates',
     ],
   },
 ];
@@ -431,35 +431,35 @@ export const GITAVERSE_SPEC_TABS = [
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: '01',
-    title: 'Scope Review',
-    duration: '1 to 2 Days',
+    title: 'Scope',
+    duration: '1 to 2 days',
     description:
-      'We inspect your manual bottlenecks, define required pages or app features, and send a written milestone scope.',
-    artifact: 'Written technical scope and quote',
+      'We talk through what you need, list the pages or features, and send you a written scope with a price.',
+    artifact: 'A written scope and quote',
   },
   {
     step: '02',
-    title: 'Core Architecture',
+    title: 'First build',
     duration: 'Weeks 1 to 2',
     description:
-      'We set up database tables, server APIs, authentication, and the clean interface layout on a private test link.',
-    artifact: 'Live preview link',
+      'We set up the database, the API, sign-in and the main screens on a private preview link.',
+    artifact: 'A preview link you can open',
   },
   {
     step: '03',
-    title: 'Integration and Testing',
+    title: 'Finish and test',
     duration: 'Weeks 2 to 4',
     description:
-      'We connect payment links, WhatsApp alerts, and automated tests, then check performance across phone and desktop screens.',
-    artifact: 'Verified staging build',
+      'We add payments, alerts and tests, and check every screen on phones and desktops.',
+    artifact: 'A tested build',
   },
   {
     step: '04',
-    title: 'Handover and Launch',
-    duration: 'Final Week',
+    title: 'Launch and handover',
+    duration: 'Last week',
     description:
-      'We deploy to your domain or Google Play account and transfer the repository, keys, and setup guide to your team.',
-    artifact: '100% source code ownership',
+      'We publish to your domain or your Google Play account, then hand over the code, the keys and a setup guide.',
+    artifact: 'The source code and keys',
   },
 ];
 
@@ -499,54 +499,52 @@ export const ENGAGEMENT_TRACKS: EngagementTrack[] = [
 export const FAQ_ITEMS: FaqEntry[] = [
   {
     id: 'pricing-quotes',
-    question: 'Why are project prices quoted after a scope review instead of fixed online?',
+    question: 'Why do you give a price after a scope call and not online?',
     answer:
-      'Every website, mobile app, and internal system has different data tables, user roles, and third-party tools. Reviewing your scope first keeps your milestone quote accurate with zero surprise fees later.',
+      'Each project needs different screens, data and services. When we know the scope, we can give you a price that does not change later.',
   },
   {
     id: 'how-billing-works',
-    question: 'How do clients pay project milestones and invoices?',
+    question: 'How do I pay for a project?',
     answer:
-      'Once we agree on a milestone schedule, Virek generates an invoice with an assigned code and sends you a direct payment link. Each invoice link locks the verified amount and currency, or you can settle via bank transfer.',
+      'We agree on milestones first. For each milestone, we send an invoice with a payment link for the agreed amount. You can also pay by bank transfer.',
   },
   {
     id: 'code-ownership',
-    question: 'Do we own all source code and hosting accounts when the build finishes?',
+    question: 'Do we own the code and the accounts at the end?',
     answer:
-      'Yes. Once final milestones clear, your company owns the full Git repository, cloud hosting setup, and Android app signing keys with no ongoing software lock-in.',
+      'Yes. When the last milestone is paid, you get the Git repository, the hosting setup and the Android signing keys. You do not pay us to keep using them.',
   },
   {
     id: 'geo-regions',
     question: 'Do you work with clients outside India?',
-    answer:
-      'Yes. Virek operates from India and delivers software remotely for teams across India, the United States, Europe, Singapore, and the Middle East.',
+    answer: 'Yes. We work remotely with teams in India and in other countries.',
   },
 ];
 
 export const STUDIO_PRINCIPLES: StudioPrinciple[] = [
   {
     index: '01',
-    title: 'Clear scope before code',
+    title: 'A written scope before code',
     summary:
-      'Every project starts with a written list of screens, tables, and milestones so nobody guesses deadlines or cost.',
+      'Every project starts with a list of screens, data and milestones, so you know the cost and the dates before we start.',
   },
   {
     index: '02',
-    title: 'Fast by default on mobile networks',
+    title: 'Fast on ordinary phones',
     summary:
-      'We avoid heavy page builders and unused scripts so pages and web apps respond quickly even on standard 4G phones.',
+      'No heavy page builders and no unused scripts, so pages work well on a normal 4G connection.',
   },
   {
     index: '03',
-    title: 'Search and answer engine clarity',
-    summary:
-      'Pages use direct headings, canonical metadata, Schema.org markup, and structured text so search crawlers and AI models cite your business accurately.',
+    title: 'Pages that search engines can read',
+    summary: 'Clear headings, correct metadata and structured data on every page.',
   },
   {
     index: '04',
-    title: 'Clean handover with zero lock-in',
+    title: 'A full handover',
     summary:
-      'You receive the full source code, clear documentation, and full control over hosting and accounts after delivery.',
+      'You get the source code, the documentation and control of the hosting and the accounts.',
   },
 ];
 
