@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
@@ -36,6 +36,14 @@ export default function App() {
     return 'light';
   });
 
+  // Save the theme only after the visitor picks one, so a first visit keeps
+  // following the system setting.
+  const themeChosen = useRef(false);
+  const chooseTheme = (next: 'light' | 'dark') => {
+    themeChosen.current = true;
+    setTheme(next);
+  };
+
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
@@ -43,6 +51,7 @@ export default function App() {
     } else {
       root.classList.remove('dark');
     }
+    if (!themeChosen.current) return;
     try {
       localStorage.setItem('virek-theme', theme);
     } catch {
@@ -56,7 +65,7 @@ export default function App() {
         <StudioDataProvider>
           <ScrollToTop />
           <div className="min-h-screen flex flex-col bg-paper text-ink">
-            <Navbar theme={theme} onToggleTheme={setTheme} />
+            <Navbar theme={theme} onToggleTheme={chooseTheme} />
 
             <main id="main" className="flex-1">
               <Suspense fallback={<div aria-busy="true" className="min-h-[60vh]" />}>
