@@ -94,7 +94,7 @@ export function ProjectPage() {
 
         {/* Screens */}
         {isApp ? (
-          <section aria-label={`${project.name} screenshots`} className="border-y border-line bg-sunken py-12 sm:py-16">
+          <section className="border-y border-line bg-sunken py-12 sm:py-16">
             <ScreenshotSlider items={shots} label={`${project.name} screenshots`} bleed />
           </section>
         ) : (

@@ -123,7 +123,7 @@ export function ScreenshotSlider({
   const pad = String(slides.length).length < 2 ? 2 : String(slides.length).length;
 
   return (
-    <div className={className}>
+    <div className={className} role="region" aria-roledescription="carousel" aria-label={label}>
       <div className={bleed ? 'shell' : ''}>
         <div className="flex items-center justify-between gap-4">
           <p className="font-mono text-xs tabular-nums text-ink-3" aria-live="polite">
@@ -146,9 +146,7 @@ export function ScreenshotSlider({
 
       <ul
         ref={trackRef}
-        role="region"
-        aria-roledescription="carousel"
-        aria-label={label}
+        aria-label={`${label}, scroll sideways`}
         tabIndex={0}
         onScroll={sync}
         onKeyDown={onKey}
@@ -167,7 +165,7 @@ export function ScreenshotSlider({
               onClick={() => {
                 if (!justDragged.current) setOpen(i);
               }}
-              className="group block w-full text-left"
+              className="group block w-full rounded-[1.25rem] text-left focus-visible:outline-offset-[-3px]"
               aria-label={`View larger: ${slide.title}`}
             >
               <span className="block aspect-[9/16] overflow-hidden rounded-[1.25rem] border border-line bg-sunken">
