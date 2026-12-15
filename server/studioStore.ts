@@ -51,6 +51,7 @@ import {
   type CloudflareD1Config,
 } from './cloudflareD1.ts';
 import { getCloudflareR2Config } from './cloudflareR2.ts';
+import { upgradeLegacyContent } from './legacyContent.ts';
 
 interface LocalStudioDatabase extends PublicStudioContent {
   adminAuth: {
@@ -451,7 +452,7 @@ export class StudioStore {
           }
         : defaults.siteSettings;
 
-      return {
+      return upgradeLegacyContent({
         siteSettings: parsedSettings,
         projects:
           projectRows.length > 0
@@ -495,7 +496,7 @@ export class StudioStore {
                 summary: p.summary,
               }))
             : defaults.studioPrinciples,
-      };
+      }, defaults);
     }
 
     const db = this.readLocalDb();
