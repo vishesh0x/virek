@@ -124,7 +124,7 @@ export function Footer() {
       <div className="border-t border-paper/15">
         <div className="shell flex flex-wrap items-center justify-between gap-4 py-5 text-sm text-paper/60">
           <div className="flex items-center gap-3">
-            <VirekMark size={20} className="[&_rect:first-child]:fill-paper [&_path]:fill-ink" />
+            <VirekMark size={22} tone="inverse" />
             <span>© {new Date().getFullYear()} {siteSettings.studioName || 'Virek'}, Indore, India</span>
           </div>
           <button

@@ -111,8 +111,8 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
       >
         <div className="shell">
           <div className="relative flex h-16 items-center justify-between gap-4">
-            <Link to="/" aria-label="Virek home" className="relative z-10 rounded-full">
-              <VirekLogo size={26} wordmark={siteSettings.studioName || 'Virek'} />
+            <Link to="/" aria-label="Virek Studio, home" className="relative z-10 rounded-sm">
+              <VirekLogo height={28} />
             </Link>
 
             <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 md:block">

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
 import { ROUTE_META } from '../data/routeMeta';
+import { VirekLogo } from '../components/VirekLogo';
 import type { PublicInvoiceSummary } from '../types/studio';
 import {
   formatCurrencyAmount,
@@ -366,7 +367,7 @@ export function PayPage() {
             {status === 'verified' && receipt ? (
               <div className="space-y-6">
                 <div className="print-only border-b border-line-strong pb-5">
-                  <p className="font-display text-2xl font-semibold">Virek Studio</p>
+                  <VirekLogo height={30} />
                   <h2 className="mt-2 text-lg font-medium">Payment receipt</h2>
                   <p className="mt-1 text-xs text-ink-3">Verified {new Date(receipt.verifiedAt).toLocaleString()}</p>
                 </div>

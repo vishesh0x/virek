@@ -11,7 +11,6 @@ import {
   FolderKanban,
   Inbox,
   LayoutTemplate,
-  Lock,
   LogOut,
   Plus,
   ReceiptText,
@@ -22,6 +21,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { AdminImageField } from '../components/admin/AdminImageField';
+import { VirekMark } from '../components/VirekLogo';
 import { SeoHead } from '../components/SeoHead';
 import { useStudioData } from '../context/StudioDataContext';
 import type {
@@ -593,9 +593,7 @@ export function AdminPage() {
           <div className="mx-auto max-w-md px-5 sm:px-8">
             <div className="border border-line bg-raised rounded-[4px] p-7 sm:p-8 space-y-6">
               <div className="space-y-2 text-center">
-                <div className="mx-auto w-10 h-10 rounded-[4px] border border-line bg-paper flex items-center justify-center">
-                  <Lock className="w-4 h-4 text-ink" />
-                </div>
+                <VirekMark size={40} className="mx-auto" />
                 <h1 className="font-display text-2xl font-medium tracking-[-0.02em] text-ink">
                   {authStatus?.needsSetup ? 'Set the admin password' : 'Admin sign-in'}
                 </h1>
@@ -698,8 +696,9 @@ export function AdminPage() {
                 Data in {storageBackend === 'cloudflare-d1' ? 'Cloudflare D1' : 'the server store'}, images in{' '}
                 {mediaBackend === 'cloudflare-r2' ? 'Cloudflare R2' : 'local uploads'}.
               </p>
-              <h1 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-ink">
-                Virek admin
+              <h1 className="flex items-center gap-3 font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-ink">
+                <VirekMark size={30} />
+                Admin
               </h1>
             </div>
 

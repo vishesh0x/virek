@@ -61,6 +61,7 @@
   --accent-hover: #1f28c4;
   --on-accent: #ffffff;
   --accent-soft: #dfe1fb;
+  --mark-dot: #8b94ff;
   --ok: #17703c;
   --warn: #9a5b00;
   --danger: #b3261e;
@@ -80,6 +81,7 @@ html.dark {
   --accent-hover: #b7bdff;
   --on-accent: #0f0f0d;
   --accent-soft: #23264a;
+  --mark-dot: #2b35e8;
   --ok: #5fd48c;
   --warn: #f2b65b;
   --danger: #ff8a80;
@@ -104,6 +106,7 @@ html.dark {
   --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
+  --color-mark-dot: var(--mark-dot);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-danger: var(--danger);
