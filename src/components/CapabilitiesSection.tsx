@@ -3,6 +3,7 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import { useStudioData } from '../context/StudioDataContext';
 import { Reveal } from './ui/Reveal';
 import { SectionHeading } from './ui/SectionHeading';
+import { BrowserFrame } from './work/DeviceFrames';
 
 const EVERY_BUILD = [
   'A written scope and price before work starts',
@@ -65,6 +66,23 @@ export function CapabilitiesSection({
                   {cap.index}
                 </span>
               </div>
+              {i === 0 && (
+                <Link
+                  to="/work"
+                  aria-label="See the websites we launched"
+                  className="group relative hidden min-h-0 flex-1 md:block"
+                >
+                  <BrowserFrame host="voffice.virek.in" className="absolute inset-0 transition-transform duration-500 group-hover:-translate-y-1">
+                    <img
+                      src="/images/work/voffice-home.webp"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 h-full w-full object-cover object-left-top"
+                    />
+                  </BrowserFrame>
+                </Link>
+              )}
               <div className="space-y-6">
                 <p className={`pretty-text text-ink ${i === 0 ? 'text-xl leading-snug' : 'text-base leading-relaxed'}`}>
                   {cap.outcome}

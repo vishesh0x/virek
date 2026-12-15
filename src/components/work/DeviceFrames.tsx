@@ -53,9 +53,9 @@ export function BrowserFrame({
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-[1.1rem] border border-line bg-raised shadow-[0_30px_60px_-36px_rgb(var(--shadow-color)/0.45)] ${className}`}
+      className={`flex flex-col overflow-hidden rounded-[1.1rem] border border-line bg-raised shadow-[0_30px_60px_-36px_rgb(var(--shadow-color)/0.45)] ${className}`}
     >
-      <div className="flex h-9 items-center gap-3 border-b border-line px-3.5">
+      <div className="flex h-9 shrink-0 items-center gap-3 border-b border-line px-3.5">
         <span className="flex gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
           <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
@@ -66,7 +66,7 @@ export function BrowserFrame({
         </span>
         <span className="w-[2.6rem]" aria-hidden="true" />
       </div>
-      <div className="relative">{children}</div>
+      <div className="relative min-h-0 flex-1">{children}</div>
     </div>
   );
 }
