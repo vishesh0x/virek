@@ -154,13 +154,13 @@ export function ContactPage() {
           <div className="col-span-12 flex flex-col justify-between gap-12 lg:col-span-5">
             <div>
               <nav aria-label="Breadcrumb" className="flex items-center gap-2">
-                <Link to="/" className="eyebrow hover:text-ink">
+                <Link to="/" className="meta-label hover:text-ink">
                   Virek
                 </Link>
-                <span className="eyebrow" aria-hidden="true">
+                <span className="meta-label" aria-hidden="true">
                   /
                 </span>
-                <span className="eyebrow text-ink" aria-current="page">
+                <span className="meta-label text-ink" aria-current="page">
                   Start a project
                 </span>
               </nav>
@@ -174,7 +174,7 @@ export function ContactPage() {
 
             <dl className="border-t border-line">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
-                <dt className="eyebrow">Email</dt>
+                <dt className="meta-label">Email</dt>
                 <dd className="flex items-center gap-2">
                   <a href={`mailto:${contactEmail}`} className="text-lg text-ink link-underline">
                     {contactEmail}
@@ -194,7 +194,7 @@ export function ContactPage() {
               </div>
               {siteSettings.whatsappNumber && (
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
-                  <dt className="eyebrow">WhatsApp</dt>
+                  <dt className="meta-label">WhatsApp</dt>
                   <dd>
                     <a
                       href={quickWhatsAppUrl}
@@ -209,11 +209,11 @@ export function ContactPage() {
                 </div>
               )}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
-                <dt className="eyebrow">Based in</dt>
+                <dt className="meta-label">Based in</dt>
                 <dd className="text-right text-base text-ink-2">{siteSettings.locationNote}</dd>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
-                <dt className="eyebrow">Paying an invoice?</dt>
+                <dt className="meta-label">Paying an invoice?</dt>
                 <dd>
                   <Link to="/pay" className="inline-flex items-center gap-1.5 text-base text-ink link-underline">
                     Go to payments
@@ -298,7 +298,7 @@ export function ContactPage() {
                 )}
 
                 <fieldset className="space-y-3">
-                  <legend className="eyebrow mb-3 text-ink">What do you need?</legend>
+                  <legend className="meta-label mb-3 text-ink">What do you need?</legend>
                   <div className="flex flex-wrap gap-2">
                     {TRACK_OPTIONS.map((option) => (
                       <label

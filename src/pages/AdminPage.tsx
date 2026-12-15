@@ -1430,11 +1430,11 @@ export function AdminPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label htmlFor="site-hero-eyebrow" className="text-xs font-medium text-[#333330] dark:text-[#D4D4CE]">
+                  <label htmlFor="site-hero-meta-label" className="text-xs font-medium text-[#333330] dark:text-[#D4D4CE]">
                     Hero Eyebrow
                   </label>
                   <input
-                    id="site-hero-eyebrow"
+                    id="site-hero-meta-label"
                     type="text"
                     value={siteSettings.heroEyebrow}
                     onChange={(e) =>

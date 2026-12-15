@@ -15,7 +15,6 @@ export function EngagementSection({
       <div className="shell space-y-14">
         <SectionHeading
           id="engagement-title"
-          label="Pricing"
           title="How pricing works."
           intro="We quote after a short scope review, so the price matches your real screens, data and integrations. You pay by milestone."
         />

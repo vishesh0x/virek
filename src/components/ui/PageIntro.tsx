@@ -19,13 +19,13 @@ export function PageIntro({
     <section className="pb-16 pt-10 sm:pb-20 sm:pt-16">
       <div className="shell">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2">
-          <Link to="/" className="eyebrow hover:text-ink">
+          <Link to="/" className="meta-label hover:text-ink">
             Virek
           </Link>
-          <span className="eyebrow" aria-hidden="true">
+          <span className="meta-label" aria-hidden="true">
             /
           </span>
-          <span className="eyebrow text-ink" aria-current="page">
+          <span className="meta-label text-ink" aria-current="page">
             {label}
           </span>
         </nav>
@@ -57,7 +57,7 @@ export function PageNext({ items }: { items: { to: string; label: string; title:
             className="group flex items-end justify-between gap-6 border-t border-ink py-6"
           >
             <span className="space-y-2">
-              <span className="eyebrow block">{item.label}</span>
+              <span className="meta-label block">{item.label}</span>
               <span className="display-md block text-ink transition-colors group-hover:text-accent">{item.title}</span>
             </span>
             <ArrowRight className="h-6 w-6 shrink-0 text-ink transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />

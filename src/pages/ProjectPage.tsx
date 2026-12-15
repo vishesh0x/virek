@@ -20,7 +20,7 @@ export function ProjectPage() {
   if (!project) {
     return (
       <section className="shell py-32">
-        <p className="eyebrow">Project not found</p>
+        <p className="meta-label">Project not found</p>
         <h1 className="display-lg mt-6 text-ink">That project is not here.</h1>
         <Link to="/work" className="mt-10 inline-flex items-center gap-2 text-sm text-ink">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -63,15 +63,15 @@ export function ProjectPage() {
         <header className="pb-14 pt-10 sm:pt-16">
           <div className="shell">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2">
-              <Link to="/" className="eyebrow hover:text-ink">Virek</Link>
-              <span className="eyebrow" aria-hidden="true">/</span>
-              <Link to="/work" className="eyebrow hover:text-ink">Work</Link>
-              <span className="eyebrow" aria-hidden="true">/</span>
-              <span className="eyebrow text-ink" aria-current="page">{project.name}</span>
+              <Link to="/" className="meta-label hover:text-ink">Virek</Link>
+              <span className="meta-label" aria-hidden="true">/</span>
+              <Link to="/work" className="meta-label hover:text-ink">Work</Link>
+              <span className="meta-label" aria-hidden="true">/</span>
+              <span className="meta-label text-ink" aria-current="page">{project.name}</span>
             </nav>
             <div className="mt-10 grid grid-cols-12 gap-x-6 gap-y-10">
               <div className="col-span-12 lg:col-span-7">
-                <p className="eyebrow text-accent">{project.category}</p>
+                <p className="meta-label text-accent">{project.category}</p>
                 <h1 className="mt-5 font-display text-[clamp(3rem,1.8rem+6vw,7.5rem)] font-medium leading-[0.92] tracking-[-0.05em] text-ink">
                   {project.name}
                 </h1>
@@ -114,7 +114,7 @@ export function ProjectPage() {
         {/* What we built */}
         <section className="py-24 sm:py-32">
           <div className="shell space-y-14">
-            <SectionHeading label="What we built" title="What it does." />
+            <SectionHeading title="What it does." />
             <ol className="grid gap-x-6 gap-y-8 md:grid-cols-2">
               {project.highlights.map((item, i) => (
                 <li key={item} className="flex gap-5 border-t border-line pt-5">
@@ -130,7 +130,6 @@ export function ProjectPage() {
           <section className="pb-24 sm:pb-32">
             <div className="shell space-y-14">
               <SectionHeading
-                label="Try it here"
                 title="Tap a word. Read its meaning."
                 intro="This is the reading view from the app, rebuilt for the web. Switch layers on and off, then tap any Sanskrit word."
               />
@@ -143,7 +142,6 @@ export function ProjectPage() {
           <section className="pb-24 sm:pb-32">
             <div className="shell space-y-14">
               <SectionHeading
-                label="Details"
                 title="How it is built."
               />
               <SpecTabs productId={project.id} />
@@ -168,7 +166,7 @@ export function ProjectPage() {
                 to={`/work/${next.id}`}
                 className="group flex flex-col justify-between gap-12 border border-line bg-raised p-7 transition-colors hover:border-ink sm:p-9"
               >
-                <span className="eyebrow">Next project</span>
+                <span className="meta-label">Next project</span>
                 <span className="flex items-end justify-between gap-6">
                   <span className="display-md text-ink transition-colors group-hover:text-accent">{next.name}</span>
                   <span className="text-sm text-ink-3">{next.category}</span>

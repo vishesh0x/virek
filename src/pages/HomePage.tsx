@@ -44,7 +44,6 @@ export function HomePage() {
         <div className="shell">
           <SectionHeading
             id="work-title"
-            label="Work"
             title="Software we built, launched and still look after."
             intro="Two Android apps on Google Play and a web app. They are the best way to judge how we work."
             aside={
@@ -57,7 +56,7 @@ export function HomePage() {
         </div>
         <ProjectFeatureList />
         <div className="shell space-y-8 pt-10">
-          <h3 className="eyebrow border-t border-line pt-4">The websites for these products</h3>
+          <h3 className="border-t border-line pt-6 text-2xl font-medium tracking-[-0.02em] text-ink">The websites for these products</h3>
           <WebsiteGrid />
         </div>
       </section>

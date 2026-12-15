@@ -33,7 +33,6 @@ export function AboutPage() {
         <div className="shell space-y-14">
           <SectionHeading
             id="principles-title"
-            label="How we work"
             title="The rules we work by."
             intro="They come from building and running our own products."
           />
@@ -60,14 +59,13 @@ export function AboutPage() {
         <div className="shell space-y-14">
           <SectionHeading
             id="stack-title"
-            label="Tools"
             title="What we build with."
             intro="Tools that your next developer will know, that cost little to host and that stay fast on a phone."
           />
           <dl className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {STACK.map((group) => (
               <div key={group.group} className="space-y-4 border-t border-ink pt-4">
-                <dt className="eyebrow">{group.group}</dt>
+                <dt className="meta-label">{group.group}</dt>
                 <dd>
                   <ul className="space-y-2">
                     {group.items.map((item) => (

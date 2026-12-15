@@ -37,7 +37,6 @@ export function WorkPage() {
         <div className="shell">
           <SectionHeading
             id="apps-title"
-            label="Apps and web apps"
             title="Two Android apps on Google Play, and one web app."
             intro="Open a project for the full write-up and more screens."
           />
@@ -49,7 +48,6 @@ export function WorkPage() {
         <div className="shell space-y-14">
           <SectionHeading
             id="sites-title"
-            label="Websites"
             title="The websites for those products."
             intro="Static where possible and served from Cloudflare. Each one opens in a new tab."
           />

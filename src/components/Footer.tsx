@@ -63,7 +63,7 @@ export function Footer() {
         {/* Link columns */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 text-[0.9375rem] md:grid-cols-4">
           <div className="space-y-4">
-            <h3 className="eyebrow !text-paper/50">Studio</h3>
+            <h3 className="meta-label !text-paper/50">Studio</h3>
             <ul className="space-y-2.5">
               <li><Link to="/work" className={linkCls}>Work</Link></li>
               <li><Link to="/services" className={linkCls}>Services</Link></li>
@@ -72,7 +72,7 @@ export function Footer() {
             </ul>
           </div>
           <div className="space-y-4">
-            <h3 className="eyebrow !text-paper/50">Shipped</h3>
+            <h3 className="meta-label !text-paper/50">Shipped</h3>
             <ul className="space-y-2.5">
               {projects.slice(0, 5).map((p) => (
                 <li key={p.id}>
@@ -82,7 +82,7 @@ export function Footer() {
             </ul>
           </div>
           <div className="space-y-4">
-            <h3 className="eyebrow !text-paper/50">Clients</h3>
+            <h3 className="meta-label !text-paper/50">Clients</h3>
             <ul className="space-y-2.5">
               <li><Link to="/contact" className={linkCls}>Start a project</Link></li>
               <li><Link to="/pay" className={linkCls}>Pay an invoice</Link></li>
@@ -92,7 +92,7 @@ export function Footer() {
             </ul>
           </div>
           <div className="space-y-4">
-            <h3 className="eyebrow !text-paper/50">Contact</h3>
+            <h3 className="meta-label !text-paper/50">Contact</h3>
             <ul className="space-y-2.5">
               <li><a href={`mailto:${email}`} className={linkCls}>{email}</a></li>
               {whatsappUrl && (

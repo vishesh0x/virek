@@ -91,10 +91,10 @@ export function ProjectFeatureList({ limit }: { limit?: number }) {
 }
 
 const COVER_TONES: Record<WebsiteEntry['tone'], string> = {
-  paper: 'bg-[#efeadf] text-[#15140f]',
-  ink: 'bg-[#15140f] text-[#efeadf]',
-  accent: 'bg-[#2b35e8] text-white',
-  saffron: 'bg-[#f2dfb8] text-[#5b2c06]',
+  paper: 'bg-sunken text-ink',
+  ink: 'bg-ink text-paper',
+  accent: 'bg-accent text-paper',
+  saffron: 'bg-raised text-ink',
 };
 
 function WebsiteCover({ site }: { site: WebsiteEntry }) {
@@ -105,13 +105,13 @@ function WebsiteCover({ site }: { site: WebsiteEntry }) {
         src={shot}
         alt={site.imageAlt ?? ''}
         loading="lazy"
-        className="h-full w-full object-cover object-top transition-transform duration-[1.2s] ease-[var(--ease-out-quint)] group-hover:scale-[1.03]"
+        className="h-full w-full object-cover object-top"
       />
     );
   }
   return (
     <div className={`flex h-full flex-col justify-between p-6 sm:p-8 ${COVER_TONES[site.tone]}`}>
-      <span className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] opacity-70">{site.kind}</span>
+      <span className="text-[0.8125rem] opacity-70">{site.kind}</span>
       <span className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.9] tracking-[-0.04em] transition-transform duration-700 ease-[var(--ease-out-quint)] group-hover:-translate-y-1">
         {site.name}
       </span>
@@ -145,8 +145,8 @@ export function WebsiteGrid() {
                 <p className="max-w-[44ch] text-sm leading-relaxed text-ink-2">{site.summary}</p>
               </div>
               <div className="shrink-0 text-right">
-                <p className="eyebrow">{site.kind}</p>
-                <p className="mt-1 font-mono text-[0.6875rem] text-ink-3">{site.stack}</p>
+                <p className="meta-label">{site.kind}</p>
+                <p className="mt-1 text-[0.8125rem] text-ink-3">{site.stack}</p>
               </div>
             </div>
           </a>

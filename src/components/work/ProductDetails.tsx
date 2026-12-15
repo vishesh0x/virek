@@ -67,7 +67,7 @@ export function VerseDemo() {
           )}
         </div>
         <div className="flex flex-col justify-between gap-6 border-t border-line bg-sunken p-6 sm:p-8 lg:border-l lg:border-t-0" aria-live="polite">
-          <p className="eyebrow">Word meaning</p>
+          <p className="meta-label">Word meaning</p>
           <p className="text-[3rem] leading-none text-ink">{word.word}</p>
           <dl className="space-y-3 text-sm">
             <div className="flex justify-between gap-4 border-t border-line pt-3">

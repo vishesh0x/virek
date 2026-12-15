@@ -28,7 +28,6 @@ export function CapabilitiesSection({
         <SectionHeading
           id="services-title"
           as={headingLevel}
-          label="Services"
           title="What we build."
           intro="Three kinds of project. Each is work we have shipped ourselves and can support after launch."
           aside={
@@ -70,7 +69,7 @@ export function CapabilitiesSection({
         </ol>
 
         <div className="space-y-6">
-          <h3 className="eyebrow">Every project includes</h3>
+          <h3 className="text-2xl font-medium tracking-[-0.02em] text-ink">Every project includes</h3>
           <dl className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {EVERY_PROJECT.map((item) => (
               <div key={item.title} className="space-y-2 border-t border-ink pt-4">

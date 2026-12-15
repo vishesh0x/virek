@@ -11,8 +11,7 @@ export function FaqSection({ limit }: { index?: string; limit?: number }) {
       <div className="shell grid grid-cols-12 gap-x-6 gap-y-12">
         <div className="col-span-12 lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <p className="eyebrow border-t border-line pt-4">Questions</p>
-            <h2 id="faq-title" className="display-lg mt-6 text-ink">
+            <h2 id="faq-title" className="display-lg border-t border-line pt-6 text-ink">
               Common questions.
             </h2>
             <p className="mt-6 text-[0.9375rem] leading-relaxed text-ink-2">

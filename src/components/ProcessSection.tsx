@@ -22,7 +22,6 @@ export function ProcessSection({
         <SectionHeading
           id="process-title"
           as={headingLevel}
-          label="Process"
           title={title ?? 'How a project runs.'}
           intro={intro ?? 'You see working software every week, and you know the cost of the next milestone before it starts.'}
         />

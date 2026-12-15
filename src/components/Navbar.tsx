@@ -238,7 +238,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
           <div className="mt-10 space-y-5">
             <div className="flex flex-col gap-1">
-              <span className="eyebrow">Write to us</span>
+              <span className="meta-label">Write to us</span>
               <a href={`mailto:${email}`} tabIndex={menuOpen ? 0 : -1} className="text-lg text-ink">
                 {email}
               </a>

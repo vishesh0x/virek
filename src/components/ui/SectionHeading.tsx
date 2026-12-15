@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react';
 import { Reveal } from './Reveal';
 
-/** Section header: a small label on a hairline, the title, and an optional intro. */
+/** Section header: a hairline, the title, and an optional intro. No label above the title. */
 export function SectionHeading({
-  label,
   title,
   intro,
   aside,
@@ -12,7 +11,6 @@ export function SectionHeading({
 }: {
   /** Kept for older callers. Section numbers are not shown. */
   index?: string;
-  label: string;
   title: ReactNode;
   intro?: ReactNode;
   aside?: ReactNode;
@@ -21,9 +19,7 @@ export function SectionHeading({
 }) {
   return (
     <div className="grid grid-cols-12 gap-x-6 gap-y-6">
-      <div className="col-span-12 flex items-center gap-3 border-t border-line pt-4">
-        <span className="eyebrow">{label}</span>
-      </div>
+      <div className="col-span-12 border-t border-line" aria-hidden="true" />
       <Reveal className="col-span-12 lg:col-span-7">
         <Heading id={id} className="display-lg balance-text text-ink">
           {title}
