@@ -16,7 +16,7 @@ export function PageIntro({
   children?: ReactNode;
 }) {
   return (
-    <section className="pb-16 pt-10 sm:pb-20 sm:pt-16">
+    <section className="pb-4 pt-10 sm:pt-16">
       <div className="shell">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2">
           <Link to="/" className="meta-label hover:text-ink">
