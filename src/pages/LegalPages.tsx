@@ -85,7 +85,7 @@ function LegalDocument({
 export function PrivacyPage() {
   return (
     <LegalDocument
-      title="Privacy Policy"
+      title="Privacy policy"
       seoTitle={ROUTE_META['/privacy'].title}
       seoDescription={ROUTE_META['/privacy'].description}
       canonicalPath="/privacy"
@@ -93,27 +93,27 @@ export function PrivacyPage() {
       updatedDate="December 14, 2026"
       sections={[
         {
-          heading: '1. Data We Collect',
+          heading: '1. Data we collect',
           body: [
             'When you submit a project inquiry or pay an invoice, we collect your name, email address or phone number, company name, and milestone reference.',
             'We store your light or dark theme choice only in your browser localStorage.',
           ],
         },
         {
-          heading: '2. Payment Processing',
+          heading: '2. Payment processing',
           body: [
             'Online milestone payments are processed through our external payment gateway partner. We do not store card numbers, CVV codes, or bank passwords on our servers.',
             'We retain only the invoice code, payment reference ID, and confirmation status for billing records.',
           ],
         },
         {
-          heading: '3. Offline Android Apps',
+          heading: '3. Offline Android apps',
           body: [
             'Voffice and GitaVerse operate locally on your Android device without internet permission, do not show ads, and do not transmit documents, reading notes, or personal data to external servers.',
           ],
         },
         {
-          heading: '4. Privacy Requests',
+          heading: '4. Privacy requests',
           body: [
             'To update or remove inquiry or billing details, send a message to hello@virek.in.',
           ],
@@ -126,7 +126,7 @@ export function PrivacyPage() {
 export function TermsPage() {
   return (
     <LegalDocument
-      title="Terms of Service"
+      title="Terms of service"
       seoTitle={ROUTE_META['/terms'].title}
       seoDescription={ROUTE_META['/terms'].description}
       canonicalPath="/terms"
@@ -134,26 +134,26 @@ export function TermsPage() {
       updatedDate="December 14, 2026"
       sections={[
         {
-          heading: '1. Project Scope and Milestones',
+          heading: '1. Project scope and milestones',
           body: [
             'Each engagement follows a written technical scope document and milestone schedule agreed by both parties before development begins.',
           ],
         },
         {
-          heading: '2. Code Ownership and Handover',
+          heading: '2. Code ownership and handover',
           body: [
             'After full payment of agreed milestones, the client receives full ownership of the custom source code, repository, and deployment setup created for their project.',
             'Third-party open-source packages remain under their original software licenses.',
           ],
         },
         {
-          heading: '3. Invoice Payments',
+          heading: '3. Invoice payments',
           body: [
             'Virek Studio issues milestone invoices with locked amounts via direct payment links at the Virek Studio payment page, or clients may settle via approved direct bank transfer.',
           ],
         },
         {
-          heading: '4. Governing Law',
+          heading: '4. Governing law',
           body: [
             'These terms follow applicable laws in India. Send any legal questions to hello@virek.in.',
           ],
@@ -166,7 +166,7 @@ export function TermsPage() {
 export function RefundPolicyPage() {
   return (
     <LegalDocument
-      title="Cancellation and Refund Policy"
+      title="Cancellation and refund policy"
       seoTitle={ROUTE_META['/refund-policy'].title}
       seoDescription={ROUTE_META['/refund-policy'].description}
       canonicalPath="/refund-policy"
@@ -174,19 +174,19 @@ export function RefundPolicyPage() {
       updatedDate="December 14, 2026"
       sections={[
         {
-          heading: '1. Milestone Cancellation Before Work Starts',
+          heading: '1. Milestone cancellation before work starts',
           body: [
             'If a client cancels a scheduled milestone before engineering begins on that milestone, Virek Studio refunds the unused advance amount within 5 to 7 business days.',
           ],
         },
         {
-          heading: '2. Completed Milestones',
+          heading: '2. Completed milestones',
           body: [
             'Payments for approved and delivered milestones are non-refundable once code or test links for that milestone are delivered.',
           ],
         },
         {
-          heading: '3. Duplicate or Failed Online Charges',
+          heading: '3. Duplicate or failed online charges',
           body: [
             'If a technical error causes a duplicate charge or a debited amount without order confirmation, email hello@virek.in with your invoice code and payment reference ID.',
             'Verified duplicate payments are refunded to the original payment method within 5 to 7 business days.',
