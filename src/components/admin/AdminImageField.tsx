@@ -87,7 +87,7 @@ export function AdminImageField({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <label
           htmlFor={urlInputId}
-          className="text-xs font-medium text-[#333330] dark:text-[#D4D4CE]"
+          className="text-xs font-medium text-ink-2"
         >
           {label}
         </label>
@@ -103,7 +103,7 @@ export function AdminImageField({
             type="button"
             disabled={uploading}
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-[3px] border border-[#D4D4CE] dark:border-[#2E2E33] bg-[#F7F7F5] dark:bg-[#0D0D0F] text-[#111111] dark:text-[#F5F5F2] hover:border-[#111111] cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-[3px] border border-line-strong bg-paper text-ink hover:border-ink cursor-pointer disabled:opacity-60"
           >
             {uploading ? (
               <>
@@ -121,14 +121,14 @@ export function AdminImageField({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-3 items-start">
-        <div className="aspect-[16/10] w-full rounded-[4px] border border-[#E2E2DC] dark:border-[#232327] bg-[#EFEFEA] dark:bg-[#1A1A1E] overflow-hidden flex items-center justify-center">
+        <div className="aspect-[16/10] w-full rounded-[4px] border border-line bg-sunken overflow-hidden flex items-center justify-center">
           <OptimizedImage
             src={safePreview}
             alt="Asset preview"
             width={240}
             fit="cover"
             className="w-full h-full object-cover"
-            fallback={<ImageIcon className="w-5 h-5 text-[#8E8E88]" />}
+            fallback={<ImageIcon className="w-5 h-5 text-ink-3" />}
           />
         </div>
 
@@ -139,13 +139,13 @@ export function AdminImageField({
             value={value}
             onChange={(e) => onChange(e.target.value)}
             placeholder="https://... or /uploads/..."
-            className="w-full px-3 py-2 text-xs font-mono rounded-[4px] border border-[#D4D4CE] dark:border-[#2E2E33] bg-[#F7F7F5] dark:bg-[#0D0D0F] text-[#111111] dark:text-[#F5F5F2] focus:outline-none focus:ring-2 focus:ring-[#111111] dark:focus:ring-[#F5F5F2]"
+            className="w-full px-3 py-2 text-xs font-mono rounded-[4px] border border-line-strong bg-paper text-ink focus:outline-none focus:ring-2 focus:ring-accent"
           />
-          <p className="text-[11px] text-[#666660] dark:text-[#8E8E88]">
+          <p className="text-[11px] text-ink-3">
             Upload PNG/JPEG/WebP (stored in R2 when configured or server uploads) or paste a valid HTTPS image URL.
           </p>
           {uploadError && (
-            <p className="text-xs text-red-600 dark:text-red-400" role="alert">
+            <p className="text-xs text-danger" role="alert">
               {uploadError}
             </p>
           )}
