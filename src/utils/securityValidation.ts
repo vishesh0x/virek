@@ -1,6 +1,6 @@
 export type DetectedRasterMime = 'image/png' | 'image/jpeg' | 'image/webp';
 
-const SAFE_LOCAL_IMAGE_PREFIXES = ['/assets/', '/src/assets/', '/uploads/'];
+const SAFE_LOCAL_IMAGE_PREFIXES = ['/assets/', '/images/', '/src/assets/', '/uploads/'];
 
 export function sanitizePlainText(value: unknown, maxLength: number): string {
   if (typeof value !== 'string') return '';
