@@ -58,7 +58,7 @@ export default function App() {
           <div className="min-h-screen flex flex-col bg-paper text-ink">
             <Navbar theme={theme} onToggleTheme={setTheme} />
 
-            <main className="flex-1">
+            <main id="main" className="flex-1">
               <Suspense fallback={<div aria-busy="true" className="min-h-[60vh]" />}>
                 <Routes>
                   <Route path="/" element={<HomePage />} />

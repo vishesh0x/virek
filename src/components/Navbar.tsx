@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { ArrowUpRight, Moon, Sun } from 'lucide-react';
 import { VirekLogo } from './VirekLogo';
+import { ButtonLink } from './ui/Button';
 import { useStudioData } from '../context/StudioDataContext';
+import { buildWhatsAppInquiryUrl } from '../utils/businessLogic';
 
 const NAV_LINKS = [
-  { label: 'Services', to: '/services' },
   { label: 'Work', to: '/work' },
+  { label: 'Services', to: '/services' },
   { label: 'Process', to: '/process' },
   { label: 'About', to: '/about' },
 ];
@@ -16,141 +18,252 @@ interface NavbarProps {
   onToggleTheme: (next: 'light' | 'dark') => void;
 }
 
+function ThemeToggle({ theme, onToggleTheme }: NavbarProps) {
+  const next = theme === 'light' ? 'dark' : 'light';
+  return (
+    <button
+      type="button"
+      onClick={() => onToggleTheme(next)}
+      aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-sunken hover:text-ink"
+    >
+      {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+    </button>
+  );
+}
+
+const desktopLink = ({ isActive }: { isActive: boolean }) =>
+  `inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm transition-colors ${
+    isActive ? 'bg-sunken text-ink' : 'text-ink-2 hover:text-ink'
+  }`;
+
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const { content } = useStudioData();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const { siteSettings, projects } = content;
+  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const lastScrollY = useRef(0);
-  const scrollDirection = useRef(0);
-  const scrollDistance = useRef(0);
+  const [scrolled, setScrolled] = useState(false);
+  const lastY = useRef(0);
+
+  // Hide on scroll down, show on scroll up, so the bar never covers what people read.
+  useEffect(() => {
+    lastY.current = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastY.current;
+      setScrolled(y > 12);
+      if (y < 120) setHidden(false);
+      else if (Math.abs(delta) > 8) setHidden(delta > 0);
+      lastY.current = y;
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
-    lastScrollY.current = window.scrollY;
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      const delta = currentY - lastScrollY.current;
-      if (currentY < 80) {
-        setHidden(false);
-        scrollDirection.current = 0;
-        scrollDistance.current = 0;
-      } else if (delta !== 0) {
-        const direction = delta > 0 ? 1 : -1;
-        if (direction !== scrollDirection.current) {
-          scrollDirection.current = direction;
-          scrollDistance.current = 0;
-        }
-        scrollDistance.current += Math.abs(delta);
-        if (scrollDistance.current >= 12) {
-          setHidden(direction > 0);
-          if (direction > 0) setMobileOpen(false);
-          scrollDistance.current = 0;
-        }
-      }
-      lastScrollY.current = currentY;
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [menuOpen]);
+
+  const email = siteSettings.contactEmail || 'hello@virek.in';
+  const whatsappUrl = siteSettings.whatsappNumber
+    ? buildWhatsAppInquiryUrl(
+        {},
+        siteSettings.whatsappNumber
+      )
+    : '';
+  const ctaLabel = siteSettings.navCta || 'Start a project';
+  const menuProjects = projects.slice(0, 3);
+  const mobileLinks = [{ label: 'Home', to: '/' }, ...NAV_LINKS, { label: 'Contact', to: '/contact' }];
 
   return (
     <>
-    <header className={`fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-[transform,opacity] duration-300 ease-out ${hidden ? 'pointer-events-none -translate-y-[calc(100%+1rem)] opacity-0' : 'translate-y-0 opacity-100'}`}>
-      <div className="mx-auto grid h-[68px] max-w-[1280px] grid-cols-[1fr_auto] items-center gap-3 px-2 sm:px-5 md:grid-cols-[1fr_auto_1fr]">
-        {/* Zone 1: Brand logo mark & wordmark */}
-        <div className="flex items-center justify-start">
-          <Link
-            to="/"
-            onClick={() => setMobileOpen(false)}
-            className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-[#D4D4CE]/80 bg-[#F7F7F5]/70 px-4 py-2.5 shadow-[0_4px_20px_rgba(0,0,0,0.06)] backdrop-blur-xl transition-colors hover:bg-[#F7F7F5]/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:border-white/10 dark:bg-[#17171A]/70 dark:shadow-[0_4px_24px_rgba(0,0,0,0.24)] dark:hover:bg-[#17171A]/90 dark:focus-visible:ring-[#F5F5F2]"
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      >
+        Skip to content
+      </a>
+
+      <header
+        className={`fixed inset-x-0 top-0 z-50 pt-3 transition-[transform,opacity] duration-500 ease-[var(--ease-out-quint)] ${
+          hidden && !menuOpen ? '-translate-y-full opacity-0' : 'translate-y-0 opacity-100'
+        }`}
+      >
+        <div className="shell">
+          <div
+            className={`relative flex h-14 items-center justify-between gap-4 rounded-full border pl-4 pr-2 transition-[background-color,border-color,box-shadow] duration-300 ${
+              scrolled || menuOpen
+                ? 'border-line bg-paper/80 shadow-[0_8px_30px_-12px_rgb(var(--shadow-color)/0.18)] backdrop-blur-xl'
+                : 'border-transparent'
+            }`}
           >
-            <VirekLogo wordmark="Virek" />
-          </Link>
+            <Link to="/" aria-label="Virek home" className="relative z-10 rounded-full">
+              <VirekLogo size={26} wordmark={siteSettings.studioName || 'Virek'} />
+            </Link>
+
+            <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 md:block">
+              <ul className="flex items-center gap-1">
+                {NAV_LINKS.map((item) =>
+                  item.to === '/work' ? (
+                    <li key={item.to} className="group/menu relative">
+                      <NavLink to={item.to} className={desktopLink}>
+                        {item.label}
+                        <span className="font-mono text-[0.6875rem] tabular-nums text-ink-3">
+                          {String(projects.length).padStart(2, '0')}
+                        </span>
+                      </NavLink>
+                      {/* Dropdown: shipped products with thumbnails */}
+                      <div className="invisible absolute left-1/2 top-full w-[34rem] -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition-[opacity,visibility,transform] duration-300 ease-[var(--ease-out-quint)] group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100">
+                        <div className="grid grid-cols-3 gap-1 rounded-[1.75rem] border border-line bg-raised p-2 shadow-[0_24px_60px_-24px_rgb(var(--shadow-color)/0.35)]">
+                          {menuProjects.map((p) => (
+                            <Link
+                              key={p.id}
+                              to={`/work/${p.id}`}
+                              className="group/card flex flex-col gap-2 rounded-[1.25rem] p-2 transition-colors hover:bg-sunken"
+                            >
+                              <span className="block aspect-[4/3] overflow-hidden rounded-xl bg-sunken">
+                                {p.image && (
+                                  <img
+                                    src={p.image}
+                                    alt=""
+                                    loading="lazy"
+                                    className="h-full w-full object-cover object-top transition-transform duration-700 ease-[var(--ease-out-quint)] group-hover/card:scale-[1.04]"
+                                  />
+                                )}
+                              </span>
+                              <span className="px-1 text-sm font-medium text-ink">{p.name}</span>
+                              <span className="line-clamp-2 px-1 pb-1 text-xs leading-snug text-ink-3">
+                                {p.category}
+                              </span>
+                            </Link>
+                          ))}
+                          <Link
+                            to="/work"
+                            className="col-span-3 mt-1 flex items-center justify-between rounded-[1.25rem] px-3 py-3 text-sm text-ink-2 transition-colors hover:bg-sunken hover:text-ink"
+                          >
+                            <span>Every app and website we have shipped</span>
+                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          </Link>
+                        </div>
+                      </div>
+                    </li>
+                  ) : (
+                    <li key={item.to}>
+                      <NavLink to={item.to} className={desktopLink}>
+                        {item.label}
+                      </NavLink>
+                    </li>
+                  )
+                )}
+              </ul>
+            </nav>
+
+            <div className="relative z-10 flex items-center gap-1">
+              <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
+              <ButtonLink to="/contact" size="sm" variant="ink" className="hidden sm:inline-flex">
+                {ctaLabel}
+              </ButtonLink>
+              <button
+                type="button"
+                onClick={() => setMenuOpen((v) => !v)}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-menu"
+                aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                className="inline-flex h-10 items-center gap-2.5 rounded-full px-3 text-sm font-medium text-ink md:hidden"
+              >
+                <span className="relative block h-3 w-5" aria-hidden="true">
+                  <span
+                    className={`absolute left-0 h-px w-5 bg-current transition-[top,transform] duration-300 ${
+                      menuOpen ? 'top-1.5 rotate-45' : 'top-0'
+                    }`}
+                  />
+                  <span
+                    className={`absolute left-0 h-px w-5 bg-current transition-[top,transform] duration-300 ${
+                      menuOpen ? 'top-1.5 -rotate-45' : 'top-3'
+                    }`}
+                  />
+                </span>
+                <span className="sm:hidden">{menuOpen ? 'Close' : 'Menu'}</span>
+              </button>
+            </div>
+          </div>
         </div>
+      </header>
 
-        {/* Zone 2: 4 centered single-line links */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center justify-center gap-1 rounded-full border border-[#D4D4CE]/80 bg-[#F7F7F5]/70 p-1 text-[13px] font-medium text-[#454540] shadow-[0_4px_20px_rgba(0,0,0,0.06)] backdrop-blur-xl md:flex dark:border-white/10 dark:bg-[#17171A]/70 dark:text-[#D0D0CC] dark:shadow-[0_4px_24px_rgba(0,0,0,0.24)]"
-        >
-          {NAV_LINKS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                `whitespace-nowrap rounded-full px-4 py-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5F5F2] ${
-                  isActive
-                    ? 'bg-white text-[#111111] shadow-[0_1px_5px_rgba(0,0,0,0.12)] dark:bg-[#303034] dark:text-[#F5F5F2] dark:shadow-[0_1px_5px_rgba(0,0,0,0.3)]'
-                    : 'hover:bg-white/70 hover:text-[#111111] dark:hover:bg-white/10 dark:hover:text-[#F5F5F2]'
-                }`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
+      {/* Full-screen mobile menu */}
+      <div
+        id="mobile-menu"
+        className={`fixed inset-0 z-40 bg-paper transition-[opacity,visibility] duration-500 md:hidden ${
+          menuOpen ? 'visible opacity-100' : 'invisible opacity-0'
+        }`}
+        aria-hidden={!menuOpen}
+      >
+        <div className="shell flex h-full flex-col justify-between overflow-y-auto pb-8 pt-24">
+          <nav aria-label="Mobile">
+            <ul className="border-t border-line">
+              {mobileLinks.map((item, i) => (
+                <li key={item.to} className="border-b border-line">
+                  <NavLink
+                    to={item.to}
+                    end={item.to === '/'}
+                    tabIndex={menuOpen ? 0 : -1}
+                    className={({ isActive }) =>
+                      `flex items-baseline justify-between py-3.5 transition-[opacity,transform] duration-500 ease-[var(--ease-out-quint)] ${
+                        menuOpen ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
+                      } ${isActive ? 'text-accent' : 'text-ink'}`
+                    }
+                    style={{ transitionDelay: menuOpen ? `${80 + i * 45}ms` : '0ms' }}
+                  >
+                    <span className="font-display text-[2.5rem] leading-none tracking-[-0.03em]">{item.label}</span>
+                    <span className="font-mono text-xs tabular-nums text-ink-3">{String(i + 1).padStart(2, '0')}</span>
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        {/* Zone 3: Single primary action */}
-        <div className="flex items-center justify-end gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => onToggleTheme(theme === 'light' ? 'dark' : 'light')}
-            aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-            title={theme === 'light' ? 'Dark mode' : 'Light mode'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D4D4CE]/80 bg-[#F7F7F5]/75 text-[#333330] shadow-sm backdrop-blur-md transition-colors hover:border-[#BDBDB5] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:border-white/10 dark:bg-[#17171A]/75 dark:text-[#F5F5F2] dark:shadow-[0_2px_10px_rgba(0,0,0,0.22)] dark:hover:border-white/20 dark:hover:bg-[#242428] dark:focus-visible:ring-[#F5F5F2]"
-          >
-            {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-          </button>
-          <Link
-            to="/contact"
-            className="hidden whitespace-nowrap rounded-full bg-[#111111] px-4 py-2.5 text-xs font-medium text-[#F7F7F5] transition-colors hover:bg-[#2A2A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111111] sm:inline-flex sm:items-center sm:justify-center sm:gap-2 dark:bg-[#F5F5F2] dark:text-[#0D0D0F] dark:hover:bg-[#E0E0DC] dark:focus-visible:ring-[#F5F5F2]"
-          >
-            {content.siteSettings.navCta}
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#D4D4CE]/80 text-[#111111] transition-colors hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] md:hidden dark:border-white/10 dark:text-[#F5F5F2] dark:hover:bg-white/10 dark:focus-visible:ring-[#F5F5F2]"
-          >
-            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
+          <div className="mt-10 space-y-5">
+            <div className="flex flex-col gap-1">
+              <span className="eyebrow">Write to us</span>
+              <a href={`mailto:${email}`} tabIndex={menuOpen ? 0 : -1} className="text-lg text-ink">
+                {email}
+              </a>
+              {whatsappUrl && (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={menuOpen ? 0 : -1}
+                  className="text-ink-2"
+                >
+                  Message on WhatsApp
+                </a>
+              )}
+            </div>
+            <ButtonLink to="/contact" size="lg" className="w-full">
+              {ctaLabel}
+            </ButtonLink>
+          </div>
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="mx-auto mt-2 max-w-[1280px] space-y-3 rounded-2xl border border-[#D4D4CE] bg-[#F7F7F5]/95 px-5 py-4 shadow-lg backdrop-blur-lg dark:border-[#343439] dark:bg-[#17171A]/95 md:hidden">
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-            {NAV_LINKS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-white text-[#111111] dark:bg-[#303034] dark:text-[#F5F5F2]'
-                      : 'text-[#555550] hover:bg-white/70 dark:text-[#A0A09A] dark:hover:bg-white/10'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-          <Link
-            to="/contact"
-            onClick={() => setMobileOpen(false)}
-            className="block w-full rounded-full bg-[#111111] px-4 py-2.5 text-center text-sm font-medium text-[#F7F7F5] dark:bg-[#F5F5F2] dark:text-[#0D0D0F]"
-          >
-            {content.siteSettings.navCta}
-          </Link>
-        </div>
-      )}
-    </header>
-    <div aria-hidden="true" className="h-[88px]" />
+      <div aria-hidden="true" className="h-20" />
     </>
   );
 }
