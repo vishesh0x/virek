@@ -1,45 +1,4 @@
 import type { ReactNode } from 'react';
-import { resolveWorkImage } from '../../data/virekData';
-import { toSafeDisplayImageUrl } from '../../utils/securityValidation';
-
-/** A slim phone bezel for real Android screenshots (9:16). */
-export function PhoneFrame({
-  src,
-  alt,
-  className = '',
-  priority = false,
-}: {
-  src: string;
-  alt: string;
-  className?: string;
-  priority?: boolean;
-}) {
-  const safe = toSafeDisplayImageUrl(resolveWorkImage(src));
-  return (
-    <div
-      className={`relative aspect-[9/19] rounded-[14%/6.6%] bg-[#121210] p-[3%] shadow-[0_30px_60px_-30px_rgb(var(--shadow-color)/0.55),inset_0_0_0_1px_rgb(255_255_255/0.08)] ${className}`}
-    >
-      <div className="relative h-full w-full overflow-hidden rounded-[11.5%/5.5%] bg-sunken">
-        {safe && (
-          <img
-            src={safe}
-            alt={alt}
-            width={720}
-            height={1280}
-            loading={priority ? 'eager' : 'lazy'}
-            decoding="async"
-            fetchPriority={priority ? 'high' : undefined}
-            className="h-full w-full object-cover object-top"
-          />
-        )}
-        <span
-          aria-hidden="true"
-          className="absolute left-1/2 top-[1.6%] aspect-square w-[6.5%] -translate-x-1/2 rounded-full bg-[#121210]"
-        />
-      </div>
-    </div>
-  );
-}
 
 /** A quiet browser window for website screenshots or typographic covers. */
 export function BrowserFrame({
