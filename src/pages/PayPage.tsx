@@ -492,7 +492,7 @@ export function PayPage() {
                       spellCheck={false}
                       aria-invalid={Boolean(lookupError)}
                       aria-describedby={`pay-invoice-hint${lookupError ? ' pay-invoice-error' : ''}`}
-                      className="h-12 min-w-0 flex-1 px-4 text-base font-mono uppercase rounded-2xl border border-line-strong bg-paper text-ink placeholder:font-sans placeholder:normal-case placeholder:text-ink-3 focus:outline-none focus:ring-2 focus:ring-ink aria-[invalid=true]:border-danger"
+                      className="h-12 w-full min-w-0 px-4 sm:flex-1 text-base font-mono uppercase rounded-2xl border border-line-strong bg-paper text-ink placeholder:font-sans placeholder:normal-case placeholder:text-ink-3 focus:outline-none focus:ring-2 focus:ring-ink aria-[invalid=true]:border-danger"
                     />
                     <button
                       type="submit"
