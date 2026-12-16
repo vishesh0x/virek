@@ -141,10 +141,10 @@ export function AboutPage() {
                     </h3>
                     <p className="text-[0.8125rem] text-ink-3">{project.category}</p>
                   </div>
-                  <p className="pretty-text col-span-12 text-base leading-relaxed text-ink-2 md:col-span-5">
+                  <p className="pretty-text col-span-12 text-base leading-relaxed text-ink-2 md:col-span-4 lg:col-span-5">
                     {project.headline}
                   </p>
-                  <div className="col-span-12 md:col-span-3 md:text-right">
+                  <div className="col-span-12 md:col-span-4 md:text-right lg:col-span-3">
                     <ArrowLink to={`/work/${project.id}`}>{`${project.name} case study`}</ArrowLink>
                     <p className="text-[0.8125rem] text-ink-3">{project.availability}</p>
                   </div>
