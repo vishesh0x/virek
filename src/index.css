@@ -349,3 +349,33 @@ html.dark {
   padding-inline: var(--edge);
   scroll-padding-inline: var(--edge);
 }
+
+/* ---------------------------------------------------------------
+   Home hero stage: a soft ultramarine glow and a faint grid behind
+   real product screens.
+---------------------------------------------------------------- */
+.hero-stage {
+  background:
+    radial-gradient(55% 75% at 12% 0%, color-mix(in oklab, var(--accent) 20%, transparent), transparent 72%),
+    radial-gradient(45% 65% at 100% 100%, color-mix(in oklab, var(--mark-dot) 28%, transparent), transparent 72%),
+    var(--sunken);
+}
+
+.hero-stage-grid {
+  background-image:
+    linear-gradient(var(--line-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-strong) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 20%, transparent 75%);
+  opacity: 0.35;
+}
+
+/* A phone bezel that stays dark in both themes. */
+.phone-bezel {
+  border: 6px solid #15140f;
+  background: #15140f;
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 40px 70px -34px rgb(var(--shadow-color) / 0.55);
+}
