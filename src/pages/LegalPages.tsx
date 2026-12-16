@@ -135,29 +135,70 @@ export function PrivacyPage() {
       updatedDate="December 14, 2026"
       sections={[
         {
-          heading: 'Data we collect',
+          heading: 'Who we are',
           body: [
-            'When you submit a project inquiry or pay an invoice, we collect your name, email address or phone number, company name, and milestone reference.',
-            'We store your light or dark theme choice only in your browser localStorage.',
+            'Virek Studio runs virek.in. This policy says what the site collects, where it goes and how to ask us about it. Write to hello@virek.in with any question.',
           ],
         },
         {
-          heading: 'Payment processing',
+          heading: 'The contact form',
           body: [
-            'Online milestone payments are processed through our external payment gateway partner. We do not store card numbers, CVV codes, or bank passwords on our servers.',
-            'We retain only the invoice code, payment reference ID, and confirmation status for billing records.',
+            'When you send the contact form, we save:',
+            [
+              'your name',
+              'your email address or phone number',
+              'your company name, if you add it',
+              'the kind of project you choose',
+              'your project note',
+            ],
+            'We also save the date you sent it, and our own status and notes for the inquiry. We use this to reply to you and to plan the project.',
+            'If you write to us by email or WhatsApp, or use the button that sends your note on WhatsApp, the message goes through that service and its own privacy policy applies.',
           ],
         },
         {
-          heading: 'Offline Android apps',
+          heading: 'Invoices and payments',
           body: [
-            'Voffice and GitaVerse operate locally on your Android device without internet permission, do not show ads, and do not transmit documents, reading notes, or personal data to external servers.',
+            'For each milestone we make an invoice with your name, your email address or phone number, the amount, the currency and a short milestone note. Each invoice has its own code.',
+            'Anyone who has the invoice code can open the invoice on the payment page and see your name, the amount, the milestone note and whether it is paid. Share the code only with people who need it.',
+            'Online payments go through Razorpay. The payment page loads the Razorpay checkout, and you enter your payment details there. We do not see or store your card number, card security code, UPI PIN or bank password. Razorpay\'s own privacy policy covers what you enter in its checkout.',
+            'With each order we send Razorpay the invoice code, your name and the milestone note. After you pay, we keep the Razorpay order ID, the payment ID and the paid status with the invoice.',
           ],
         },
         {
-          heading: 'Privacy requests',
+          heading: 'Where the data is kept',
           body: [
-            'To update or remove inquiry or billing details, send a message to hello@virek.in.',
+            'The site runs on Cloudflare. Inquiries and invoices are kept in a Cloudflare D1 database. Cloudflare R2 holds only the images that we put on the site pages.',
+            'Only Virek Studio can read inquiries and invoices, through an admin page that needs a password.',
+            'To stop spam, the server counts how many forms and payment requests come from each IP address in a 10-minute window. It keeps this count in memory only, and does not save your IP address with your inquiry or invoice.',
+          ],
+        },
+        {
+          heading: 'Cookies and browser storage',
+          body: [
+            'The site\'s own code sets no cookies. Your browser keeps two small values for the site:',
+            [
+              'your light or dark theme choice, in localStorage, so the site remembers it on your next visit',
+              'a time value in sessionStorage, so the page reloads only once if it fails to load after we publish a new version',
+            ],
+            'You can clear both in your browser settings at any time.',
+          ],
+        },
+        {
+          heading: 'No analytics or ad trackers',
+          body: [
+            'The site has no analytics and no ad trackers, and it loads no fonts or scripts from other services. The only outside script is the Razorpay checkout, and it loads only when you start a payment.',
+          ],
+        },
+        {
+          heading: 'Our Android apps',
+          body: [
+            'Voffice and GitaVerse run on your Android device. They do not ask for internet permission, show no ads and do not send your documents, notes or personal data to any server.',
+          ],
+        },
+        {
+          heading: 'Your requests',
+          body: [
+            'To get a copy of your inquiry or invoice details, or to ask us to change or delete them, write to hello@virek.in. Tell us the name and the email address or phone number you used, or your invoice code, so we can find your records.',
           ],
         },
       ]}

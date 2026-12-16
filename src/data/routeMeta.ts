@@ -49,7 +49,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/privacy': {
     title: 'Privacy policy | Virek Studio',
-    description: 'How Virek Studio handles project inquiry inputs, browser preferences, and online invoice payments.',
+    description:
+      'What virek.in collects through the contact form and invoice payments, where it is kept, and how to ask for a copy or deletion.',
   },
   '/terms': {
     title: 'Terms of service | Virek Studio',
