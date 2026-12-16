@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { AlertCircle, ArrowUpRight, Check, CheckCircle2, Copy, RefreshCw } from 'lucide-react';
+import { AlertCircle, ArrowRight, ArrowUpRight, Check, CheckCircle2, Copy, RefreshCw } from 'lucide-react';
 import { PageIntro } from '../components/ui/PageIntro';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
 import { ROUTE_META } from '../data/routeMeta';
@@ -467,7 +467,7 @@ export function ContactPage() {
                 <dd>
                   <Link to="/pay" className="inline-flex items-center gap-1.5 text-base text-ink link-underline">
                     Go to payments
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </dd>
               </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Moon, Sun } from 'lucide-react';
+import { ArrowRight, Moon, Sun } from 'lucide-react';
 import { VirekLogo } from './VirekLogo';
 import { ButtonLink } from './ui/Button';
 import { useStudioData } from '../context/StudioDataContext';
@@ -153,7 +153,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                             className="col-span-3 mt-1 flex items-center justify-between rounded-[1.25rem] px-3 py-3 text-sm text-ink-2 transition-colors hover:bg-sunken hover:text-ink"
                           >
                             <span>Every app and website we have shipped</span>
-                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
                           </Link>
                         </div>
                       </div>

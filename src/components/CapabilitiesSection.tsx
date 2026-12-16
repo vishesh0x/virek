@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useStudioData } from '../context/StudioDataContext';
 import { SectionHeading } from './ui/SectionHeading';
 
@@ -32,9 +32,9 @@ export function CapabilitiesSection({
           intro="Three kinds of project. Each is work we have shipped ourselves and can support after launch."
           aside={
             showLink ? (
-              <Link to="/services" className="inline-flex items-center gap-2 text-sm font-medium text-ink">
+              <Link to="/services" className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink">
                 <span className="link-underline">More about each service</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
             ) : undefined
           }

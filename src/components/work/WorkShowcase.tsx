@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useStudioData } from '../../context/StudioDataContext';
 import { resolveWorkImage, WEBSITES, type WebsiteEntry } from '../../data/virekData';
 import type { StudioProject } from '../../types/studio';
@@ -44,7 +44,7 @@ export function ProjectFeature({ project }: { project: StudioProject }) {
               <Link to={`/work/${project.id}`} className="group inline-flex min-h-11 items-center gap-1.5">
                 <span className="link-underline">Case study</span>
                 <span className="sr-only">: {project.name}</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
               {url && (
                 <a href={url} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-11 items-center gap-1.5 text-ink-2 hover:text-ink">
