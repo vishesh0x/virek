@@ -21,14 +21,24 @@ export function ProjectPage() {
 
   if (!project) {
     return (
-      <section className="shell py-32">
-        <p className="meta-label">Project not found</p>
-        <h1 className="display-lg mt-6 text-ink">That project is not here.</h1>
-        <Link to="/work" className="mt-10 inline-flex items-center gap-2 text-sm text-ink">
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span className="link-underline">Back to all work</span>
-        </Link>
-      </section>
+      <>
+        <SeoHead
+          title="Project not found | Virek Studio"
+          description="This project is not on the Virek Studio site."
+          canonicalPath="/404"
+          noindex
+        />
+        <section className="section-y">
+          <div className="shell">
+            <p className="meta-label">Project not found</p>
+            <h1 className="display-lg mt-6 text-ink">That project is not here.</h1>
+            <Link to="/work" className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink">
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span className="link-underline">Back to all work</span>
+            </Link>
+          </div>
+        </section>
+      </>
     );
   }
 
