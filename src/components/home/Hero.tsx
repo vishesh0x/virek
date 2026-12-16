@@ -8,7 +8,7 @@ import { ButtonLink } from '../ui/Button';
 import { Emphasis } from '../ui/SectionHeading';
 import { isAppProject } from '../work/WorkShowcase';
 
-/** A phone screenshot in a dark bezel. */
+/** A tall app store screen in a light frame. */
 function PhoneShot({ project, className }: { project: StudioProject; className: string }) {
   const src = toSafeDisplayImageUrl(resolveWorkImage(project.image));
   if (!src) return null;
@@ -28,7 +28,7 @@ function PhoneShot({ project, className }: { project: StudioProject; className: 
         quality={80}
         fit="cover"
         loading="eager"
-        className="block aspect-[9/16] w-full rounded-[1.15rem] object-cover"
+        className="block aspect-[9/16] w-full object-cover"
       />
     </Link>
   );

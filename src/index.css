@@ -371,11 +371,9 @@ html.dark {
   opacity: 0.35;
 }
 
-/* A phone bezel that stays dark in both themes. */
+/* A frame for a tall app store screen. The screens already draw their own phones. */
 .phone-bezel {
-  border: 6px solid #15140f;
-  background: #15140f;
-  box-shadow:
-    0 0 0 1px var(--line-strong),
-    0 40px 70px -34px rgb(var(--shadow-color) / 0.55);
+  border: 1px solid var(--line);
+  background: var(--raised);
+  box-shadow: 0 40px 70px -34px rgb(var(--shadow-color) / 0.55);
 }
