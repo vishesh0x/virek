@@ -118,13 +118,13 @@ export function ProjectPage() {
                   src={resolveWorkImage(project.image)}
                   alt={project.imageAlt}
                   width={960}
-                  height={600}
+                  height={540}
                   widths={[480, 720, 960, 1280]}
                   sizes="(max-width: 767px) 100vw, 56vw"
                   quality={80}
                   fit="cover"
                   loading="eager"
-                  className="aspect-[16/10] w-full object-cover object-top"
+                  className="aspect-[16/9] w-full object-cover object-left-top"
                 />
               </BrowserFrame>
             </div>
