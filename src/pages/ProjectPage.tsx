@@ -64,7 +64,7 @@ export function ProjectPage() {
         <header className="pb-14 pt-10 sm:pt-16">
           <div className="shell">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2">
-              <Link to="/" className="meta-label hover:text-ink">Virek</Link>
+              <Link to="/" className="meta-label hover:text-ink">Home</Link>
               <span className="meta-label" aria-hidden="true">/</span>
               <Link to="/work" className="meta-label hover:text-ink">Work</Link>
               <span className="meta-label" aria-hidden="true">/</span>
