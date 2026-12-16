@@ -649,31 +649,35 @@ export function PayPage() {
             )}
           </div>
 
-          <div className="mx-auto max-w-xl text-center space-y-3 text-xs text-ink-3">
-            <p className="inline-flex items-center gap-1.5 justify-center">
-              <Lock className="w-3.5 h-3.5 shrink-0" />
-              <span>
-                Need help with an invoice? Email{' '}
-                <a
-                  href="mailto:hello@virek.in"
-                  className="text-ink underline underline-offset-4"
-                >
-                  hello@virek.in
-                </a>
-                .
-              </span>
+          <div className="mx-auto max-w-xl space-y-4 text-center text-sm text-ink-3">
+            <p className="inline-flex items-start justify-center gap-1.5">
+              <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Payments open in the Razorpay checkout window.</span>
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-5">
-              <Link to="/privacy" className="hover:text-ink underline underline-offset-4">
-                Privacy
-              </Link>
-              <Link to="/terms" className="hover:text-ink underline underline-offset-4">
-                Terms
-              </Link>
-              <Link to="/refund-policy" className="hover:text-ink underline underline-offset-4">
-                Refund policy
-              </Link>
-            </div>
+            <p className="flex flex-wrap items-center justify-center gap-x-1">
+              <span>Need help with an invoice?</span>
+              <a
+                href="mailto:hello@virek.in"
+                className="inline-flex min-h-11 items-center px-1 text-ink underline underline-offset-4"
+              >
+                hello@virek.in
+              </a>
+            </p>
+            <nav aria-label="Policies" className="flex flex-wrap items-center justify-center gap-x-2">
+              {[
+                { to: '/privacy', label: 'Privacy' },
+                { to: '/terms', label: 'Terms' },
+                { to: '/refund-policy', label: 'Refund policy' },
+              ].map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center px-2 underline underline-offset-4 transition-colors hover:text-ink"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
           </div>
         </div>
       </section>
