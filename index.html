@@ -3,6 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Just after a deploy, the page can ask for a style file that is not ready yet.
+      // Reload once, a moment later, so visitors do not see a page with no styles.
+      addEventListener(
+        'error',
+        function (e) {
+          var t = e.target;
+          if (!t || t.tagName !== 'LINK' || t.rel !== 'stylesheet') return;
+          try {
+            var key = 'virek:chunk-reload';
+            if (Date.now() - Number(sessionStorage.getItem(key) || 0) < 10000) return;
+            sessionStorage.setItem(key, String(Date.now()));
+            setTimeout(function () { location.reload(); }, 1500);
+          } catch (err) {}
+        },
+        true
+      );
+    </script>
     <title>Virek Studio | Websites, Android apps and business systems you own</title>
     <meta
       name="description"
