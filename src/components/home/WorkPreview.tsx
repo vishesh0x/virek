@@ -82,7 +82,7 @@ export function WorkPreview() {
                     {project.name}
                   </h3>
                   <p className="pretty-text mt-3 text-[0.9375rem] leading-relaxed text-ink-2">{project.headline}</p>
-                  <div className="mt-auto flex flex-wrap gap-x-6 pt-3 text-sm font-medium">
+                  <div className="mt-auto flex flex-col items-start gap-x-6 pt-3 text-sm font-medium xl:flex-row xl:items-center">
                     <Link to={`/work/${project.id}`} className="group inline-flex min-h-11 items-center gap-1.5 text-ink">
                       <span className="link-underline">Case study</span>
                       <span className="sr-only">: {project.name}</span>
