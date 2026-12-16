@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
@@ -96,6 +96,37 @@ function loadRazorpayScript(): Promise<boolean> {
   });
 }
 
+const STATUS_LABELS: Record<PublicInvoiceSummary['status'], string> = {
+  pending: 'Awaiting payment',
+  paid: 'Paid',
+  cancelled: 'Cancelled',
+};
+
+function ReceiptRow({
+  label,
+  mono = false,
+  small = false,
+  children,
+}: {
+  label: string;
+  mono?: boolean;
+  small?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex items-baseline justify-between gap-4 py-3">
+      <dt className="shrink-0 text-ink-3">{label}</dt>
+      <dd
+        className={`min-w-0 break-words text-right text-ink ${mono ? 'font-mono font-medium' : ''} ${
+          small ? 'break-all text-xs' : ''
+        }`}
+      >
+        {children}
+      </dd>
+    </div>
+  );
+}
+
 function printVerifiedReceipt() {
   const clearPrintMode = () => document.body.classList.remove('print-receipt-mode');
   document.body.classList.add('print-receipt-mode');
@@ -118,6 +149,7 @@ export function PayPage() {
   const [status, setStatus] = useState<PaymentStatus>('idle');
   const [gatewayError, setGatewayError] = useState('');
   const [receipt, setReceipt] = useState<VerifiedReceipt | null>(null);
+  const receiptHeadingRef = useRef<HTMLHeadingElement | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -169,7 +201,7 @@ export function PayPage() {
       if (!res.ok || !data.success || data.found === false || !data.invoice) {
         setInvoice(null);
         setLookupError(
-          data.message || `No invoice found with code ${normalized}. Check your link or email hello@virek.in.`
+          data.message || `We could not find invoice ${normalized}. Check the code on your invoice.`
         );
         return;
       }
@@ -177,7 +209,7 @@ export function PayPage() {
       setInvoice(data.invoice);
     } catch {
       setInvoice(null);
-      setLookupError('Could not load invoice details. Please try again in a moment.');
+      setLookupError('We could not load this invoice. Check your connection and try again.');
     } finally {
       setLookupLoading(false);
     }
@@ -211,7 +243,7 @@ export function PayPage() {
     if (!configLoading && config && !config.configured) {
       setStatus('failed');
       setGatewayError(
-        'Online payment is not open yet. Write to hello@virek.in for direct payment details.'
+        'Online payment is not available right now. Write to us for bank transfer details.'
       );
       return;
     }
@@ -229,7 +261,7 @@ export function PayPage() {
       if (!orderRes.ok || !orderData.success || !orderData.order) {
         setStatus('failed');
         setGatewayError(
-          orderData.message || 'Could not start online checkout. Contact hello@virek.in for help.'
+          orderData.message || 'We could not start the payment. Try again, or write to us for help.'
         );
         return;
       }
@@ -237,7 +269,7 @@ export function PayPage() {
       const scriptLoaded = await loadRazorpayScript();
       if (!scriptLoaded || !window.Razorpay) {
         setStatus('failed');
-        setGatewayError('Could not load the payment window. Check your connection and try again.');
+        setGatewayError('The payment window did not load. Check your connection and try again.');
         return;
       }
 
@@ -265,7 +297,7 @@ export function PayPage() {
           ondismiss: () => {
             setStatus((current) => {
               if (current === 'checkout-open') {
-                setGatewayError('Payment window closed before completion. You can try again below.');
+                setGatewayError('You closed the payment window before the payment finished. You can try again.');
                 return 'failed';
               }
               return current;
@@ -289,7 +321,7 @@ export function PayPage() {
               setStatus('failed');
               setGatewayError(
                 verifyData.message ||
-                  'Server signature check failed. Contact hello@virek.in with your order ID.'
+                  'We could not confirm this payment. Before you try again, write to us with your invoice code.'
               );
               return;
             }
@@ -308,7 +340,7 @@ export function PayPage() {
           } catch {
             setStatus('failed');
             setGatewayError(
-              'Could not verify payment with server. Contact hello@virek.in with your invoice code.'
+              'We could not confirm this payment. Before you try again, write to us with your invoice code.'
             );
           }
         },
@@ -318,16 +350,20 @@ export function PayPage() {
         setStatus('failed');
         setGatewayError(
           failure.error?.description ||
-            'Payment did not complete. Check your card or UPI limit and try again.'
+            'The payment did not go through. You can try again or choose another payment method.'
         );
       });
 
       rzp.open();
     } catch {
       setStatus('failed');
-      setGatewayError('Network error while contacting payment server. Try again in a moment.');
+      setGatewayError('We could not reach the payment server. Check your connection and try again.');
     }
   };
+
+  useEffect(() => {
+    if (status === 'verified') receiptHeadingRef.current?.focus();
+  }, [status]);
 
   const resetLookup = () => {
     setReceipt(null);
@@ -352,77 +388,79 @@ export function PayPage() {
         ])}
       />
 
-      <section className="py-14 sm:py-20">
+      <section className="section-pb pt-10 sm:pt-16">
         <div className="shell space-y-10">
           <div className="mx-auto max-w-xl text-center space-y-4">
-            <p className="text-[0.8125rem] text-ink-3">
-              Client billing
-            </p>
-            <h1 className="display-lg text-ink balance-text">
-              Pay an invoice
-            </h1>
+            <p className="meta-label">Client billing</p>
+            <h1 className="display-lg text-ink balance-text">Pay an invoice</h1>
             <p className="text-base leading-[1.6] text-ink-2">
               Open the invoice link we sent you, or type your invoice code below.
             </p>
           </div>
 
-          <div data-print-receipt={status === 'verified' && receipt ? '' : undefined} className="mx-auto max-w-xl border border-line bg-raised rounded-2xl p-6 sm:p-8 space-y-6">
+          <p className="sr-only" aria-live="polite">
+            {lookupLoading
+              ? 'Loading invoice.'
+              : status === 'creating-order'
+              ? 'Opening the payment window.'
+              : status === 'verifying'
+              ? 'Confirming your payment.'
+              : ''}
+          </p>
+
+          <div
+            data-print-receipt={status === 'verified' && receipt ? '' : undefined}
+            aria-busy={lookupLoading || status === 'creating-order' || status === 'verifying'}
+            className="mx-auto max-w-xl border border-line bg-raised rounded-2xl p-5 sm:p-8 space-y-6"
+          >
             {status === 'verified' && receipt ? (
               <div className="space-y-6">
                 <div className="print-only border-b border-line-strong pb-5">
                   <VirekLogo height={30} />
-                  <h2 className="mt-2 text-lg font-medium">Payment receipt</h2>
+                  <p className="mt-2 text-lg font-medium">Payment receipt</p>
                   <p className="mt-1 text-xs text-ink-3">Verified {new Date(receipt.verifiedAt).toLocaleString()}</p>
                 </div>
-                <div className="flex items-center gap-2.5 text-sm font-medium text-ok">
-                  <CheckCircle2 className="w-5 h-5" />
-                  <span>Payment confirmed</span>
+                <div className="print-hidden flex items-center gap-2.5 text-ok">
+                  <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
+                  <h2 ref={receiptHeadingRef} tabIndex={-1} className="text-base font-medium focus:outline-none">
+                    Payment confirmed
+                  </h2>
                 </div>
+                <p className="print-hidden text-sm leading-relaxed text-ink-2">
+                  Thank you. Keep this receipt for your records. You can print it or save it as a PDF.
+                </p>
 
                 <dl className="divide-y divide-line border-y border-line text-sm">
-                  <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-ink-3">Invoice code</dt>
-                    <dd className="font-mono font-medium text-ink">
-                      {receipt.invoiceId}
-                    </dd>
-                  </div>
-                  <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-ink-3">Amount paid</dt>
-                    <dd className="font-mono font-medium text-ink tabular-nums">
+                  <ReceiptRow label="Invoice code" mono>
+                    {receipt.invoiceId}
+                  </ReceiptRow>
+                  <ReceiptRow label="Amount paid" mono>
+                    <span className="tabular-nums">
                       {formatCurrencyAmount(receipt.amount, receipt.currency)} ({receipt.currency})
-                    </dd>
-                  </div>
-                  <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-ink-3">Client name</dt>
-                    <dd className="text-ink">{receipt.clientName}</dd>
-                  </div>
-                  <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-ink-3">Payment reference</dt>
-                    <dd className="font-mono text-xs text-ink">
-                      {receipt.paymentId}
-                    </dd>
-                  </div>
-                  <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-ink-3">Order reference</dt>
-                    <dd className="font-mono text-xs text-ink">
-                      {receipt.orderId}
-                    </dd>
-                  </div>
+                    </span>
+                  </ReceiptRow>
+                  <ReceiptRow label="Client">{receipt.clientName}</ReceiptRow>
+                  <ReceiptRow label="Payment reference" mono small>
+                    {receipt.paymentId}
+                  </ReceiptRow>
+                  <ReceiptRow label="Order reference" mono small>
+                    {receipt.orderId}
+                  </ReceiptRow>
                 </dl>
 
-                <div className="print-hidden flex flex-wrap items-center justify-center gap-3">
+                <div className="print-hidden flex flex-col gap-3 sm:flex-row">
                   <button
                     type="button"
                     onClick={printVerifiedReceipt}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-paper bg-ink hover:bg-accent hover:text-on-accent rounded-2xl cursor-pointer"
+                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-on-accent"
                   >
-                    <Printer className="w-4 h-4" />
-                    Print / Save as PDF
+                    <Printer className="w-4 h-4" aria-hidden="true" />
+                    Print or save as PDF
                   </button>
                   <button
                     type="button"
                     onClick={resetLookup}
-                    className="px-4 py-2.5 text-xs font-medium rounded-2xl border border-line-strong text-ink cursor-pointer"
+                    className="inline-flex h-12 flex-1 items-center justify-center rounded-full border border-line-strong px-5 text-sm font-medium text-ink transition-colors hover:border-ink"
                   >
                     Look up another invoice
                   </button>
@@ -463,12 +501,12 @@ export function PayPage() {
                     >
                       {lookupLoading ? (
                         <>
-                          <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                          Checking...
+                          <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                          Loading
                         </>
                       ) : (
                         <>
-                          <Search className="w-3.5 h-3.5" />
+                          <Search className="w-3.5 h-3.5" aria-hidden="true" />
                           Load invoice
                         </>
                       )}
@@ -482,82 +520,71 @@ export function PayPage() {
                 {lookupError && (
                   <div
                     role="alert"
-                    className="p-4 rounded-2xl border border-danger/40 bg-danger/5 flex items-start gap-3 text-xs text-danger"
+                    className="p-4 rounded-2xl border border-danger/40 bg-danger/5 flex items-start gap-3 text-sm text-danger"
                   >
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                    <div className="space-y-1.5">
-                      <p id="pay-invoice-error" className="font-medium">{lookupError}</p>
-                      <p>
-                        If you have not received an invoice code yet, request a scope review at{' '}
-                        <Link to="/contact" className="underline underline-offset-4">
-                          contact Virek Studio
-                        </Link>
-                        .
-                      </p>
-                    </div>
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <p id="pay-invoice-error" className="font-medium">
+                      {lookupError}
+                    </p>
+                  </div>
+                )}
+
+                {lookupLoading && !invoice && (
+                  <div className="flex items-center gap-2.5 border-t border-line pt-5 text-sm text-ink-2">
+                    <RefreshCw className="w-4 h-4 shrink-0 animate-spin" aria-hidden="true" />
+                    <span>Loading the invoice</span>
                   </div>
                 )}
 
                 {invoice && (
-                  <div className="pt-4 border-t border-line space-y-5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <p className="text-[0.8125rem] text-ink-3">
-                          Invoice
-                        </p>
-                        <p className="font-mono text-base font-medium text-ink">
-                          {invoice.invoiceCode}
-                        </p>
+                  <div className="pt-5 border-t border-line space-y-5">
+                    <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+                      <div className="min-w-0">
+                        <h2 className="meta-label">Invoice</h2>
+                        <p className="break-all font-mono text-base font-medium text-ink">{invoice.invoiceCode}</p>
                       </div>
                       <span
-                        className={`text-xs font-medium capitalize ${
+                        className={`inline-flex items-center rounded-full border px-3 py-1 text-[0.8125rem] font-medium ${
                           invoice.status === 'paid'
-                            ? 'text-ok'
+                            ? 'border-ok/40 text-ok'
                             : invoice.status === 'cancelled'
-                            ? 'text-danger'
-                            : 'text-ink-2'
+                            ? 'border-danger/40 text-danger'
+                            : 'border-line-strong text-ink-2'
                         }`}
                       >
-                        {invoice.status}
+                        {STATUS_LABELS[invoice.status]}
                       </span>
                     </div>
 
                     <dl className="divide-y divide-line border-y border-line text-sm">
-                      <div className="py-3 flex justify-between gap-4">
-                        <dt className="text-ink-3">Client</dt>
-                        <dd className="text-ink font-medium text-right">
-                          {invoice.clientName}
-                        </dd>
-                      </div>
+                      <ReceiptRow label="Client">
+                        <span className="font-medium">{invoice.clientName}</span>
+                      </ReceiptRow>
                       {invoice.milestoneNote && (
-                        <div className="py-3 flex justify-between gap-4">
-                          <dt className="text-ink-3">Milestone</dt>
-                          <dd className="text-ink-2 text-right">
-                            {invoice.milestoneNote}
-                          </dd>
-                        </div>
+                        <ReceiptRow label="Milestone">
+                          <span className="text-ink-2">{invoice.milestoneNote}</span>
+                        </ReceiptRow>
                       )}
-                      <div className="py-3 flex justify-between gap-4">
-                        <dt className="text-ink-3">Amount due</dt>
-                        <dd className="font-mono text-base font-medium text-ink tabular-nums">
+                      <ReceiptRow label={invoice.status === 'pending' ? 'Amount due' : 'Amount'} mono>
+                        <span className="text-base tabular-nums">
                           {formatCurrencyAmount(invoice.amount, invoice.currency)} ({invoice.currency})
-                        </dd>
-                      </div>
+                        </span>
+                      </ReceiptRow>
                     </dl>
 
                     {gatewayError && (
                       <div
                         role="alert"
-                        className="p-4 rounded-2xl border border-danger/40 bg-danger/5 flex items-start gap-3 text-xs text-danger"
+                        className="p-4 rounded-2xl border border-danger/40 bg-danger/5 flex items-start gap-3 text-sm text-danger"
                       >
-                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                        <div className="space-y-2">
+                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                        <div className="space-y-1">
                           <p className="font-medium">{gatewayError}</p>
                           <a
-                            href="mailto:hello@virek.in"
-                            className="inline-flex items-center gap-1 underline underline-offset-4"
+                            href={`mailto:hello@virek.in?subject=${encodeURIComponent(`Invoice ${invoice.invoiceCode}`)}`}
+                            className="inline-flex min-h-11 items-center gap-1.5 underline underline-offset-4"
                           >
-                            <Mail className="w-3.5 h-3.5" />
+                            <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                             hello@virek.in
                           </a>
                         </div>
@@ -569,21 +596,21 @@ export function PayPage() {
                         type="button"
                         onClick={() => void handlePayInvoice()}
                         disabled={status === 'creating-order' || status === 'verifying'}
-                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-paper bg-ink hover:bg-accent hover:text-on-accent disabled:opacity-60 rounded-2xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="w-full inline-flex h-13 items-center justify-center gap-2 px-6 text-base font-medium text-paper bg-ink hover:bg-accent hover:text-on-accent disabled:cursor-not-allowed disabled:opacity-60 rounded-full transition-colors"
                       >
                         {status === 'creating-order' ? (
                           <>
-                            <RefreshCw className="w-4 h-4 animate-spin" />
-                            Opening checkout…
+                            <RefreshCw className="w-4 h-4 animate-spin" aria-hidden="true" />
+                            Opening the payment window
                           </>
                         ) : status === 'verifying' ? (
                           <>
-                            <RefreshCw className="w-4 h-4 animate-spin" />
-                            Confirming payment…
+                            <RefreshCw className="w-4 h-4 animate-spin" aria-hidden="true" />
+                            Confirming your payment
                           </>
                         ) : (
                           <>
-                            <CreditCard className="w-4 h-4" />
+                            <CreditCard className="w-4 h-4" aria-hidden="true" />
                             Pay {formatCurrencyAmount(invoice.amount, invoice.currency)}
                           </>
                         )}
@@ -591,27 +618,28 @@ export function PayPage() {
                     )}
 
                     {invoice.status === 'paid' && (
-                      <div className="p-4 rounded-2xl border border-ok/40 bg-ok/5 flex items-center gap-2.5 text-xs font-medium text-ok">
-                        <CheckCircle2 className="w-4 h-4 shrink-0" />
-                        <span>This invoice is already marked as paid in full.</span>
+                      <div className="p-4 rounded-2xl border border-ok/40 bg-ok/5 flex items-start gap-2.5 text-sm font-medium text-ok">
+                        <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>This invoice is paid in full. Nothing is due.</span>
                       </div>
                     )}
 
                     {invoice.status === 'cancelled' && (
-                      <div className="p-4 rounded-2xl border border-line bg-paper text-xs text-ink-2">
-                        This invoice has been cancelled. Contact hello@virek.in if you need a revised bill.
+                      <div className="p-4 rounded-2xl border border-line bg-paper text-sm leading-relaxed text-ink-2">
+                        This invoice is cancelled. If you need a new invoice, write to{' '}
+                        <a href="mailto:hello@virek.in" className="text-ink underline underline-offset-4">
+                          hello@virek.in
+                        </a>
+                        .
                       </div>
                     )}
                   </div>
                 )}
 
                 {!invoice && !lookupError && !lookupLoading && (
-                  <p className="text-xs leading-relaxed text-ink-3">
-                    Each invoice has a fixed amount and currency for one milestone. Want to start a new project?{' '}
-                    <Link
-                      to="/contact"
-                      className="font-medium text-ink underline underline-offset-4"
-                    >
+                  <p className="text-sm leading-relaxed text-ink-3">
+                    Each invoice is for one milestone, with a fixed amount and currency. Starting a new project?{' '}
+                    <Link to="/contact" className="font-medium text-ink underline underline-offset-4">
                       Send a project brief
                     </Link>
                     .
