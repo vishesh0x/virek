@@ -1,10 +1,10 @@
-import { CapabilitiesSection } from '../components/CapabilitiesSection';
 import { FaqSection } from '../components/FaqSection';
 import { ProcessSection } from '../components/ProcessSection';
 import { SeoHead } from '../components/SeoHead';
 import { ROUTE_META } from '../data/routeMeta';
 import { Hero } from '../components/home/Hero';
 import { WorkPreview } from '../components/home/WorkPreview';
+import { HomeServices } from '../components/home/HomeServices';
 import { useStudioData } from '../context/StudioDataContext';
 
 export function HomePage() {
@@ -38,7 +38,7 @@ export function HomePage() {
 
       <WorkPreview />
 
-      <CapabilitiesSection />
+      <HomeServices />
       <ProcessSection />
       <FaqSection />
     </>

@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { useStudioData } from '../context/StudioDataContext';
 import { SectionHeading } from './ui/SectionHeading';
 
-const EVERY_PROJECT = [
+export const EVERY_PROJECT = [
   { title: 'Written scope', text: 'A fixed scope and price for each milestone before any work starts.' },
   { title: 'Weekly preview', text: 'A private link to the working build from the first week.' },
   { title: 'Full handover', text: 'The repository, keys, accounts and a short guide to run it.' },
