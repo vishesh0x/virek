@@ -1,5 +1,4 @@
 import { CapabilitiesSection } from '../components/CapabilitiesSection';
-import { EngagementSection } from '../components/EngagementSection';
 import { FaqSection } from '../components/FaqSection';
 import { ProcessSection } from '../components/ProcessSection';
 import { SeoHead } from '../components/SeoHead';
@@ -41,7 +40,6 @@ export function HomePage() {
 
       <CapabilitiesSection />
       <ProcessSection />
-      <EngagementSection />
       <FaqSection />
     </>
   );
