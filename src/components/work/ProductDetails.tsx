@@ -27,7 +27,7 @@ export function VerseDemo() {
               type="button"
               aria-pressed={layers[layer]}
               onClick={() => setLayers((prev) => ({ ...prev, [layer]: !prev[layer] }))}
-              className={`rounded-full border px-3 py-1 text-xs capitalize transition-colors ${
+              className={`min-h-11 rounded-full border px-4 text-sm capitalize transition-colors ${
                 layers[layer] ? 'border-ink bg-ink text-paper' : 'border-line text-ink-3 hover:border-line-strong'
               }`}
             >
@@ -46,7 +46,7 @@ export function VerseDemo() {
                   type="button"
                   aria-pressed={item.id === word.id}
                   onClick={() => setWordId(item.id)}
-                  className={`rounded-lg border px-2.5 py-1 text-lg transition-colors ${
+                  className={`min-h-11 rounded-lg border px-3 py-1 text-lg transition-colors ${
                     item.id === word.id
                       ? 'border-accent bg-accent-soft text-ink'
                       : 'border-line text-ink hover:border-line-strong'
@@ -113,7 +113,7 @@ export function SpecTabs({ productId, exclude = [] }: { productId: string; exclu
             aria-selected={tab.id === active.id}
             aria-controls={`spec-panel-${tab.id}`}
             onClick={() => setActiveId(tab.id)}
-            className={`shrink-0 rounded-full border px-4 py-2.5 text-left text-sm transition-colors lg:rounded-[1.1rem] lg:px-5 lg:py-4 ${
+            className={`min-h-11 shrink-0 rounded-full border px-4 py-2.5 text-left text-sm transition-colors lg:rounded-[1.1rem] lg:px-5 lg:py-4 ${
               tab.id === active.id ? 'border-ink bg-ink text-paper' : 'border-line bg-raised text-ink hover:border-line-strong'
             }`}
           >
