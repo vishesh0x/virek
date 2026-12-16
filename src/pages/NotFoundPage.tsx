@@ -12,7 +12,7 @@ export function NotFoundPage() {
         noindex
       />
 
-      <section className="py-24 sm:py-32">
+      <section className="section-y">
         <div className="mx-auto max-w-xl px-5 sm:px-8 text-center space-y-8">
           <div className="space-y-4 border-b border-line pb-8">
             <p className="text-[0.8125rem] text-ink-3">

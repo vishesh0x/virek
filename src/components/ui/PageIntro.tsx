@@ -48,7 +48,7 @@ export function PageIntro({
 /** Links to the next pages, at the bottom of inner pages. */
 export function PageNext({ items }: { items: { to: string; label: string; title: string }[] }) {
   return (
-    <nav aria-label="More pages" className="pb-24 sm:pb-32">
+    <nav aria-label="More pages" className="section-pb">
       <div className="shell grid gap-x-6 md:grid-cols-2">
         {items.map((item) => (
           <Link

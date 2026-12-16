@@ -29,7 +29,7 @@ export function AboutPage() {
 
       <PageIntro label="About" title={siteSettings.aboutHeadline} intro={siteSettings.aboutIntro} />
 
-      <section aria-labelledby="principles-title" className="pb-24 sm:pb-32">
+      <section aria-labelledby="principles-title" className="section-pb">
         <div className="shell space-y-14">
           <SectionHeading
             id="principles-title"
@@ -52,7 +52,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="stack-title" className="pb-24 sm:pb-32">
+      <section aria-labelledby="stack-title" className="section-pb">
         <div className="shell space-y-14">
           <SectionHeading
             id="stack-title"

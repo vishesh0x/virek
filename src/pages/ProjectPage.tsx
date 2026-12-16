@@ -120,7 +120,7 @@ export function ProjectPage() {
         )}
 
         {/* What we built */}
-        <section className="py-24 sm:py-32">
+        <section className="section-y">
           <div className="shell space-y-14">
             <SectionHeading title="What it does." />
             <ul className="grid gap-x-6 gap-y-8 md:grid-cols-2">
@@ -134,7 +134,7 @@ export function ProjectPage() {
         </section>
 
         {project.id === 'gitaverse' && (
-          <section className="pb-24 sm:pb-32">
+          <section className="section-pb">
             <div className="shell space-y-14">
               <SectionHeading
                 title="Tap a word. Read its meaning."
@@ -146,7 +146,7 @@ export function ProjectPage() {
         )}
 
         {(project.id === 'voffice' || project.id === 'gitaverse') && (
-          <section className="pb-24 sm:pb-32">
+          <section className="section-pb">
             <div className="shell space-y-14">
               <SectionHeading
                 title="How it is built."
@@ -156,7 +156,7 @@ export function ProjectPage() {
           </section>
         )}
 
-        <section className="pb-24 sm:pb-32">
+        <section className="section-pb">
           <div className="shell grid gap-4 md:grid-cols-2">
             <Link
               to={`/contact?similar=${encodeURIComponent(project.name)}`}

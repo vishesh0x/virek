@@ -40,7 +40,7 @@ export function HomePage() {
 
       <Hero />
 
-      <section aria-labelledby="work-title" className="space-y-14 py-24 sm:py-32">
+      <section aria-labelledby="work-title" className="space-y-14 section-y">
         <div className="shell">
           <SectionHeading
             id="work-title"

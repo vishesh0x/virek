@@ -17,7 +17,7 @@ export function ProcessSection({
   const steps = content.processSteps;
 
   return (
-    <section aria-labelledby="process-title" className="py-24 sm:py-32">
+    <section aria-labelledby="process-title" className="section-y">
       <div className="shell space-y-14">
         <SectionHeading
           id="process-title"

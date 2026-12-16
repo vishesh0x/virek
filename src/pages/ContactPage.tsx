@@ -150,7 +150,7 @@ export function ContactPage() {
         ]}
       />
 
-      <section id="inquiry" className="pb-24 pt-10 sm:pb-32 sm:pt-16">
+      <section id="inquiry" className="section-pb pt-10 sm:pt-16">
         <div className="shell grid grid-cols-12 gap-x-6 gap-y-14">
           <div className="col-span-12 flex flex-col justify-between gap-12 lg:col-span-5">
             <div>

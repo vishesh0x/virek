@@ -23,7 +23,7 @@ export function CapabilitiesSection({
   const caps = content.capabilities;
 
   return (
-    <section aria-labelledby="services-title" className="py-24 sm:py-32">
+    <section aria-labelledby="services-title" className="section-y">
       <div className="shell space-y-14">
         <SectionHeading
           id="services-title"

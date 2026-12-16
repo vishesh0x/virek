@@ -33,7 +33,7 @@ export function WorkPage() {
 
       <PageIntro label="Work" title={siteSettings.workHeadline} intro={siteSettings.workIntro} />
 
-      <section aria-labelledby="apps-title" className="space-y-14 pb-24 sm:pb-32">
+      <section aria-labelledby="apps-title" className="space-y-14 section-pb">
         <div className="shell">
           <SectionHeading
             id="apps-title"
@@ -44,7 +44,7 @@ export function WorkPage() {
         <ProjectFeatureList />
       </section>
 
-      <section aria-labelledby="sites-title" className="py-24 sm:py-32">
+      <section aria-labelledby="sites-title" className="section-y">
         <div className="shell space-y-14">
           <SectionHeading
             id="sites-title"

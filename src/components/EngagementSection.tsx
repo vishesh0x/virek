@@ -11,7 +11,7 @@ export function EngagementSection({
   selectedModel?: EngagementModel;
 }) {
   return (
-    <section id="engagement" aria-labelledby="engagement-title" className="py-24 sm:py-32">
+    <section id="engagement" aria-labelledby="engagement-title" className="section-y">
       <div className="shell space-y-14">
         <SectionHeading
           id="engagement-title"

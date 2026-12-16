@@ -7,7 +7,7 @@ export function FaqSection({ limit }: { index?: string; limit?: number }) {
   const email = content.siteSettings.contactEmail || 'hello@virek.in';
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="py-24 sm:py-32">
+    <section id="faq" aria-labelledby="faq-title" className="section-y">
       <div className="shell grid grid-cols-12 gap-x-6 gap-y-12">
         <div className="col-span-12 lg:col-span-4">
           <div className="lg:sticky lg:top-28">
