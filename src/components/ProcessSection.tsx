@@ -46,3 +46,134 @@ export function ProcessSection({
     </section>
   );
 }
+
+interface StepExtra {
+  slug: string;
+  fromYou: string[];
+  alsoGet: string[];
+}
+
+/** Page-only detail for each step, matched to the admin-editable step by its number. */
+const STEP_EXTRAS: Record<string, StepExtra> = {
+  '01': {
+    slug: 'scope',
+    fromYou: [
+      'A short note on what you want to build, by the contact form or by email',
+      'Time for one scope call',
+      'Links to the site, sheets or tools you use now, if you have them',
+    ],
+    alsoGet: ['A fixed price for each milestone, before any work starts'],
+  },
+  '02': {
+    slug: 'first-build',
+    fromYou: ['Your text, logo and photos', 'Your notes on the first preview'],
+    alsoGet: ['A look at the working software every week'],
+  },
+  '03': {
+    slug: 'finish-and-test',
+    fromYou: [
+      'Your notes on each weekly preview',
+      'Access to your payment or WhatsApp accounts, if the project uses them',
+    ],
+    alsoGet: [],
+  },
+  '04': {
+    slug: 'launch-and-handover',
+    fromYou: ['Access to your domain or your Google Play account', 'Payment of the last milestone'],
+    alsoGet: ['The hosting setup and every account in your name', 'A short guide to run it'],
+  },
+};
+
+function stepSlug(step: { step: string }, idx: number) {
+  return `step-${STEP_EXTRAS[step.step]?.slug ?? idx + 1}`;
+}
+
+function Dash() {
+  return <span className="mt-[0.6em] h-px w-3 shrink-0 bg-ink-3" aria-hidden="true" />;
+}
+
+/** Links to each step on the Process page, for the page intro. */
+export function ProcessJumpLinks() {
+  const { content } = useStudioData();
+  return (
+    <ul className="border-b border-line">
+      {content.processSteps.map((step, idx) => (
+        <li key={step.id || step.step}>
+          <a
+            href={`#${stepSlug(step, idx)}`}
+            className="group flex min-h-11 items-baseline justify-between gap-4 border-t border-line py-3"
+          >
+            <span className="text-base font-medium text-ink transition-colors group-hover:text-accent">{step.title}</span>
+            <span className="shrink-0 text-[0.8125rem] text-ink-3">{step.duration}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Each step in full: what happens, what we need from you, what you get and how long it takes. */
+export function ProcessStepDetails() {
+  const { content } = useStudioData();
+
+  return (
+    <ol className="space-y-16 sm:space-y-20">
+      {content.processSteps.map((step, idx) => {
+        const extra = STEP_EXTRAS[step.step];
+        const slug = stepSlug(step, idx);
+        const youGet = [step.artifact, ...(extra?.alsoGet ?? [])].filter(Boolean);
+        return (
+          <li key={step.id || step.step} id={slug} className="scroll-mt-24">
+            <div className="grid grid-cols-12 gap-x-6 gap-y-8 border-t border-ink pt-6">
+              <div className="col-span-12 space-y-3 lg:col-span-4">
+                <p className="flex items-baseline gap-3 text-[0.8125rem] text-ink-3">
+                  <span className="tabular-nums text-ink">Step {step.step}</span>
+                  <span aria-hidden="true">/</span>
+                  <span>{step.duration}</span>
+                </p>
+                <h3 id={`${slug}-title`} className="display-md balance-text text-ink">
+                  {step.title}
+                </h3>
+              </div>
+
+              <dl className="col-span-12 grid gap-x-6 gap-y-8 md:grid-cols-2 lg:col-span-8">
+                <div className="space-y-2 md:col-span-2">
+                  <dt className="meta-label">What happens</dt>
+                  <dd className="pretty-text max-w-[60ch] text-lg leading-snug text-ink">{step.description}</dd>
+                </div>
+                {extra && (
+                  <div className="space-y-3">
+                    <dt className="meta-label">What we need from you</dt>
+                    <dd>
+                      <ul className="space-y-2.5">
+                        {extra.fromYou.map((item) => (
+                          <li key={item} className="flex gap-3 text-[0.9375rem] leading-snug text-ink-2">
+                            <Dash />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                )}
+                <div className="space-y-3">
+                  <dt className="meta-label">What you get</dt>
+                  <dd>
+                    <ul className="space-y-2.5">
+                      {youGet.map((item) => (
+                        <li key={item} className="flex gap-3 text-[0.9375rem] leading-snug text-ink">
+                          <Dash />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
