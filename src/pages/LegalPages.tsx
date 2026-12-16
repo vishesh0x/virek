@@ -1,6 +1,13 @@
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
 import { ROUTE_META } from '../data/routeMeta';
+
+const LEGAL_LINKS = [
+  { to: '/privacy', label: 'Privacy policy' },
+  { to: '/terms', label: 'Terms of service' },
+  { to: '/refund-policy', label: 'Refund policy' },
+  { to: '/pay', label: 'Client billing' },
+];
 
 interface LegalSection {
   heading: string;
@@ -62,20 +69,24 @@ function LegalDocument({
             ))}
           </div>
 
-          <div className="pt-8 border-t border-line flex flex-wrap items-center justify-center gap-5 text-xs text-ink-2">
-            <Link to="/privacy" className="hover:text-ink underline underline-offset-4">
-              Privacy Policy
-            </Link>
-            <Link to="/terms" className="hover:text-ink underline underline-offset-4">
-              Terms of Service
-            </Link>
-            <Link to="/refund-policy" className="hover:text-ink underline underline-offset-4">
-              Refund Policy
-            </Link>
-            <Link to="/pay" className="hover:text-ink underline underline-offset-4">
-              Client Billing
-            </Link>
-          </div>
+          <nav aria-label="Legal pages" className="pt-8 border-t border-line">
+            <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-sm text-ink-2">
+              {LEGAL_LINKS.map((item) => (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    className={({ isActive }) =>
+                      `inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink ${
+                        isActive ? 'font-medium text-ink decoration-2' : ''
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
     </>
@@ -89,7 +100,7 @@ export function PrivacyPage() {
       seoTitle={ROUTE_META['/privacy'].title}
       seoDescription={ROUTE_META['/privacy'].description}
       canonicalPath="/privacy"
-      breadcrumbLabel="Privacy Policy"
+      breadcrumbLabel="Privacy policy"
       updatedDate="December 14, 2026"
       sections={[
         {
@@ -130,7 +141,7 @@ export function TermsPage() {
       seoTitle={ROUTE_META['/terms'].title}
       seoDescription={ROUTE_META['/terms'].description}
       canonicalPath="/terms"
-      breadcrumbLabel="Terms of Service"
+      breadcrumbLabel="Terms of service"
       updatedDate="December 14, 2026"
       sections={[
         {
@@ -170,7 +181,7 @@ export function RefundPolicyPage() {
       seoTitle={ROUTE_META['/refund-policy'].title}
       seoDescription={ROUTE_META['/refund-policy'].description}
       canonicalPath="/refund-policy"
-      breadcrumbLabel="Refund Policy"
+      breadcrumbLabel="Refund policy"
       updatedDate="December 14, 2026"
       sections={[
         {
