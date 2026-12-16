@@ -45,6 +45,9 @@ declare global {
   }
 }
 
+const INVALID_CODE_MESSAGE =
+  'Check the invoice code. It starts with VRK-, then the year, then 8 letters and numbers.';
+
 interface PaymentConfig {
   configured: boolean;
   keyId: string | null;
@@ -147,7 +150,7 @@ export function PayPage() {
 
     if (!isValidInvoiceCode(normalized)) {
       setInvoice(null);
-      setLookupError('Enter a valid invoice code (for example, VRK-2026-7KQ4MX9T).');
+      setLookupError(INVALID_CODE_MESSAGE);
       return;
     }
 
@@ -192,7 +195,7 @@ export function PayPage() {
     const normalized = normalizeInvoiceId(lookupInput);
     if (!isValidInvoiceCode(normalized)) {
       setInvoice(null);
-      setLookupError('Enter a valid invoice code (for example, VRK-2026-7KQ4MX9T).');
+      setLookupError(INVALID_CODE_MESSAGE);
       return;
     }
     setSearchParams({ invoice: normalized });
@@ -437,19 +440,26 @@ export function PayPage() {
                   <div className="flex flex-col sm:flex-row gap-2.5">
                     <input
                       id="pay-invoice-lookup"
+                      name="invoice"
                       type="text"
                       value={lookupInput}
                       onChange={(e) => {
                         setLookupInput(e.target.value);
                         if (lookupError) setLookupError('');
                       }}
-                      placeholder="VRK-2026-7KQ4MX9T"
-                      className="flex-1 px-3.5 py-2.5 text-sm font-mono uppercase rounded-2xl border border-line-strong bg-paper text-ink focus:outline-none focus:ring-2 focus:ring-ink"
+                      placeholder="VRK-YYYY-XXXXXXXX"
+                      autoComplete="off"
+                      autoCapitalize="characters"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      aria-invalid={Boolean(lookupError)}
+                      aria-describedby={`pay-invoice-hint${lookupError ? ' pay-invoice-error' : ''}`}
+                      className="h-12 min-w-0 flex-1 px-4 text-base font-mono uppercase rounded-2xl border border-line-strong bg-paper text-ink placeholder:font-sans placeholder:normal-case placeholder:text-ink-3 focus:outline-none focus:ring-2 focus:ring-ink aria-[invalid=true]:border-danger"
                     />
                     <button
                       type="submit"
                       disabled={lookupLoading}
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-medium rounded-2xl border border-ink bg-paper text-ink hover:bg-ink hover:text-paper transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+                      className="inline-flex h-12 items-center justify-center gap-1.5 px-5 text-sm font-medium rounded-2xl border border-ink bg-paper text-ink hover:bg-ink hover:text-paper transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
                     >
                       {lookupLoading ? (
                         <>
@@ -464,6 +474,9 @@ export function PayPage() {
                       )}
                     </button>
                   </div>
+                  <p id="pay-invoice-hint" className="text-[0.8125rem] leading-relaxed text-ink-3">
+                    The code is on the invoice we sent you. It looks like VRK-YYYY-XXXXXXXX.
+                  </p>
                 </form>
 
                 {lookupError && (
@@ -473,7 +486,7 @@ export function PayPage() {
                   >
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                     <div className="space-y-1.5">
-                      <p className="font-medium">{lookupError}</p>
+                      <p id="pay-invoice-error" className="font-medium">{lookupError}</p>
                       <p>
                         If you have not received an invoice code yet, request a scope review at{' '}
                         <Link to="/contact" className="underline underline-offset-4">
