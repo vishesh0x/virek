@@ -1,7 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
 import { ButtonLink } from '../components/ui/Button';
+import { PageNext } from '../components/ui/PageIntro';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { OptimizedImage } from '../components/OptimizedImage';
 import { BrowserFrame, hostOf } from '../components/work/DeviceFrames';
@@ -177,34 +178,16 @@ export function ProjectPage() {
             </div>
           </section>
         )}
-
-        <section className="section-pb">
-          <div className="shell grid gap-4 md:grid-cols-2">
-            <Link
-              to={`/contact?similar=${encodeURIComponent(project.name)}`}
-              className="group flex flex-col justify-between gap-12 bg-ink p-7 text-paper sm:p-9"
-            >
-              <span className="text-[0.8125rem] text-paper/60">Have a similar project?</span>
-              <span className="flex items-end justify-between gap-6">
-                <span className="display-md">Tell us about it.</span>
-                <ArrowUpRight className="h-7 w-7 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
-              </span>
-            </Link>
-            {next && next.id !== project.id && (
-              <Link
-                to={`/work/${next.id}`}
-                className="group flex flex-col justify-between gap-12 border border-line bg-raised p-7 transition-colors hover:border-ink sm:p-9"
-              >
-                <span className="meta-label">Next project</span>
-                <span className="flex items-end justify-between gap-6">
-                  <span className="display-md text-ink transition-colors group-hover:text-accent">{next.name}</span>
-                  <span className="text-sm text-ink-3">{next.category}</span>
-                </span>
-              </Link>
-            )}
-          </div>
-        </section>
       </article>
+
+      <PageNext
+        items={[
+          ...(next && next.id !== project.id
+            ? [{ to: `/work/${next.id}`, label: 'Next project', title: next.name }]
+            : []),
+          { to: '/work', label: 'All projects', title: 'Our work' },
+        ]}
+      />
     </>
   );
 }
