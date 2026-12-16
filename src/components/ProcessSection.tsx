@@ -26,17 +26,22 @@ export function ProcessSection({
           intro={intro ?? 'You see working software every week, and you know the cost of the next milestone before it starts.'}
         />
 
-        <ol className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="relative grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <span className="absolute inset-x-0 top-5 hidden h-px bg-line-strong lg:block" aria-hidden="true" />
           {steps.map((step) => (
-            <li key={step.id || step.step} className="flex flex-col gap-4 border-t border-ink pt-5">
-              <div className="flex items-baseline justify-between gap-4 text-[0.8125rem] text-ink-3">
-                <span className="tabular-nums text-ink">{step.step}</span>
-                <span>{step.duration}</span>
+            <li key={step.id || step.step} className="relative flex flex-col gap-4">
+              <div className="flex items-center justify-between gap-4">
+                <span className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink bg-paper font-mono text-[0.8125rem] tabular-nums text-ink">
+                  {step.step}
+                </span>
+                <span className="relative rounded-full border border-line bg-paper px-3 py-1 text-[0.8125rem] text-ink-2">
+                  {step.duration}
+                </span>
               </div>
-              <h3 className="font-display text-[1.5rem] font-medium leading-[1.1] tracking-[-0.025em] text-ink">{step.title}</h3>
+              <h3 className="mt-2 font-display text-[1.5rem] font-medium leading-[1.1] tracking-[-0.025em] text-ink">{step.title}</h3>
               <p className="pretty-text text-[0.9375rem] leading-relaxed text-ink-2">{step.description}</p>
-              <p className="mt-auto text-sm text-ink">
-                <span className="text-ink-3">You get: </span>
+              <p className="mt-auto rounded-2xl bg-sunken px-4 py-3 text-sm leading-snug text-ink">
+                <span className="block text-[0.8125rem] text-ink-3">You get</span>
                 {step.artifact}
               </p>
             </li>
