@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useStudioData } from '../../context/StudioDataContext';
 import { ENGAGEMENT_TRACKS } from '../../data/virekData';
 import type { StudioCapability } from '../../types/studio';
@@ -136,19 +136,23 @@ function ProofLink({ href, label }: { href: string; label: string }) {
   const inner = (
     <>
       <span className="link-underline">{label}</span>
-      <ArrowUpRight
-        className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-        aria-hidden="true"
-      />
+      {external ? (
+        <ArrowUpRight
+          className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          aria-hidden="true"
+        />
+      ) : (
+        <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+      )}
     </>
   );
   return external ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 text-sm font-medium text-ink">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink">
       {inner}
       <span className="sr-only">(opens in a new tab)</span>
     </a>
   ) : (
-    <Link to={href} className="group inline-flex items-center gap-1.5 text-sm font-medium text-ink">
+    <Link to={href} className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink">
       {inner}
     </Link>
   );
