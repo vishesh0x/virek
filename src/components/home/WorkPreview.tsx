@@ -51,7 +51,7 @@ export function WorkPreview() {
                   </div>
                   <h3
                     id={`preview-${project.id}`}
-                    className="mt-10 font-display text-[2rem] font-medium leading-[1.05] tracking-[-0.035em] text-ink"
+                    className="mt-8 font-display text-[1.625rem] font-medium leading-[1.05] tracking-[-0.035em] text-ink lg:text-[2rem]"
                   >
                     {project.name}
                   </h3>

@@ -76,7 +76,7 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="pb-8 pt-10 sm:pt-16">
       <div className="shell">
-        <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-raised px-3.5 py-1.5 text-[0.8125rem] text-ink-2">
+        <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-line bg-raised px-3.5 py-1.5 text-[0.8125rem] text-ink-2">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
           {s.heroEyebrow || 'Independent software studio'}
           <span className="text-ink-3" aria-hidden="true">
