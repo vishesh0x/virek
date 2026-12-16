@@ -340,7 +340,23 @@ export function ContactPage() {
             )}
           </div>
 
-          <aside aria-label="Other ways to reach us" className="col-span-12 lg:col-span-4 lg:col-start-9">
+          <aside aria-label="What happens next and other ways to reach us" className="col-span-12 space-y-12 lg:col-span-4 lg:col-start-9">
+            <div>
+              <h2 id="next-steps-title" className="meta-label text-ink">
+                What happens next
+              </h2>
+              <ol aria-labelledby="next-steps-title" className="mt-4 border-t border-line">
+                {[siteSettings.responseSla, ...NEXT_STEPS].map((step, idx) => (
+                  <li key={step} className="flex gap-4 border-b border-line py-4">
+                    <span className="meta-label w-6 shrink-0 tabular-nums" aria-hidden="true">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="pretty-text text-[0.9375rem] leading-relaxed text-ink-2">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
             <dl className="border-t border-line">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
                 <dt className="meta-label">Email</dt>
@@ -416,6 +432,11 @@ export function ContactPage() {
 
 const INPUT =
   'w-full border-0 border-b border-line-strong bg-transparent px-0 py-2.5 text-lg text-ink placeholder:text-ink-3 transition-colors focus:border-accent focus:outline-none focus:ring-0 aria-[invalid=true]:border-danger';
+
+const NEXT_STEPS = [
+  'We have a short scope call about your screens, data and integrations.',
+  'You get a written scope and a fixed price for each milestone before work starts.',
+];
 
 const TRACK_OPTIONS: { value: EngagementModel; label: string }[] = [
   { value: 'fixed-scope', label: 'A website' },
