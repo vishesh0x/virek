@@ -45,6 +45,9 @@ export function ContactPage() {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const nameInputRef = useRef<HTMLInputElement | null>(null);
+  const contactInputRef = useRef<HTMLInputElement | null>(null);
+  const briefInputRef = useRef<HTMLTextAreaElement | null>(null);
+  const successHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const contactEmail = siteSettings.contactEmail || 'hello@virek.in';
 
   useEffect(() => {
@@ -56,6 +59,16 @@ export function ContactPage() {
       setSubmittedRecord(null);
     }
   }, [initialTrackParam, initialSimilar]);
+
+  useEffect(() => {
+    if (submittedRecord) successHeadingRef.current?.focus();
+  }, [submittedRecord]);
+
+  const focusFirstError = (found: InquiryValidationErrors) => {
+    if (found.name) nameInputRef.current?.focus();
+    else if (found.contact) contactInputRef.current?.focus();
+    else if (found.brief) briefInputRef.current?.focus();
+  };
 
   const handleCopyEmail = async () => {
     try {
@@ -82,6 +95,7 @@ export function ContactPage() {
     const validation = validateInquiryForm(payload);
     setErrors(validation);
     if (Object.keys(validation).length > 0) {
+      focusFirstError(validation);
       return;
     }
 
@@ -102,10 +116,9 @@ export function ContactPage() {
       if (!response.ok || !result.success) {
         if (result.errors) {
           setErrors(result.errors);
+          focusFirstError(result.errors);
         }
-        setSubmitError(
-          result.message || 'Could not save your project note. You can still send via email or WhatsApp.'
-        );
+        setSubmitError(result.message || 'We could not save your brief. Try again, or send it by email.');
         return;
       }
 
@@ -114,7 +127,9 @@ export function ContactPage() {
         submissionId: result.submissionId || 'saved',
       });
     } catch {
-      setSubmitError('Network error while saving your note. Please try again or use email below.');
+      setSubmitError(
+        'We could not reach our server. Check your connection and try again, or send your brief by email.'
+      );
     } finally {
       setSubmitting(false);
     }
@@ -160,26 +175,28 @@ export function ContactPage() {
         <div className="shell grid grid-cols-12 gap-x-6 gap-y-14">
           <div className="col-span-12 lg:col-span-7">
             {submittedRecord ? (
-              <div className="flex h-full flex-col justify-between gap-10 rounded-[1.25rem] border border-line bg-raised p-7 sm:p-10" role="status">
+              <div className="flex h-full flex-col justify-between gap-10 rounded-[1.25rem] border border-line bg-raised p-6 sm:p-10">
                 <div className="space-y-6">
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent text-on-accent">
                     <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                   </span>
-                  <h2 className="display-md text-ink">Thank you, {submittedRecord.input.name}. We have your brief.</h2>
+                  <h2 ref={successHeadingRef} tabIndex={-1} className="display-md text-ink focus:outline-none">
+                    Thank you, {submittedRecord.input.name.trim()}. We have your brief.
+                  </h2>
                   <p className="text-base leading-relaxed text-ink-2">{siteSettings.responseSla}</p>
                   <dl className="space-y-3 rounded-[1.25rem] bg-sunken p-5 text-sm">
                     <div className="flex justify-between gap-4">
                       <dt className="text-ink-3">Reference</dt>
-                      <dd className="font-mono text-ink">{submittedRecord.submissionId}</dd>
+                      <dd className="min-w-0 break-all text-right font-mono text-ink">{submittedRecord.submissionId}</dd>
                     </div>
                     <div className="flex justify-between gap-4">
                       <dt className="text-ink-3">We reply to</dt>
-                      <dd className="text-right text-ink">{submittedRecord.input.contact}</dd>
+                      <dd className="min-w-0 break-words text-right text-ink">{submittedRecord.input.contact}</dd>
                     </div>
                     {submittedRecord.input.company && (
                       <div className="flex justify-between gap-4">
                         <dt className="text-ink-3">Company</dt>
-                        <dd className="text-right text-ink">{submittedRecord.input.company}</dd>
+                        <dd className="min-w-0 break-words text-right text-ink">{submittedRecord.input.company}</dd>
                       </div>
                     )}
                   </dl>
@@ -221,13 +238,28 @@ export function ContactPage() {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="space-y-8 rounded-[1.25rem] border border-line bg-raised p-7 sm:p-10"
+                aria-busy={submitting}
+                className="space-y-8 rounded-[1.25rem] border border-line bg-raised p-6 sm:p-10"
                 aria-label="Project brief"
               >
+                <p className="sr-only" aria-live="polite">
+                  {submitting ? 'Sending your brief.' : ''}
+                </p>
                 {submitError && (
                   <div role="alert" className="flex items-start gap-3 rounded-[1rem] border border-danger/40 bg-danger/5 p-4 text-sm text-danger">
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>{submitError}</span>
+                    <div className="space-y-1">
+                      <p>{submitError}</p>
+                      <a
+                        href={buildMailtoInquiryUrl(
+                          { name, contact, company, engagementModel: selectedModel, brief },
+                          contactEmail
+                        )}
+                        className="inline-flex min-h-11 items-center font-medium underline underline-offset-4"
+                      >
+                        Send it by email
+                      </a>
+                    </div>
                   </div>
                 )}
 
@@ -237,7 +269,7 @@ export function ContactPage() {
                     {TRACK_OPTIONS.map((option) => (
                       <label
                         key={option.value}
-                        className={`cursor-pointer rounded-full border px-4 py-2.5 text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${
+                        className={`inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 py-2 text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${
                           selectedModel === option.value
                             ? 'border-ink bg-ink text-paper'
                             : 'border-line text-ink hover:border-line-strong'
@@ -262,8 +294,10 @@ export function ContactPage() {
                     <input
                       ref={nameInputRef}
                       id="inquiry-name"
+                      name="name"
                       type="text"
                       autoComplete="name"
+                      required
                       value={name}
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'inquiry-name-error' : undefined}
@@ -274,14 +308,25 @@ export function ContactPage() {
                       className={INPUT}
                     />
                   </Field>
-                  <Field id="inquiry-contact" label="Email or phone" error={errors.contact}>
+                  <Field
+                    id="inquiry-contact"
+                    label="Email or phone"
+                    help="An email address, or a phone number with 10 to 15 digits."
+                    error={errors.contact}
+                  >
                     <input
+                      ref={contactInputRef}
                       id="inquiry-contact"
+                      name="contact"
                       type="text"
                       autoComplete="email"
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      required
                       value={contact}
                       aria-invalid={Boolean(errors.contact)}
-                      aria-describedby={errors.contact ? 'inquiry-contact-error' : undefined}
+                      aria-describedby={`inquiry-contact-help${errors.contact ? ' inquiry-contact-error' : ''}`}
                       onChange={(e) => {
                         setContact(e.target.value);
                         if (errors.contact) setErrors((prev) => ({ ...prev, contact: undefined }));
@@ -292,6 +337,7 @@ export function ContactPage() {
                   <Field id="inquiry-company" label="Company" hint="Optional" className="sm:col-span-2">
                     <input
                       id="inquiry-company"
+                      name="organization"
                       type="text"
                       autoComplete="organization"
                       value={company}
@@ -301,8 +347,11 @@ export function ContactPage() {
                   </Field>
                   <Field id="inquiry-brief" label="What do you want to build?" error={errors.brief} className="sm:col-span-2">
                     <textarea
+                      ref={briefInputRef}
                       id="inquiry-brief"
+                      name="brief"
                       rows={5}
+                      required
                       value={brief}
                       aria-invalid={Boolean(errors.brief)}
                       aria-describedby={errors.brief ? 'inquiry-brief-error' : undefined}
@@ -368,7 +417,7 @@ export function ContactPage() {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label={`Copy ${contactEmail}`}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink-2 transition-colors hover:border-ink hover:text-ink"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink-2 transition-colors hover:border-ink hover:text-ink"
                   >
                     {copiedEmail ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   </button>
@@ -448,6 +497,7 @@ function Field({
   id,
   label,
   hint,
+  help,
   error,
   className = '',
   children,
@@ -455,6 +505,7 @@ function Field({
   id: string;
   label: string;
   hint?: string;
+  help?: string;
   error?: string;
   className?: string;
   children: ReactNode;
@@ -466,9 +517,15 @@ function Field({
         {hint && <span className="text-[0.8125rem] text-ink-3">{hint}</span>}
       </label>
       {children}
+      {help && (
+        <p id={`${id}-help`} className="pt-1 text-[0.8125rem] text-ink-3">
+          {help}
+        </p>
+      )}
       {error && (
-        <p id={`${id}-error`} className="text-sm text-danger" role="alert">
-          {error}
+        <p id={`${id}-error`} className="flex items-start gap-1.5 pt-1 text-sm text-danger">
+          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{error}</span>
         </p>
       )}
     </div>
