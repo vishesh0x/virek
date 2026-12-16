@@ -691,19 +691,6 @@ export const WEBSITES: WebsiteEntry[] = [
     imageAlt: 'GitaVerse website home page with the headline The Gita, offline and two phones showing verse 2.47',
     tone: 'saffron',
   },
-  {
-    id: 'wanderhost-web',
-    name: 'WanderHost',
-    url: 'https://wanderhost.virek.in',
-    host: 'wanderhost.virek.in',
-    kind: 'Web app demo',
-    year: '2026',
-    stack: 'React and TypeScript',
-    summary: 'A stays search with all-in pricing, date filters and a host flow, built on sample data.',
-    image: '/images/work/wanderhost-home.webp',
-    imageAlt: 'WanderHost home page with a stays search and all-in nightly prices',
-    tone: 'ink',
-  },
 ];
 
 /** Default copy. The admin panel can change every field; text in *stars* shows in the accent colour. */
