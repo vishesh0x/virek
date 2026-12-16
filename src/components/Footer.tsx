@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowUp, Check, Copy } from 'lucide-react';
 import { useStudioData } from '../context/StudioDataContext';
 import { buildWhatsAppInquiryUrl } from '../utils/businessLogic';
@@ -12,6 +12,9 @@ const linkCls = 'link-underline text-paper/75 transition-colors hover:text-paper
 
 export function Footer() {
   const { content } = useStudioData();
+  const { pathname } = useLocation();
+  // The contact and pay pages are already the next step, so the closing call to action would repeat them.
+  const showCta = !['/contact', '/pay'].includes(pathname.replace(/\/+$/, '') || '/');
   const { siteSettings, projects } = content;
   const [copied, setCopied] = useState(false);
   const email = siteSettings.contactEmail || 'hello@virek.in';
@@ -33,9 +36,10 @@ export function Footer() {
   };
 
   return (
-    <footer className="mt-24 bg-ink text-paper sm:mt-32">
+    <footer className="bg-ink text-paper">
       <div className="shell pt-16 sm:pt-24">
         {/* Closing call to action */}
+        {showCta && (
         <div className="grid grid-cols-12 gap-x-6 gap-y-10 border-b border-paper/15 pb-16">
           <div className="col-span-12 lg:col-span-8">
             <h2 className="display-lg balance-text max-w-[18ch]">
@@ -60,6 +64,7 @@ export function Footer() {
             </div>
           </div>
         </div>
+        )}
 
         {/* Link columns */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 text-[0.9375rem] md:grid-cols-4">
