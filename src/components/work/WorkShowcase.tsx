@@ -72,7 +72,7 @@ export function ProjectFeature({ project }: { project: StudioProject }) {
                       quality={80}
                       fit="cover"
                       loading="lazy"
-                      className="h-full w-full object-cover object-top"
+                      className="h-full w-full object-cover object-left-top"
                     />
                   )}
                 </div>
@@ -143,13 +143,13 @@ function WebsiteCover({ site }: { site: WebsiteEntry }) {
         src={shot}
         alt={site.imageAlt ?? ''}
         width={800}
-        height={500}
+        height={450}
         widths={[480, 640, 800, 960]}
         sizes="(max-width: 767px) 100vw, 50vw"
         quality={80}
         fit="cover"
         loading="lazy"
-        className="h-full w-full object-cover object-top"
+        className="h-full w-full object-cover object-left-top"
       />
     );
   }
@@ -175,7 +175,7 @@ export function WebsiteGrid() {
             className="group block"
           >
             <BrowserFrame>
-              <div className="aspect-[16/10] overflow-hidden bg-sunken">
+              <div className="aspect-[16/9] overflow-hidden bg-sunken">
                 <WebsiteCover site={site} />
               </div>
             </BrowserFrame>
