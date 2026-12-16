@@ -55,11 +55,12 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/terms': {
     title: 'Terms of service | Virek Studio',
     description:
-      'Project scope, custom milestone quotes, code ownership, and billing terms for Virek Studio software engineering services.',
+      'Written scope, fixed milestone prices, invoice payments and code handover for Virek Studio projects.',
   },
   '/refund-policy': {
     title: 'Cancellation and refund policy | Virek Studio',
-    description: 'Cancellation, milestone dispute resolution, and duplicate payment refund rules for Virek Studio.',
+    description:
+      'When Virek Studio refunds a milestone payment, and what to do about a duplicate or failed online charge.',
   },
   ...Object.fromEntries(
     SHIPPED_PRODUCTS.map((p) => [

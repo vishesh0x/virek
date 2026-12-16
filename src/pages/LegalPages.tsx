@@ -219,26 +219,26 @@ export function TermsPage() {
         {
           heading: 'Project scope and milestones',
           body: [
-            'Each engagement follows a written technical scope document and milestone schedule agreed by both parties before development begins.',
-          ],
-        },
-        {
-          heading: 'Code ownership and handover',
-          body: [
-            'After full payment of agreed milestones, the client receives full ownership of the custom source code, repository, and deployment setup created for their project.',
-            'Third-party open-source packages remain under their original software licenses.',
+            'Each project follows a written scope and a milestone schedule that both parties agree before work starts. The written scope gives a fixed price for each milestone.',
           ],
         },
         {
           heading: 'Invoice payments',
           body: [
-            'Virek Studio issues milestone invoices with locked amounts via direct payment links at the Virek Studio payment page, or clients may settle via approved direct bank transfer.',
+            'For each milestone, Virek Studio sends an invoice with a payment link for the agreed amount. You can pay it online on the Virek Studio payment page, or by a bank transfer that we approve.',
+          ],
+        },
+        {
+          heading: 'Code ownership and handover',
+          body: [
+            'When all agreed milestones are paid, you own the custom source code, the repository and the deployment setup that we made for your project. We hand over control of the hosting and the project accounts, and the Android signing keys if the project has an Android app.',
+            'Third-party open-source packages stay under their own licenses.',
           ],
         },
         {
           heading: 'Governing law',
           body: [
-            'These terms follow applicable laws in India. Send any legal questions to hello@virek.in.',
+            'The laws of India apply to these terms. Send any legal question to hello@virek.in.',
           ],
         },
       ]}
@@ -257,22 +257,22 @@ export function RefundPolicyPage() {
       updatedDate="December 14, 2026"
       sections={[
         {
-          heading: 'Milestone cancellation before work starts',
+          heading: 'Cancelling a milestone before work starts',
           body: [
-            'If a client cancels a scheduled milestone before engineering begins on that milestone, Virek Studio refunds the unused advance amount within 5 to 7 business days.',
+            'If you cancel a milestone before we start work on it, Virek Studio refunds the amount you paid in advance for that milestone within 5 to 7 business days.',
           ],
         },
         {
-          heading: 'Completed milestones',
+          heading: 'Delivered milestones',
           body: [
-            'Payments for approved and delivered milestones are non-refundable once code or test links for that milestone are delivered.',
+            'A payment for a milestone is not refundable after we deliver that milestone and you approve it. We deliver a milestone when we send you its code or its preview link.',
           ],
         },
         {
           heading: 'Duplicate or failed online charges',
           body: [
-            'If a technical error causes a duplicate charge or a debited amount without order confirmation, email hello@virek.in with your invoice code and payment reference ID.',
-            'Verified duplicate payments are refunded to the original payment method within 5 to 7 business days.',
+            'If a technical error charges you twice, or takes money but does not confirm the invoice payment, email hello@virek.in with your invoice code and the payment ID.',
+            'When we confirm a duplicate payment, we refund it to the original payment method within 5 to 7 business days.',
           ],
         },
       ]}
