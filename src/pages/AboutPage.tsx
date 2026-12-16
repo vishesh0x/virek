@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
 import { ROUTE_META } from '../data/routeMeta';
 import { PageIntro, PageNext } from '../components/ui/PageIntro';
+import { ArrowLink } from '../components/ui/ArrowLink';
 import { useStudioData } from '../context/StudioDataContext';
 
 const STACK = [
@@ -47,17 +48,6 @@ function SectionTitle({
   );
 }
 
-function ArrowLink({ to, children }: { to: string; children: ReactNode }) {
-  return (
-    <Link to={to} className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink">
-      <span className="link-underline">{children}</span>
-      <ArrowUpRight
-        className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-        aria-hidden="true"
-      />
-    </Link>
-  );
-}
 
 export function AboutPage() {
   const { content } = useStudioData();
@@ -119,8 +109,8 @@ export function AboutPage() {
                       className="group inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-accent"
                     >
                       <span>{cap.title}</span>
-                      <ArrowUpRight
-                        className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      <ArrowRight
+                        className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
                     </Link>

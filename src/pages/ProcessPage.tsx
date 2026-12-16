@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
 import { ProcessJumpLinks, ProcessStepDetails } from '../components/ProcessSection';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
 import { ROUTE_META } from '../data/routeMeta';
 import { ENGAGEMENT_TRACKS } from '../data/virekData';
 import { useStudioData } from '../context/StudioDataContext';
 import { PageIntro, PageNext } from '../components/ui/PageIntro';
+import { ArrowLink } from '../components/ui/ArrowLink';
 
 const PROGRESS_AND_PAYMENT = [
   {
@@ -65,17 +65,6 @@ function SectionTitle({
   );
 }
 
-function ArrowLink({ to, children }: { to: string; children: ReactNode }) {
-  return (
-    <Link to={to} className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink">
-      <span className="link-underline">{children}</span>
-      <ArrowUpRight
-        className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-        aria-hidden="true"
-      />
-    </Link>
-  );
-}
 
 function FactList({ items, columns }: { items: { title: string; text: string }[]; columns: string }) {
   return (
