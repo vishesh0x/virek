@@ -365,7 +365,7 @@ export function ContactPage() {
                   </Field>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <p className="max-w-[30ch] text-sm text-ink-3">We use your details only to reply to this brief.</p>
                   <button
                     type="submit"
