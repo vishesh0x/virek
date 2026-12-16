@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { AlertCircle, ArrowUpRight, Check, CheckCircle2, Copy, RefreshCw } from 'lucide-react';
-import { Emphasis } from '../components/ui/SectionHeading';
+import { PageIntro } from '../components/ui/PageIntro';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
 import { ROUTE_META } from '../data/routeMeta';
 import { useStudioData } from '../context/StudioDataContext';
@@ -140,7 +140,7 @@ export function ContactPage() {
         schema={[
           buildBreadcrumbSchema([
             { name: 'Home', path: '/' },
-            { name: 'Contact', path: '/contact' },
+            { name: 'Start a project', path: '/contact' },
           ]),
           {
             '@type': 'ContactPage',
@@ -150,98 +150,15 @@ export function ContactPage() {
         ]}
       />
 
-      <section id="inquiry" className="section-pb pt-10 sm:pt-16">
+      <PageIntro
+        label="Start a project"
+        title="Tell us what you want to build."
+        intro={`A few lines are enough. ${siteSettings.responseSla}`}
+      />
+
+      <section id="inquiry" className="section-pb pt-10 sm:pt-14">
         <div className="shell grid grid-cols-12 gap-x-6 gap-y-14">
-          <div className="col-span-12 flex flex-col justify-between gap-12 lg:col-span-5">
-            <div>
-              <nav aria-label="Breadcrumb" className="flex items-center gap-2">
-                <Link to="/" className="meta-label hover:text-ink">
-                  Virek
-                </Link>
-                <span className="meta-label" aria-hidden="true">
-                  /
-                </span>
-                <span className="meta-label text-ink" aria-current="page">
-                  Start a project
-                </span>
-              </nav>
-              <h1 className="display-xl balance-text mt-8 text-ink sm:mt-10">
-                <Emphasis text="Tell us what you want to build." />
-              </h1>
-              <p className="lede pretty-text mt-8 max-w-[30rem]">
-                A few lines are enough. {siteSettings.responseSla}
-              </p>
-            </div>
-
-            <dl className="border-t border-line">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
-                <dt className="meta-label">Email</dt>
-                <dd className="flex items-center gap-2">
-                  <a href={`mailto:${contactEmail}`} className="text-lg text-ink link-underline">
-                    {contactEmail}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label={`Copy ${contactEmail}`}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink-2 transition-colors hover:border-ink hover:text-ink"
-                  >
-                    {copiedEmail ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                  </button>
-                  <span className="sr-only" aria-live="polite">
-                    {copiedEmail ? 'Email address copied' : ''}
-                  </span>
-                </dd>
-              </div>
-              {siteSettings.whatsappNumber && (
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
-                  <dt className="meta-label">WhatsApp</dt>
-                  <dd>
-                    <a
-                      href={quickWhatsAppUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-lg text-ink link-underline"
-                    >
-                      Send a message
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  </dd>
-                </div>
-              )}
-              {siteSettings.instagramHandle && (
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
-                  <dt className="meta-label">Instagram</dt>
-                  <dd>
-                    <a
-                      href={instagramProfileUrl(siteSettings.instagramHandle)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-lg text-ink link-underline"
-                    >
-                      @{siteSettings.instagramHandle}
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  </dd>
-                </div>
-              )}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
-                <dt className="meta-label">Location</dt>
-                <dd className="text-right text-base text-ink-2">{siteSettings.locationNote}</dd>
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
-                <dt className="meta-label">Paying an invoice?</dt>
-                <dd>
-                  <Link to="/pay" className="inline-flex items-center gap-1.5 text-base text-ink link-underline">
-                    Go to payments
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </dd>
-              </div>
-            </dl>
-          </div>
-
-          <div className="col-span-12 lg:col-span-6 lg:col-start-7">
+          <div className="col-span-12 lg:col-span-7">
             {submittedRecord ? (
               <div className="flex h-full flex-col justify-between gap-10 rounded-[1.25rem] border border-line bg-raised p-7 sm:p-10" role="status">
                 <div className="space-y-6">
@@ -422,6 +339,75 @@ export function ContactPage() {
               </form>
             )}
           </div>
+
+          <aside aria-label="Other ways to reach us" className="col-span-12 lg:col-span-4 lg:col-start-9">
+            <dl className="border-t border-line">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
+                <dt className="meta-label">Email</dt>
+                <dd className="flex items-center gap-2">
+                  <a href={`mailto:${contactEmail}`} className="text-lg text-ink link-underline">
+                    {contactEmail}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label={`Copy ${contactEmail}`}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink-2 transition-colors hover:border-ink hover:text-ink"
+                  >
+                    {copiedEmail ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  </button>
+                  <span className="sr-only" aria-live="polite">
+                    {copiedEmail ? 'Email address copied' : ''}
+                  </span>
+                </dd>
+              </div>
+              {siteSettings.whatsappNumber && (
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
+                  <dt className="meta-label">WhatsApp</dt>
+                  <dd>
+                    <a
+                      href={quickWhatsAppUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-lg text-ink link-underline"
+                    >
+                      Send a message
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </dd>
+                </div>
+              )}
+              {siteSettings.instagramHandle && (
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
+                  <dt className="meta-label">Instagram</dt>
+                  <dd>
+                    <a
+                      href={instagramProfileUrl(siteSettings.instagramHandle)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-lg text-ink link-underline"
+                    >
+                      @{siteSettings.instagramHandle}
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </dd>
+                </div>
+              )}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
+                <dt className="meta-label">Location</dt>
+                <dd className="text-right text-base text-ink-2">{siteSettings.locationNote}</dd>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
+                <dt className="meta-label">Paying an invoice?</dt>
+                <dd>
+                  <Link to="/pay" className="inline-flex items-center gap-1.5 text-base text-ink link-underline">
+                    Go to payments
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </dd>
+              </div>
+            </dl>
+          </aside>
         </div>
       </section>
     </>
