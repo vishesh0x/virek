@@ -431,7 +431,7 @@ export async function createExpressApp(options: { serveAssets?: boolean; useLoca
           success: false,
           found: false,
           code: 'INVALID_INVOICE_CODE',
-          message: 'Enter a valid invoice code (for example, VRK-2026-7KQ4MX9T).',
+          message: 'Check the invoice code. It looks like VRK-YYYY-XXXXXXXX.',
         });
       }
 
@@ -469,7 +469,7 @@ export async function createExpressApp(options: { serveAssets?: boolean; useLoca
         return res.status(503).json({
           success: false,
           code: 'CHECKOUT_NOT_CONFIGURED',
-          message: 'Online payment is not open yet. Write to hello@virek.in for direct payment details.',
+          message: 'Online payment is not available right now. Write to hello@virek.in and we will send other ways to pay.',
         });
       }
 
@@ -590,7 +590,7 @@ export async function createExpressApp(options: { serveAssets?: boolean; useLoca
         return res.status(503).json({
           success: false,
           code: 'CHECKOUT_NOT_CONFIGURED',
-          message: 'Online payment is not open yet.',
+          message: 'Online payment is not available right now. Write to hello@virek.in and we will send other ways to pay.',
         });
       }
 
@@ -619,7 +619,7 @@ export async function createExpressApp(options: { serveAssets?: boolean; useLoca
         return res.status(400).json({
           success: false,
           verified: false,
-          message: 'Payment signature check failed. Contact hello@virek.in with your order ID.',
+          message: 'We could not confirm this payment. Do not pay again. Write to hello@virek.in with your invoice code and we will check it.',
         });
       }
 
