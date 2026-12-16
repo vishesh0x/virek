@@ -2,7 +2,7 @@ import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
 import { ROUTE_META } from '../data/routeMeta';
 import { PageIntro, PageNext } from '../components/ui/PageIntro';
 import { SectionHeading } from '../components/ui/SectionHeading';
-import { ProjectFeatureList, WebsiteGrid } from '../components/work/WorkShowcase';
+import { ProjectFeatureList, WebsiteGrid, WorkJumpLinks } from '../components/work/WorkShowcase';
 import { useStudioData } from '../context/StudioDataContext';
 import { toSafeExternalHttpUrl } from '../utils/securityValidation';
 
@@ -31,20 +31,15 @@ export function WorkPage() {
         ]}
       />
 
-      <PageIntro label="Work" title={siteSettings.workHeadline} intro={siteSettings.workIntro} />
+      <PageIntro label="Work" title={siteSettings.workHeadline} intro={siteSettings.workIntro}>
+        <WorkJumpLinks />
+      </PageIntro>
 
-      <section aria-labelledby="apps-title" className="space-y-14 section-pb">
-        <div className="shell">
-          <SectionHeading
-            id="apps-title"
-            title="Two Android apps on Google Play, and one web app."
-            intro="Open a project for the full write-up and more screens."
-          />
-        </div>
+      <div className="section-y">
         <ProjectFeatureList />
-      </section>
+      </div>
 
-      <section aria-labelledby="sites-title" className="section-y">
+      <section id="websites" aria-labelledby="sites-title" className="scroll-mt-24 section-pb">
         <div className="shell space-y-14">
           <SectionHeading
             id="sites-title"
