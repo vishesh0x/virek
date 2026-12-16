@@ -7,14 +7,6 @@ import {defineConfig, type Plugin} from 'vite';
 import { ROUTE_META } from './src/data/routeMeta';
 
 const SITE_URL = 'https://virek.in';
-const HOME_HERO_SOURCE = '/images/work/wanderhost-home.webp';
-const HOME_HERO_WIDTHS = [480, 720, 960, 1280];
-const HOME_HERO_SIZES = '(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1280px) calc(100vw - 36rem), 680px';
-
-function homeHeroImageUrl(width: number) {
-  return `/cdn-cgi/image/format=auto,fit=cover,width=${width},quality=80${HOME_HERO_SOURCE}`;
-}
-
 const escapeAttr = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -48,11 +40,6 @@ function routeMetaHtml(): Plugin {
           .replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${url}$2`);
         if (meta.noindex) {
           html = html.replace(/(<meta\s+name="robots"\s+content=")[^"]*(")/, '$1noindex, nofollow$2');
-        }
-        if (route === '/') {
-          const srcSet = HOME_HERO_WIDTHS.map((width) => `${homeHeroImageUrl(width)} ${width}w`).join(', ');
-          const preload = `    <link rel="preload" as="image" href="${homeHeroImageUrl(960)}" imagesrcset="${srcSet}" imagesizes="${HOME_HERO_SIZES}" fetchpriority="high" />`;
-          html = html.replace('</head>', `${preload}\n  </head>`);
         }
         return html;
       };
