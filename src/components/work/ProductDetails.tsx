@@ -17,7 +17,7 @@ export function VerseDemo() {
   const word = verse.sanskritWords.find((w) => w.id === wordId) ?? verse.sanskritWords[0];
 
   return (
-    <div className="overflow-hidden rounded-[1.75rem] border border-line bg-raised">
+    <div className="overflow-hidden rounded-[1.1rem] border border-line bg-raised">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-6 py-4 sm:px-8">
         <p className="text-[0.8125rem] text-ink-3">{verse.reference}</p>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Reading layers">
@@ -113,7 +113,7 @@ export function SpecTabs({ productId, exclude = [] }: { productId: string; exclu
             aria-selected={tab.id === active.id}
             aria-controls={`spec-panel-${tab.id}`}
             onClick={() => setActiveId(tab.id)}
-            className={`shrink-0 rounded-full border px-4 py-2.5 text-left text-sm transition-colors lg:rounded-[1rem] lg:px-5 lg:py-4 ${
+            className={`shrink-0 rounded-full border px-4 py-2.5 text-left text-sm transition-colors lg:rounded-[1.1rem] lg:px-5 lg:py-4 ${
               tab.id === active.id ? 'border-ink bg-ink text-paper' : 'border-line bg-raised text-ink hover:border-line-strong'
             }`}
           >
@@ -125,7 +125,7 @@ export function SpecTabs({ productId, exclude = [] }: { productId: string; exclu
         role="tabpanel"
         id={`spec-panel-${active.id}`}
         aria-labelledby={`spec-tab-${active.id}`}
-        className="space-y-6 rounded-[1.75rem] border border-line bg-raised p-7 sm:p-9 lg:col-span-8"
+        className="space-y-6 rounded-[1.1rem] border border-line bg-raised p-7 sm:p-9 lg:col-span-8"
       >
         <p key={active.id} className="display-md text-ink [animation:fade-in_0.5s_var(--ease-out-quint)]">
           {active.title}
