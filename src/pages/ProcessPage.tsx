@@ -151,7 +151,7 @@ export function ProcessPage() {
             aside={
               <div className="flex flex-wrap gap-x-6">
                 <ArrowLink to="/pay">Pay an invoice</ArrowLink>
-                <ArrowLink to="/services#pricing-title">How pricing works</ArrowLink>
+                <ArrowLink to="/services#pricing">How pricing works</ArrowLink>
               </div>
             }
           />

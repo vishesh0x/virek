@@ -65,7 +65,7 @@ export function ServicesPage() {
 
       <ServiceDetails />
 
-      <section aria-labelledby="pricing-title" className="py-16 sm:py-24">
+      <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-24 section-y">
         <div className="shell space-y-14">
           <SectionHeading
             id="pricing-title"
