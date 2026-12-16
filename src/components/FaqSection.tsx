@@ -8,10 +8,11 @@ export function FaqSection({ limit }: { index?: string; limit?: number }) {
 
   return (
     <section id="faq" aria-labelledby="faq-title" className="section-y">
-      <div className="shell grid grid-cols-12 gap-x-6 gap-y-12">
+      <div className="shell">
+      <div className="grid grid-cols-12 gap-x-6 gap-y-12 border-t border-line pt-6">
         <div className="col-span-12 lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <h2 id="faq-title" className="display-lg border-t border-line pt-6 text-ink">
+            <h2 id="faq-title" className="display-lg text-ink">
               Common questions.
             </h2>
             <p className="mt-6 text-[0.9375rem] leading-relaxed text-ink-2">
@@ -24,7 +25,7 @@ export function FaqSection({ limit }: { index?: string; limit?: number }) {
           </div>
         </div>
 
-        <div className="col-span-12 border-t border-line lg:col-span-7 lg:col-start-6">
+        <div className="col-span-12 lg:col-span-7 lg:col-start-6">
           {faqs.map((item, i) => (
             <details key={item.id} className="group border-b border-line" open={i === 0}>
               <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-left [&::-webkit-details-marker]:hidden">
@@ -39,6 +40,7 @@ export function FaqSection({ limit }: { index?: string; limit?: number }) {
             </details>
           ))}
         </div>
+      </div>
       </div>
     </section>
   );
