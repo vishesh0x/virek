@@ -192,6 +192,83 @@ export const SHIPPED_PRODUCTS: ShippedProduct[] = [
   },
 ];
 
+export interface CaseStudy {
+  /** The problem the product solves, in two or three sentences. */
+  problem: string;
+  /** One line above "What we built". */
+  builtIntro: string;
+  /** Spec tabs to leave out on the case study, because the decisions list covers them. */
+  hideSpecTabs?: string[];
+  decisions: { title: string; text: string }[];
+}
+
+/** Case study copy for each product. Every fact here also appears in the product data above or below. */
+export const PROJECT_CASE_STUDIES: Record<ShippedProduct['id'], CaseStudy> = {
+  voffice: {
+    problem:
+      'People get Word, Excel, PowerPoint and PDF files on their phones. Voffice lets them open, edit and create those files on Android, and scan paper into searchable PDFs, with no account, no ads and no internet connection.',
+    builtIntro: 'Four editors, PDF tools and a scanner in one app. Pick a part to see what it does.',
+    hideSpecTabs: ['privacy'],
+    decisions: [
+      {
+        title: 'No internet permission',
+        text: 'The manifest removes the INTERNET permission, so files stay on the phone. The app asks only for the camera and, if you turn it on, biometric unlock. Files save to Documents/Voffice with no storage permission.',
+      },
+      {
+        title: 'A Rust core for spreadsheets',
+        text: 'The formula engine is written in Rust and has about 80 functions. The rest of the app uses Kotlin and Jetpack Compose with Material 3 Expressive.',
+      },
+      {
+        title: 'One app for every screen',
+        text: 'Adaptive layouts for phones, tablets, foldables and Chromebooks, with full keyboard and mouse support.',
+      },
+      {
+        title: 'Seven languages, open licence',
+        text: 'English, Hindi, Spanish, Portuguese (Brazil), German, French and Indonesian. The code is under the Apache-2.0 licence.',
+      },
+    ],
+  },
+  gitaverse: {
+    problem:
+      'To follow a Sanskrit verse, many readers need a transliteration, a translation and the meaning of each word. GitaVerse puts all of them on one screen for all 18 chapters and 700 verses, and works with no internet connection.',
+    builtIntro: 'The reading view from the app, rebuilt for the web. Switch layers on and off, then tap any Sanskrit word.',
+    hideSpecTabs: ['source'],
+    decisions: [
+      {
+        title: 'Public-domain text',
+        text: 'The Sanskrit, transliteration, Hindi and English verses come from the public-domain Ved Vyas Foundation edition.',
+      },
+      {
+        title: 'Open source',
+        text: 'The code is public on GitHub under GPL v3 or later.',
+      },
+      {
+        title: 'Kotlin and Jetpack Compose',
+        text: 'A native Android app for Android 8 and later, with Material 3 dynamic colour on Android 12 and later.',
+      },
+    ],
+  },
+  wanderhost: {
+    problem:
+      'Fees that show up only at checkout make stays hard to compare. WanderHost is a demo of a stays search where the nightly price already includes the cleaning fee, the service fee and GST.',
+    builtIntro: 'A first version of the guest and host flows, built on sample listings.',
+    decisions: [
+      {
+        title: 'Sample data',
+        text: 'The demo uses sample listings, not real stays or bookings.',
+      },
+      {
+        title: 'React and TypeScript',
+        text: 'The web app is built with React and TypeScript.',
+      },
+      {
+        title: 'Public source code',
+        text: 'The source code is public.',
+      },
+    ],
+  },
+};
+
 export const VOFFICE_GALLERY = [
   {
     title: 'Your whole office, offline',

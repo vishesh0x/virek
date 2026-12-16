@@ -6,10 +6,10 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 import { OptimizedImage } from '../components/OptimizedImage';
 import { BrowserFrame, hostOf } from '../components/work/DeviceFrames';
 import { ScreenshotSlider } from '../components/work/ScreenshotSlider';
-import { SpecTabs, VerseDemo } from '../components/work/ProductDetails';
+import { hasSpecTabs, SpecTabs, VerseDemo } from '../components/work/ProductDetails';
 import { isAppProject } from '../components/work/WorkShowcase';
 import { useStudioData } from '../context/StudioDataContext';
-import { resolveWorkImage } from '../data/virekData';
+import { PROJECT_CASE_STUDIES, resolveWorkImage, type CaseStudy } from '../data/virekData';
 import { toSafeExternalHttpUrl } from '../utils/securityValidation';
 
 export function ProjectPage() {
@@ -33,6 +33,7 @@ export function ProjectPage() {
 
   const url = toSafeExternalHttpUrl(project.url);
   const isApp = isAppProject(project);
+  const study: CaseStudy | undefined = (PROJECT_CASE_STUDIES as Record<string, CaseStudy>)[project.id];
   const next = content.projects[(index + 1) % content.projects.length];
   const shots = project.screenshots.length > 0
     ? project.screenshots
@@ -119,39 +120,60 @@ export function ProjectPage() {
           </section>
         )}
 
-        {/* What we built */}
-        <section className="section-y">
-          <div className="shell space-y-14">
-            <SectionHeading title="What it does." />
-            <ul className="grid gap-x-6 gap-y-8 md:grid-cols-2">
-              {project.highlights.map((item) => (
-                <li key={item} className="border-t border-line pt-5">
-                  <p className="pretty-text text-base leading-relaxed text-ink">{item}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {project.id === 'gitaverse' && (
-          <section className="section-pb">
-            <div className="shell space-y-14">
-              <SectionHeading
-                title="Tap a word. Read its meaning."
-                intro="This is the reading view from the app, rebuilt for the web. Switch layers on and off, then tap any Sanskrit word."
-              />
-              <VerseDemo />
+        {study && (
+          <section aria-labelledby="problem-title" className="section-y">
+            <div className="shell">
+              <div className="grid grid-cols-12 gap-x-6 gap-y-6 border-t border-ink pt-6">
+                <h2 id="problem-title" className="col-span-12 text-2xl font-medium tracking-[-0.02em] text-ink lg:col-span-4">
+                  The problem it solves
+                </h2>
+                <p className="pretty-text col-span-12 font-display text-[1.5rem] font-medium leading-[1.2] tracking-[-0.025em] text-ink sm:text-[1.875rem] lg:col-span-8">
+                  {study.problem}
+                </p>
+              </div>
             </div>
           </section>
         )}
 
-        {(project.id === 'voffice' || project.id === 'gitaverse') && (
-          <section className="section-pb">
-            <div className="shell space-y-14">
-              <SectionHeading
-                title="How it is built."
-              />
-              <SpecTabs productId={project.id} />
+        <section aria-labelledby="built-title" className={study ? 'section-pb' : 'section-y'}>
+          <div className="shell space-y-14">
+            <SectionHeading id="built-title" title="What we built." intro={study?.builtIntro} />
+            {project.id === 'gitaverse' && <VerseDemo />}
+            {hasSpecTabs(project.id) ? (
+              <div className="space-y-6">
+                {project.id === 'gitaverse' && (
+                  <h3 className="text-2xl font-medium tracking-[-0.02em] text-ink">More in the app</h3>
+                )}
+                <SpecTabs productId={project.id} exclude={study?.hideSpecTabs} />
+              </div>
+            ) : (
+              <ul className="grid gap-x-6 gap-y-8 md:grid-cols-3">
+                {project.highlights.map((item) => (
+                  <li key={item} className="border-t border-line pt-5">
+                    <p className="pretty-text text-base leading-relaxed text-ink">{item}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+
+        {study && study.decisions.length > 0 && (
+          <section aria-labelledby="decisions-title" className="section-pb">
+            <div className="shell">
+              <div className="grid grid-cols-12 gap-x-6 gap-y-8 border-t border-ink pt-6">
+                <h2 id="decisions-title" className="col-span-12 text-2xl font-medium tracking-[-0.02em] text-ink lg:col-span-4">
+                  Decisions we made
+                </h2>
+                <dl className="col-span-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:col-span-8">
+                  {study.decisions.map((item) => (
+                    <div key={item.title} className="space-y-2 border-t border-line pt-4">
+                      <dt className="text-lg font-medium text-ink">{item.title}</dt>
+                      <dd className="pretty-text text-[0.9375rem] leading-relaxed text-ink-2">{item.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
           </section>
         )}

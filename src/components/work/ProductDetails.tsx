@@ -87,10 +87,16 @@ export function VerseDemo() {
 
 type SpecTab = { id: string; label: string; title: string; items: readonly string[]; codeSnippet?: string };
 
-export function SpecTabs({ productId }: { productId: string }) {
+/** True when a product has spec tabs to show. */
+export function hasSpecTabs(productId: string) {
+  return productId === 'voffice' || productId === 'gitaverse';
+}
+
+export function SpecTabs({ productId, exclude = [] }: { productId: string; exclude?: readonly string[] }) {
   const source: readonly SpecTab[] =
     productId === 'voffice' ? VOFFICE_SPEC_TABS : productId === 'gitaverse' ? GITAVERSE_SPEC_TABS : [];
-  const tabs = source.filter((t) => t.id !== 'screens' && t.id !== 'reader');
+  const hidden = new Set(['screens', 'reader', ...exclude]);
+  const tabs = source.filter((t) => !hidden.has(t.id));
   const [activeId, setActiveId] = useState(tabs[0]?.id ?? '');
   if (tabs.length === 0) return null;
   const active = tabs.find((t) => t.id === activeId) ?? tabs[0];
