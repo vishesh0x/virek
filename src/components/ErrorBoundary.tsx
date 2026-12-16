@@ -19,9 +19,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
     return {
       hasError: true,
-      errorMessage: import.meta.env.PROD
-        ? 'The page could not be shown. Reload it or go to the home page.'
-        : error.message || 'An unexpected rendering error occurred.',
+      // The error page already tells visitors what to do, so only show the cause in development.
+      errorMessage: import.meta.env.PROD ? '' : error.message || 'An unexpected rendering error occurred.',
     };
   }
 
