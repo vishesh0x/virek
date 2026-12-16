@@ -63,7 +63,7 @@ export function HomeServices() {
                   {cap.description}
                 </p>
                 <div className="mt-auto pt-8">
-                  <ul className="space-y-2.5 border-t border-line pt-5">
+                  <ul className="grid gap-y-2.5 border-t border-line pt-5 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-1">
                     {cap.deliverables.map((item) => (
                       <li
                         key={item}
