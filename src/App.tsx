@@ -51,18 +51,34 @@ function ScrollToTop() {
       return;
     }
     // Pages load on demand, so wait a moment for the section to exist, then go to it.
+    // Images above the section can still change the layout after the first jump,
+    // so go to the section again a little later, unless the visitor has scrolled.
     let tries = 0;
+    const followUps: number[] = [];
     const timer = window.setInterval(() => {
       const el = document.getElementById(id);
       tries += 1;
       if (el) {
         window.clearInterval(timer);
         el.scrollIntoView();
+        let expected = window.scrollY;
+        for (const delay of [300, 900]) {
+          followUps.push(
+            window.setTimeout(() => {
+              if (Math.abs(window.scrollY - expected) > 4) return;
+              el.scrollIntoView();
+              expected = window.scrollY;
+            }, delay),
+          );
+        }
       } else if (tries > 30) {
         window.clearInterval(timer);
       }
     }, 50);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearInterval(timer);
+      followUps.forEach((id) => window.clearTimeout(id));
+    };
   }, [pathname, hash]);
   return null;
 }
