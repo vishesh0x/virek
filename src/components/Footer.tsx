@@ -37,7 +37,7 @@ export function Footer() {
 
   return (
     <footer className="bg-ink text-paper">
-      <div className="shell pt-16 sm:pt-24">
+      <div className={`shell ${showCta ? 'pt-16 sm:pt-24' : ''}`}>
         {/* Closing call to action */}
         {showCta && (
         <div className="grid grid-cols-12 gap-x-6 gap-y-10 border-b border-paper/15 pb-16">
