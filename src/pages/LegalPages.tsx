@@ -16,6 +16,24 @@ interface LegalSection {
   body: Array<string | string[]>;
 }
 
+const EMAIL = 'hello@virek.in';
+
+/** Shows the studio email as a link wherever it appears in the text. */
+function withEmailLink(text: string) {
+  const parts = text.split(EMAIL);
+  if (parts.length === 1) return text;
+  return parts.flatMap((part, i) =>
+    i === 0
+      ? [part]
+      : [
+          <a key={i} href={`mailto:${EMAIL}`} className="link-underline text-ink">
+            {EMAIL}
+          </a>,
+          part,
+        ],
+  );
+}
+
 function sectionId(heading: string) {
   return heading
     .toLowerCase()
@@ -87,12 +105,12 @@ function LegalDocument({
                   Array.isArray(item) ? (
                     <ul key={item.join('|')} className="list-disc space-y-1.5 pl-5 text-base leading-relaxed text-ink-2 marker:text-ink-3">
                       {item.map((li) => (
-                        <li key={li} className="pretty-text">{li}</li>
+                        <li key={li} className="pretty-text">{withEmailLink(li)}</li>
                       ))}
                     </ul>
                   ) : (
                     <p key={item} className="pretty-text text-base leading-relaxed text-ink-2">
-                      {item}
+                      {withEmailLink(item)}
                     </p>
                   )
                 )}
