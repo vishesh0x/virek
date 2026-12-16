@@ -452,7 +452,7 @@ export function PayPage() {
                   <button
                     type="button"
                     onClick={printVerifiedReceipt}
-                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-on-accent"
+                    className="inline-flex h-12 items-center sm:flex-1 justify-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-on-accent"
                   >
                     <Printer className="w-4 h-4" aria-hidden="true" />
                     Print or save as PDF
@@ -460,7 +460,7 @@ export function PayPage() {
                   <button
                     type="button"
                     onClick={resetLookup}
-                    className="inline-flex h-12 flex-1 items-center justify-center rounded-full border border-line-strong px-5 text-sm font-medium text-ink transition-colors hover:border-ink"
+                    className="inline-flex h-12 items-center sm:flex-1 justify-center rounded-full border border-line-strong px-5 text-sm font-medium text-ink transition-colors hover:border-ink"
                   >
                     Look up another invoice
                   </button>
