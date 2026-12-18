@@ -1,39 +1,32 @@
-import { MARK_DOT, MARK_V, WORDMARK } from './brandPaths';
+import {
+  LOCKUP,
+  RING_D,
+  RING_STROKE,
+  V_POINTS,
+  VERMILION,
+  WORDMARK_NAME,
+  WORDMARK_STUDIO,
+} from './brandPaths';
 
 type Tone = 'auto' | 'inverse';
 
 /** Fill classes per tone. "inverse" is for the dark footer band, which flips with the theme. */
-const TONES: Record<Tone, { tile: string; v: string; dot: string; name: string; studio: string; nameDot: string }> = {
-  auto: {
-    tile: 'fill-ink',
-    v: 'fill-paper',
-    dot: 'fill-mark-dot',
-    name: 'fill-ink',
-    studio: 'fill-ink-3',
-    nameDot: 'fill-accent',
-  },
-  inverse: {
-    tile: 'fill-paper',
-    v: 'fill-ink',
-    dot: 'fill-accent',
-    name: 'fill-paper',
-    studio: 'fill-paper/60',
-    nameDot: 'fill-accent',
-  },
+const TONES: Record<Tone, { v: string; name: string; studio: string }> = {
+  auto: { v: 'fill-ink', name: 'fill-ink', studio: 'fill-ink-3' },
+  inverse: { v: 'fill-paper', name: 'fill-paper', studio: 'fill-paper/60' },
 };
 
 function MarkShapes({ tone }: { tone: Tone }) {
   const t = TONES[tone];
   return (
     <>
-      <rect width="32" height="32" rx="8" className={t.tile} />
-      <path d={MARK_V} className={t.v} />
-      <rect x={MARK_DOT.x} y={MARK_DOT.y} width={MARK_DOT.size} height={MARK_DOT.size} className={t.dot} />
+      <path d={RING_D} fill="none" stroke={VERMILION} strokeWidth={RING_STROKE} />
+      <polygon points={V_POINTS} className={t.v} />
     </>
   );
 }
 
-/** The square mark: a lowercase v whose right arm carries the dot of an i. */
+/** The ring mark alone: a bold V held in a vermilion ring, its point breaking out below. */
 export function VirekMark({
   size = 24,
   className = '',
@@ -47,7 +40,7 @@ export function VirekMark({
     <svg
       width={size}
       height={size}
-      viewBox="0 0 32 32"
+      viewBox="0 0 120 120"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
@@ -59,34 +52,29 @@ export function VirekMark({
   );
 }
 
-/** The full logo: mark and the lowercase "virek studio" wordmark, drawn as outlines. */
+/** The full logo: the ring mark with "virek" and STUDIO under it, drawn as outlines. */
 export function VirekLogo({ height = 24, tone = 'auto' }: { height?: number; tone?: Tone }) {
   const t = TONES[tone];
-  const h = WORDMARK.height;
-  const markSize = h * 1.1;
-  const gap = h * 0.34;
-  const width = markSize + gap + WORDMARK.width;
-  const markY = (h - markSize) / 2;
-  const [dx, dy, ds] = WORDMARK.dot;
   return (
     <svg
-      viewBox={`0 ${markY} ${width} ${markSize}`}
+      viewBox={`0 0 ${LOCKUP.width} ${LOCKUP.height}`}
       height={height}
-      width={(height * width) / markSize}
+      width={(height * LOCKUP.width) / LOCKUP.height}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
       aria-label="Virek Studio"
       className="block shrink-0"
     >
-      <g transform={`translate(0 ${markY}) scale(${markSize / 32})`}>
+      <g transform={LOCKUP.markTransform}>
         <MarkShapes tone={tone} />
       </g>
-      <g transform={`translate(${markSize + gap} 0)`}>
-        <path d={WORDMARK.name} className={t.name} />
-        <rect x={dx} y={dy} width={ds} height={ds} className={t.nameDot} />
-        <path d={WORDMARK.studio} className={t.studio} />
-      </g>
+      {WORDMARK_NAME.map((g, i) => (
+        <path key={`n${i}`} d={g.d} transform={g.transform} className={t.name} />
+      ))}
+      {WORDMARK_STUDIO.map((g, i) => (
+        <path key={`s${i}`} d={g.d} transform={g.transform} className={t.studio} />
+      ))}
     </svg>
   );
 }
